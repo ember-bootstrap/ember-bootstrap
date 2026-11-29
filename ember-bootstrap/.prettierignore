@@ -13,6 +13,8 @@
 /node_modules/
 
 # misc
+/CHANGELOG.md
+/declarations/
 /coverage/
 !.*
 .eslintcache
