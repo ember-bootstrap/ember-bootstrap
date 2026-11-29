@@ -1,4 +1,4 @@
-import BsButton from 'ember-bootstrap/components/bs-button';
+import BsButton from '../bs-button';
 import { on } from '@ember/modifier';
 import didInsert from '@ember/render-modifiers/modifiers/did-insert';
 import willDestroy from '@ember/render-modifiers/modifiers/will-destroy';

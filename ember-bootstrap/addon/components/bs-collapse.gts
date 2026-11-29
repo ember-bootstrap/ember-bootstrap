@@ -2,7 +2,7 @@ import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { isNone } from '@ember/utils';
 import { next } from '@ember/runloop';
-import transitionEnd from 'ember-bootstrap/utils/transition-end';
+import transitionEnd from '../utils/transition-end';
 import arg from '../utils/decorators/arg';
 import { tracked } from '@glimmer/tracking';
 import { assert } from '@ember/debug';

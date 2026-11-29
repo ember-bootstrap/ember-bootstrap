@@ -1,9 +1,9 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { cancel, later, next, schedule, type Timer } from '@ember/runloop';
-import transitionEnd from 'ember-bootstrap/utils/transition-end';
-import { getDestinationElement } from 'ember-bootstrap/utils/dom';
-import usesTransition from 'ember-bootstrap/utils/decorators/uses-transition';
+import transitionEnd from '../utils/transition-end';
+import { getDestinationElement } from '../utils/dom';
+import usesTransition from '../utils/decorators/uses-transition';
 import { assert } from '@ember/debug';
 import { getViewBounds } from '@ember/-internals/views';
 import arg from '../utils/decorators/arg';

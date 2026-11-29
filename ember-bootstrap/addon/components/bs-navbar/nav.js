@@ -1,4 +1,4 @@
-import BsNavComponent from 'ember-bootstrap/components/bs-nav';
+import BsNavComponent from '../bs-nav';
 
 /**
  * Component for the `.nav` element within a [Components.Navbar](Components.Navbar.html)

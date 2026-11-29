@@ -1,5 +1,5 @@
 import Component from '@glimmer/component';
-import formValidationClass from 'ember-bootstrap/utils/form-validation-class';
+import formValidationClass from '../../../utils/form-validation-class';
 
 /**
 

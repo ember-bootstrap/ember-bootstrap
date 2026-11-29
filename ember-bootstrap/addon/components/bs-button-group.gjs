@@ -1,10 +1,10 @@
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { A, isArray } from '@ember/array';
-import bsSizeClass from 'ember-bootstrap/helpers/bs-size-class';
+import bsSizeClass from '../helpers/bs-size-class';
 import { hash } from '@ember/helper';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsButtonGroupButton from 'ember-bootstrap/components/bs-button-group/button';
+import bsDefault from '../helpers/bs-default';
+import BsButtonGroupButton from './bs-button-group/button';
 
 /**
   Bootstrap-style button group, that visually groups buttons, and optionally adds radio/checkbox like behaviour.

@@ -1,15 +1,15 @@
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { isPresent } from '@ember/utils';
-import TabPane from 'ember-bootstrap/components/bs-tab/pane';
+import TabPane from './bs-tab/pane';
 import { tracked } from '@glimmer/tracking';
 import { schedule } from '@ember/runloop';
 import didUpdate from '@ember/render-modifiers/modifiers/did-update';
 import { hash, fn } from '@ember/helper';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsNav from 'ember-bootstrap/components/bs-nav';
-import bsContains from 'ember-bootstrap/helpers/bs-contains';
-import bsEq from 'ember-bootstrap/helpers/bs-eq';
+import bsDefault from '../helpers/bs-default';
+import BsNav from './bs-nav';
+import bsContains from '../helpers/bs-contains';
+import bsEq from '../helpers/bs-eq';
 import { on } from '@ember/modifier';
 
 /**

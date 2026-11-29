@@ -1,6 +1,6 @@
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
-import arg from 'ember-bootstrap/utils/decorators/arg';
+import arg from '../../utils/decorators/arg';
 import { tracked } from '@glimmer/tracking';
 import { getOwnConfig, macroCondition } from '@embroider/macros';
 import type { EmberBootstrapMacrosConfig } from '../../macros-config';

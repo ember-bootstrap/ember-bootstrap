@@ -1,8 +1,8 @@
 import Component from '@glimmer/component';
 import arg from '../../utils/decorators/arg';
 import element_ from 'ember-element-helper/helpers/element';
-import bsTypeClass from 'ember-bootstrap/helpers/bs-type-class';
-import bsEq from 'ember-bootstrap/helpers/bs-eq';
+import bsTypeClass from '../../helpers/bs-type-class';
+import bsEq from '../../helpers/bs-eq';
 
 /**
  * Component to create the items for [List Group](Components.ListGroup.html).

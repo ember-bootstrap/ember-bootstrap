@@ -2,8 +2,8 @@ import Component from '@glimmer/component';
 import arg from '../utils/decorators/arg';
 import element_ from 'ember-element-helper/helpers/element';
 import { hash } from '@ember/helper';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsListGroupItem from 'ember-bootstrap/components/bs-list-group/item';
+import bsDefault from '../helpers/bs-default';
+import BsListGroupItem from './bs-list-group/item';
 
 /**
  Component for creating [Bootstrap List Groups](https://getbootstrap.com/docs/5.2/components/list-group/) with custom markup.

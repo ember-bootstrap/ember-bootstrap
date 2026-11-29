@@ -1,9 +1,9 @@
 /* global macroCondition */
 /* global macroGetOwnConfig */
 import Component from '@glimmer/component';
-import arg from 'ember-bootstrap/utils/decorators/arg';
-import bsEq from 'ember-bootstrap/helpers/bs-eq';
-import bsSizeClass from 'ember-bootstrap/helpers/bs-size-class';
+import arg from '../../../utils/decorators/arg';
+import bsEq from '../../../helpers/bs-eq';
+import bsSizeClass from '../../../helpers/bs-size-class';
 
 /**
 
