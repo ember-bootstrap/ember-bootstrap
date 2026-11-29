@@ -1,16 +1,7 @@
 'use strict';
 
-const BroccoliDebug = require('broccoli-debug');
-
 module.exports = {
   name: require('./package').name,
-
-  init() {
-    this._super.init.apply(this, arguments);
-    this.debugTree = BroccoliDebug.buildDebugCallback(
-      `ember-bootstrap:${this.name}`,
-    );
-  },
 
   included() {
     this._super.included.apply(this, arguments);
