@@ -2,8 +2,8 @@ import { module } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
 import { testBS4, testBS5 } from '../../../../../helpers/bootstrap';
-import { hbs } from 'ember-cli-htmlbars';
 import setupNoDeprecations from '../../../../../helpers/setup-no-deprecations';
+import BsForm from 'ember-bootstrap/components/bs-form';
 
 module(
   'Integration | Component | bs form/element/control/switch',
@@ -12,9 +12,13 @@ module(
     setupNoDeprecations(hooks);
 
     testBS4('it renders', async function (assert) {
-      await render(hbs`<BsForm as |form|>
-  <form.element @controlType='switch' />
-</BsForm>`);
+      await render(
+        <template>
+          <BsForm as |form|>
+            <form.element @controlType="switch" />
+          </BsForm>
+        </template>,
+      );
 
       assert
         .dom('input[type=checkbox]')
@@ -25,9 +29,13 @@ module(
     });
 
     testBS5('it renders', async function (assert) {
-      await render(hbs`<BsForm as |form|>
-  <form.element @controlType='switch' />
-</BsForm>`);
+      await render(
+        <template>
+          <BsForm as |form|>
+            <form.element @controlType="switch" />
+          </BsForm>
+        </template>,
+      );
 
       assert
         .dom('input[type=checkbox]')

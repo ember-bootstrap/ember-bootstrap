@@ -1,30 +1,31 @@
 import { A } from '@ember/array';
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { click, render } from '@ember/test-helpers';
-import { hbs } from 'ember-cli-htmlbars';
+import { click, render, rerender } from '@ember/test-helpers';
+import { tracked } from '@glimmer/tracking';
 import setupNoDeprecations from '../../helpers/setup-no-deprecations';
 import { testBS5, testForBootstrap } from '../../helpers/bootstrap';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import sinon from 'sinon';
+import BsButtonGroup from 'ember-bootstrap/components/bs-button-group';
+
+class State {
+  @tracked value;
+}
 
 module('Integration | Component | bs-button-group', function (hooks) {
   setupRenderingTest(hooks);
   setupNoDeprecations(hooks);
 
-  hooks.beforeEach(function () {
-    this.actions = {};
-    this.send = (actionName, ...args) =>
-      this.actions[actionName].apply(this, args);
-  });
-
   test('button group has correct CSS classes', async function (assert) {
     await render(
-      hbs`<BsButtonGroup @size='lg' as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+      <template>
+        <BsButtonGroup @size="lg" as |bg|>
+          <bg.button @value={{1}}>1</bg.button>
+          <bg.button @value={{2}}>2</bg.button>
+          <bg.button @value={{3}}>3</bg.button>
+        </BsButtonGroup>
+      </template>,
     );
 
     assert.dom('.btn-group').exists('has btn-group class');
@@ -33,18 +34,19 @@ module('Integration | Component | bs-button-group', function (hooks) {
   });
 
   test('button arguments propagate', async function (assert) {
-    for (let type of [undefined, 'radio', 'checkbox']) {
-      this.set('type', type);
+    for (const type of [undefined, 'radio', 'checkbox']) {
       await render(
-        hbs`<BsButtonGroup @type={{this.type}} as |bg|>
-  <bg.button
-    @value={{1}}
-    @type='primary'
-    @size='lg'
-    @defaultText='some label'
-    data-test-button
-  />
-</BsButtonGroup>`,
+        <template>
+          <BsButtonGroup @type={{type}} as |bg|>
+            <bg.button
+              @value={{1}}
+              @type="primary"
+              @size="lg"
+              @defaultText="some label"
+              data-test-button
+            />
+          </BsButtonGroup>
+        </template>,
       );
 
       assert
@@ -62,11 +64,13 @@ module('Integration | Component | bs-button-group', function (hooks) {
     'radio button group render as radio toggle buttons',
     async function (assert) {
       await render(
-        hbs`<BsButtonGroup @type='radio' as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+        <template>
+          <BsButtonGroup @type="radio" as |bg|>
+            <bg.button @value={{1}}>1</bg.button>
+            <bg.button @value={{2}}>2</bg.button>
+            <bg.button @value={{3}}>3</bg.button>
+          </BsButtonGroup>
+        </template>,
       );
 
       assert.dom('.btn-group').exists('has btn-group class');
@@ -88,11 +92,13 @@ module('Integration | Component | bs-button-group', function (hooks) {
     'checkbox button group render as checkbox toggle buttons',
     async function (assert) {
       await render(
-        hbs`<BsButtonGroup @type='checkbox' as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+        <template>
+          <BsButtonGroup @type="checkbox" as |bg|>
+            <bg.button @value={{1}}>1</bg.button>
+            <bg.button @value={{2}}>2</bg.button>
+            <bg.button @value={{3}}>3</bg.button>
+          </BsButtonGroup>
+        </template>,
       );
 
       assert.dom('.btn-group').exists('has btn-group class');
@@ -112,11 +118,13 @@ module('Integration | Component | bs-button-group', function (hooks) {
 
   test('button group supports vertical layout', async function (assert) {
     await render(
-      hbs`<BsButtonGroup @vertical={{true}} as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+      <template>
+        <BsButtonGroup @vertical={{true}} as |bg|>
+          <bg.button @value={{1}}>1</bg.button>
+          <bg.button @value={{2}}>2</bg.button>
+          <bg.button @value={{3}}>3</bg.button>
+        </BsButtonGroup>
+      </template>,
     );
 
     assert.dom('.btn-group').doesNotExist('has not btn-group class');
@@ -124,25 +132,27 @@ module('Integration | Component | bs-button-group', function (hooks) {
   });
 
   test('radio button group calls onChange with value of selected button', async function (assert) {
-    let action = sinon.spy();
-    this.change = action;
+    const changeAction = sinon.spy();
+    const state = new State();
     await render(
-      hbs`<BsButtonGroup
-  @type='radio'
-  @value={{this.value}}
-  @onChange={{this.change}}
-  as |bg|
->
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+      <template>
+        <BsButtonGroup
+          @type="radio"
+          @value={{state.value}}
+          @onChange={{changeAction}}
+          as |bg|
+        >
+          <bg.button @value={{1}}>1</bg.button>
+          <bg.button @value={{2}}>2</bg.button>
+          <bg.button @value={{3}}>3</bg.button>
+        </BsButtonGroup>
+      </template>,
     );
 
     for (let i = 0; i < 3; i++) {
       await click(`.btn:nth-of-type(${i + 1})`);
       assert.ok(
-        action.calledWith(i + 1),
+        changeAction.calledWith(i + 1),
         'onChange has been called with correct value',
       );
     }
@@ -151,22 +161,26 @@ module('Integration | Component | bs-button-group', function (hooks) {
   test('checkbox button group calls onChange with value of all selected buttons', async function (assert) {
     assert.expect(1);
     let expectedValue = [1, 2];
-    this.change = (value) => {
+    const change = (value) => {
       assert.deepEqual(value, expectedValue);
     };
+    const state = new State();
     await render(
-      hbs`<BsButtonGroup
-  @type='checkbox'
-  @value={{this.value}}
-  @onChange={{this.change}}
-  as |bg|
->
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+      <template>
+        <BsButtonGroup
+          @type="checkbox"
+          @value={{state.value}}
+          @onChange={{change}}
+          as |bg|
+        >
+          <bg.button @value={{1}}>1</bg.button>
+          <bg.button @value={{2}}>2</bg.button>
+          <bg.button @value={{3}}>3</bg.button>
+        </BsButtonGroup>
+      </template>,
     );
-    this.set('value', [1]);
+    state.value = [1];
+    await rerender();
     await click('.btn:nth-of-type(2)');
   });
 
@@ -174,16 +188,20 @@ module('Integration | Component | bs-button-group', function (hooks) {
     [3, 4],
     'radio button group with value set activates button with same value',
     async function (assert) {
+      const state = new State();
       await render(
-        hbs`<BsButtonGroup @type='radio' @value={{this.value}} as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+        <template>
+          <BsButtonGroup @type="radio" @value={{state.value}} as |bg|>
+            <bg.button @value={{1}}>1</bg.button>
+            <bg.button @value={{2}}>2</bg.button>
+            <bg.button @value={{3}}>3</bg.button>
+          </BsButtonGroup>
+        </template>,
       );
-      this.set('value', 1);
+      state.value = 1;
+      await rerender();
 
-      assert.equal(this.value, 1, 'value must match set value');
+      assert.equal(state.value, 1, 'value must match set value');
 
       // check button's active property
       for (let k = 0; k < 3; k++) {
@@ -201,16 +219,20 @@ module('Integration | Component | bs-button-group', function (hooks) {
   testBS5(
     'radio button group with value set activates button with same value',
     async function (assert) {
+      const state = new State();
       await render(
-        hbs`<BsButtonGroup @type='radio' @value={{this.value}} as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+        <template>
+          <BsButtonGroup @type="radio" @value={{state.value}} as |bg|>
+            <bg.button @value={{1}}>1</bg.button>
+            <bg.button @value={{2}}>2</bg.button>
+            <bg.button @value={{3}}>3</bg.button>
+          </BsButtonGroup>
+        </template>,
       );
-      this.set('value', 1);
+      state.value = 1;
+      await rerender();
 
-      assert.equal(this.value, 1, 'value must match set value');
+      assert.equal(state.value, 1, 'value must match set value');
 
       // check button's active property
       for (let k = 0; k < 3; k++) {
@@ -230,16 +252,20 @@ module('Integration | Component | bs-button-group', function (hooks) {
     'checkbox button group with value set activates buttons with same value',
     async function (assert) {
       let value = A([1, 3]);
+      const state = new State();
       await render(
-        hbs`<BsButtonGroup @type='checkbox' @value={{this.value}} as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+        <template>
+          <BsButtonGroup @type="checkbox" @value={{state.value}} as |bg|>
+            <bg.button @value={{1}}>1</bg.button>
+            <bg.button @value={{2}}>2</bg.button>
+            <bg.button @value={{3}}>3</bg.button>
+          </BsButtonGroup>
+        </template>,
       );
-      this.set('value', value);
+      state.value = value;
+      await rerender();
 
-      assert.deepEqual(this.value, value, 'value must match set value');
+      assert.deepEqual(state.value, value, 'value must match set value');
 
       // check button's active property
       for (let k = 0; k < 3; k++) {
@@ -258,16 +284,20 @@ module('Integration | Component | bs-button-group', function (hooks) {
     'checkbox button group with value set activates buttons with same value',
     async function (assert) {
       let value = A([1, 3]);
+      const state = new State();
       await render(
-        hbs`<BsButtonGroup @type='checkbox' @value={{this.value}} as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+        <template>
+          <BsButtonGroup @type="checkbox" @value={{state.value}} as |bg|>
+            <bg.button @value={{1}}>1</bg.button>
+            <bg.button @value={{2}}>2</bg.button>
+            <bg.button @value={{3}}>3</bg.button>
+          </BsButtonGroup>
+        </template>,
       );
-      this.set('value', value);
+      state.value = value;
+      await rerender();
 
-      assert.deepEqual(this.value, value, 'value must match set value');
+      assert.deepEqual(state.value, value, 'value must match set value');
 
       // check button's active property
       for (let k = 0; k < 3; k++) {
@@ -286,17 +316,21 @@ module('Integration | Component | bs-button-group', function (hooks) {
     [3, 4],
     'setting radio button group value activates button with same value',
     async function (assert) {
+      const state = new State();
       await render(
-        hbs`<BsButtonGroup @type='radio' @value={{this.value}} as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+        <template>
+          <BsButtonGroup @type="radio" @value={{state.value}} as |bg|>
+            <bg.button @value={{1}}>1</bg.button>
+            <bg.button @value={{2}}>2</bg.button>
+            <bg.button @value={{3}}>3</bg.button>
+          </BsButtonGroup>
+        </template>,
       );
 
       for (let i = 0; i < 3; i++) {
-        this.set('value', i + 1);
-        assert.equal(this.value, i + 1, 'value must match set value');
+        state.value = i + 1;
+        await rerender();
+        assert.equal(state.value, i + 1, 'value must match set value');
 
         // check button's active property
         for (let k = 0; k < 3; k++) {
@@ -315,17 +349,21 @@ module('Integration | Component | bs-button-group', function (hooks) {
   testBS5(
     'setting radio button group value activates button with same value',
     async function (assert) {
+      const state = new State();
       await render(
-        hbs`<BsButtonGroup @type='radio' @value={{this.value}} as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+        <template>
+          <BsButtonGroup @type="radio" @value={{state.value}} as |bg|>
+            <bg.button @value={{1}}>1</bg.button>
+            <bg.button @value={{2}}>2</bg.button>
+            <bg.button @value={{3}}>3</bg.button>
+          </BsButtonGroup>
+        </template>,
       );
 
       for (let i = 0; i < 3; i++) {
-        this.set('value', i + 1);
-        assert.equal(this.value, i + 1, 'value must match set value');
+        state.value = i + 1;
+        await rerender();
+        assert.equal(state.value, i + 1, 'value must match set value');
 
         // check button's active property
         for (let k = 0; k < 3; k++) {
@@ -345,17 +383,21 @@ module('Integration | Component | bs-button-group', function (hooks) {
     [3, 4],
     'setting checkbox button group value with array of values activates buttons with same value',
     async function (assert) {
+      const state = new State();
       await render(
-        hbs`<BsButtonGroup @type='checkbox' @value={{this.value}} as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+        <template>
+          <BsButtonGroup @type="checkbox" @value={{state.value}} as |bg|>
+            <bg.button @value={{1}}>1</bg.button>
+            <bg.button @value={{2}}>2</bg.button>
+            <bg.button @value={{3}}>3</bg.button>
+          </BsButtonGroup>
+        </template>,
       );
 
       let value = A([1, 3]);
-      this.set('value', value);
-      assert.deepEqual(this.value, value, 'value must match set value');
+      state.value = value;
+      await rerender();
+      assert.deepEqual(state.value, value, 'value must match set value');
 
       // check button's active property
       for (let k = 0; k < 3; k++) {
@@ -373,17 +415,21 @@ module('Integration | Component | bs-button-group', function (hooks) {
   testBS5(
     'setting checkbox button group value with array of values activates buttons with same value',
     async function (assert) {
+      const state = new State();
       await render(
-        hbs`<BsButtonGroup @type='checkbox' @value={{this.value}} as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+        <template>
+          <BsButtonGroup @type="checkbox" @value={{state.value}} as |bg|>
+            <bg.button @value={{1}}>1</bg.button>
+            <bg.button @value={{2}}>2</bg.button>
+            <bg.button @value={{3}}>3</bg.button>
+          </BsButtonGroup>
+        </template>,
       );
 
       let value = A([1, 3]);
-      this.set('value', value);
-      assert.deepEqual(this.value, value, 'value must match set value');
+      state.value = value;
+      await rerender();
+      assert.deepEqual(state.value, value, 'value must match set value');
 
       // check button's active property
       for (let k = 0; k < 3; k++) {
@@ -399,36 +445,47 @@ module('Integration | Component | bs-button-group', function (hooks) {
   );
 
   test('when clicking active radio button, onChange must not be called', async function (assert) {
-    let action = sinon.spy();
-    this.change = action;
+    const changeAction = sinon.spy();
     await render(
-      hbs`<BsButtonGroup @type='radio' @value={{1}} @onChange={{this.change}} as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+      <template>
+        <BsButtonGroup
+          @type="radio"
+          @value={{1}}
+          @onChange={{changeAction}}
+          as |bg|
+        >
+          <bg.button @value={{1}}>1</bg.button>
+          <bg.button @value={{2}}>2</bg.button>
+          <bg.button @value={{3}}>3</bg.button>
+        </BsButtonGroup>
+      </template>,
     );
 
     await click('.btn:nth-of-type(1)');
-    assert.notOk(action.called, 'onChange has not been called');
+    assert.notOk(changeAction.called, 'onChange has not been called');
   });
 
   testForBootstrap(
     [3, 4],
     'setting radio button group value to null sets buttons active state to false',
     async function (assert) {
+      const state = new State();
       await render(
-        hbs`<BsButtonGroup @type='radio' @value={{this.value}} as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+        <template>
+          <BsButtonGroup @type="radio" @value={{state.value}} as |bg|>
+            <bg.button @value={{1}}>1</bg.button>
+            <bg.button @value={{2}}>2</bg.button>
+            <bg.button @value={{3}}>3</bg.button>
+          </BsButtonGroup>
+        </template>,
       );
 
       for (let i = 0; i < 3; i++) {
-        this.set('value', i + 1);
-        this.set('value', null);
-        assert.equal(this.value, null, 'value must be null');
+        state.value = i + 1;
+        await rerender();
+        state.value = null;
+        await rerender();
+        assert.equal(state.value, null, 'value must be null');
         // check button's active property
         for (let k = 0; k < 3; k++) {
           assert
@@ -442,18 +499,23 @@ module('Integration | Component | bs-button-group', function (hooks) {
   testBS5(
     'setting radio button group value to null sets buttons active state to false',
     async function (assert) {
+      const state = new State();
       await render(
-        hbs`<BsButtonGroup @type='radio' @value={{this.value}} as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+        <template>
+          <BsButtonGroup @type="radio" @value={{state.value}} as |bg|>
+            <bg.button @value={{1}}>1</bg.button>
+            <bg.button @value={{2}}>2</bg.button>
+            <bg.button @value={{3}}>3</bg.button>
+          </BsButtonGroup>
+        </template>,
       );
 
       for (let i = 0; i < 3; i++) {
-        this.set('value', i + 1);
-        this.set('value', null);
-        assert.equal(this.value, null, 'value must be null');
+        state.value = i + 1;
+        await rerender();
+        state.value = null;
+        await rerender();
+        assert.equal(state.value, null, 'value must be null');
         // check button's active property
         for (let k = 0; k < 3; k++) {
           assert
@@ -466,31 +528,31 @@ module('Integration | Component | bs-button-group', function (hooks) {
 
   test('clicking button group does not change public value property', async function (assert) {
     let value = A([1]);
-    this.set('value', value);
+    const state = new State();
+    state.value = value;
     await render(
-      hbs`<BsButtonGroup
-  @type='checkbox'
-  @value={{this.value}}
-  @onChange={{this.change}}
-  as |bg|
->
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+      <template>
+        <BsButtonGroup @type="checkbox" @value={{state.value}} as |bg|>
+          <bg.button @value={{1}}>1</bg.button>
+          <bg.button @value={{2}}>2</bg.button>
+          <bg.button @value={{3}}>3</bg.button>
+        </BsButtonGroup>
+      </template>,
     );
 
     await click('.btn:nth-of-type(3)');
-    assert.equal(this.value, value, 'Does not change value property');
+    assert.equal(state.value, value, 'Does not change value property');
   });
 
   test('it passes accessibility checks', async function (assert) {
     await render(
-      hbs`<BsButtonGroup as |bg|>
-  <bg.button @value={{1}}>1</bg.button>
-  <bg.button @value={{2}}>2</bg.button>
-  <bg.button @value={{3}}>3</bg.button>
-</BsButtonGroup>`,
+      <template>
+        <BsButtonGroup as |bg|>
+          <bg.button @value={{1}}>1</bg.button>
+          <bg.button @value={{2}}>2</bg.button>
+          <bg.button @value={{3}}>3</bg.button>
+        </BsButtonGroup>
+      </template>,
     );
 
     await a11yAudit();

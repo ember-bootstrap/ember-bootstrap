@@ -1,8 +1,8 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
-import { hbs } from 'ember-cli-htmlbars';
 import setupNoDeprecations from '../../../../helpers/setup-no-deprecations';
+import BsFormElementFeedbackIcon from 'ember-bootstrap/components/bs-form/element/feedback-icon';
 
 module(
   'Integration | Component | bs form/element/feedback icon',
@@ -11,14 +11,18 @@ module(
     setupNoDeprecations(hooks);
 
     test('is empty by default', async function (assert) {
-      await render(hbs`<BsForm::Element::FeedbackIcon @show={{false}} />`);
+      await render(
+        <template><BsFormElementFeedbackIcon @show={{false}} /></template>,
+      );
 
       assert.dom('.form-control-feedback').doesNotExist();
     });
 
     test('shows icon', async function (assert) {
       await render(
-        hbs`<BsForm::Element::FeedbackIcon @show={{true}} @iconName='foo' />`,
+        <template>
+          <BsFormElementFeedbackIcon @show={{true}} @iconName="foo" />
+        </template>,
       );
 
       assert.dom('.form-control-feedback.foo').exists({ count: 1 });

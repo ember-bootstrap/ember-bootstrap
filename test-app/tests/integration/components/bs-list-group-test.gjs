@@ -1,13 +1,13 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
-import { hbs } from 'ember-cli-htmlbars';
+import BsListGroup from 'ember-bootstrap/components/bs-list-group';
 
 module('Integration | Component | bs-list-group', function (hooks) {
   setupRenderingTest(hooks);
 
   test('bs-list-group has correct default markup', async function (assert) {
-    await render(hbs`<BsListGroup />`);
+    await render(<template><BsListGroup /></template>);
 
     assert
       .dom('ul')
@@ -16,7 +16,9 @@ module('Integration | Component | bs-list-group', function (hooks) {
   });
 
   test('custom HTML-attributes can be added to list', async function (assert) {
-    await render(hbs`<BsListGroup class='custom' role='list' data-test />`);
+    await render(
+      <template><BsListGroup class="custom" role="list" data-test /></template>,
+    );
     assert
       .dom('ul.list-group')
       .hasClass('custom', 'class can be added')
@@ -25,7 +27,7 @@ module('Integration | Component | bs-list-group', function (hooks) {
   });
 
   test('bs-list-group can be numbered', async function (assert) {
-    await render(hbs`<BsListGroup @numbered={{true}} />`);
+    await render(<template><BsListGroup @numbered={{true}} /></template>);
 
     assert
       .dom('ol')
@@ -35,7 +37,7 @@ module('Integration | Component | bs-list-group', function (hooks) {
   });
 
   test('bs-list-group can be borderless', async function (assert) {
-    await render(hbs`<BsListGroup @flush={{true}} />`);
+    await render(<template><BsListGroup @flush={{true}} /></template>);
 
     assert
       .dom('ul')
@@ -43,7 +45,7 @@ module('Integration | Component | bs-list-group', function (hooks) {
   });
 
   test('bs-list-group can be horizontal', async function (assert) {
-    await render(hbs`<BsListGroup @horizontal={{true}} />`);
+    await render(<template><BsListGroup @horizontal={{true}} /></template>);
 
     assert
       .dom('ul')
@@ -52,7 +54,9 @@ module('Integration | Component | bs-list-group', function (hooks) {
 
   test('bs-list-group can be horizontal for selected screen size', async function (assert) {
     await render(
-      hbs`<BsListGroup @horizontal={{true}} @horizontalSize='sm' />`,
+      <template>
+        <BsListGroup @horizontal={{true}} @horizontalSize="sm" />
+      </template>,
     );
 
     assert

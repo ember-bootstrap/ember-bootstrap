@@ -1,30 +1,38 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
-import { hbs } from 'ember-cli-htmlbars';
 import setupNoDeprecations from '../../../helpers/setup-no-deprecations';
+import BsNavbarContent from 'ember-bootstrap/components/bs-navbar/content';
 
 module('Integration | Component | bs-navbar/content', function (hooks) {
   setupRenderingTest(hooks);
   setupNoDeprecations(hooks);
 
   test('it renders', async function (assert) {
-    await render(hbs`<BsNavbar::Content />`);
+    await render(<template><BsNavbarContent /></template>);
 
     assert.dom('*').hasText('');
 
     // Template block usage:
-    await render(hbs`<BsNavbar::Content>
-  template block text
-</BsNavbar::Content>`);
+    await render(
+      <template>
+        <BsNavbarContent>
+          template block text
+        </BsNavbarContent>
+      </template>,
+    );
 
     assert.dom('*').hasText('template block text');
   });
 
   test('it has correct markup', async function (assert) {
-    await render(hbs`<BsNavbar::Content>
-  Content
-</BsNavbar::Content>`);
+    await render(
+      <template>
+        <BsNavbarContent>
+          Content
+        </BsNavbarContent>
+      </template>,
+    );
 
     assert.dom('*').hasText('Content');
     assert
