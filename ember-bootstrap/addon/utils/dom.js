@@ -6,9 +6,13 @@
  */
 
 import { getOwner } from '@ember/application';
-import { DEBUG } from '@glimmer/env';
 import { warn } from '@ember/debug';
-import { importSync, isTesting } from '@embroider/macros';
+import {
+  importSync,
+  isDevelopingApp,
+  isTesting,
+  macroCondition,
+} from '@embroider/macros';
 
 function childNodesOfElement(element) {
   let children = [];
@@ -67,26 +71,28 @@ export function getDestinationElement(context) {
   let destinationElement =
     findElementById(dom, id) || findElemementByIdInShadowDom(context, id);
 
-  if (DEBUG && !destinationElement) {
-    if (isTesting() && typeof FastBoot === 'undefined') {
-      let id;
-      try {
-        id = importSync('@ember/test-helpers/dom/get-root-element').default()
-          .id;
-      } catch (ex) {
-        // no op
+  if (macroCondition(isDevelopingApp())) {
+    if (!destinationElement) {
+      if (isTesting() && typeof FastBoot === 'undefined') {
+        let id;
+        try {
+          id = importSync('@ember/test-helpers/dom/get-root-element').default()
+            .id;
+        } catch (ex) {
+          // no op
+        }
+        if (!id) {
+          return document.querySelector('#ember-testing');
+        }
+        return document.getElementById(id);
       }
-      if (!id) {
-        return document.querySelector('#ember-testing');
-      }
-      return document.getElementById(id);
-    }
 
-    warn(
-      `No wormhole destination element found for component ${context}. Add \`<div id="ember-bootstrap-wormhole"></div>\` to \`app/index.html\` or \`app/templates/application.hbs\`!`,
-      false,
-      { id: 'ember-bootstrap.no-destination-element' },
-    );
+      warn(
+        `No wormhole destination element found for component ${context}. Add \`<div id="ember-bootstrap-wormhole"></div>\` to \`app/index.html\` or \`app/templates/application.hbs\`!`,
+        false,
+        { id: 'ember-bootstrap.no-destination-element' },
+      );
+    }
   }
 
   return destinationElement;
