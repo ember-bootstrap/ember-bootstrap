@@ -1,10 +1,11 @@
-import bsEq from 'ember-bootstrap/helpers/bs-eq';
 import { on } from '@ember/modifier';
 import { fn } from '@ember/helper';
 import { LinkTo } from '@ember/routing';
 import BsNav from 'ember-bootstrap/components/bs-nav';
 import BsTab from 'ember-bootstrap/components/bs-tab';
 import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
+
+const eq = (a, b) => a === b;
 
 <template>
   <h2>Simple example</h2>
@@ -145,7 +146,7 @@ import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
           <a
             id="tab-custom-pane-1"
             href="#pane1"
-            class="nav-link {{if (bsEq tab.activeId 'pane1') 'active'}}"
+            class="nav-link {{if (eq tab.activeId 'pane1') 'active'}}"
             role="tab"
             {{on "click" (fn tab.select "pane1")}}
           >
@@ -161,7 +162,7 @@ import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
           <a
             id="tab-custom-pane-2"
             href="#pane1"
-            class="nav-link {{if (bsEq tab.activeId 'pane2') 'active'}}"
+            class="nav-link {{if (eq tab.activeId 'pane2') 'active'}}"
             role="tab"
             {{on "click" (fn tab.select "pane2")}}
           >
@@ -208,6 +209,11 @@ import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
   <div class="highlight">
     <CodeSnippet @name="tab-custom.gjs" />
   </div>
+  <p>
+    <code>eq</code>
+    is a plain function used as a helper, defined as
+    <code>const eq = (a, b) =&gt; a === b;</code>
+  </p>
   <h2>
     Routable tabs
   </h2>

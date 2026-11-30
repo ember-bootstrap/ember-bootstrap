@@ -6,6 +6,7 @@ declare const config: {
   rootURL: string;
   APP: Record<string, unknown>;
   bootstrapVersion: number;
+  embroiderOptimized: boolean;
 };
 
 export default config;

@@ -20,6 +20,10 @@ module.exports = function (environment) {
     },
 
     bootstrapVersion: parseInt(process.env.BOOTSTRAPVERSION, 10) || 5,
+    // Embroider's optimized mode resolves components statically at build time.
+    // Components that are not used in any template are not available at runtime.
+    embroiderOptimized:
+      process.env.EMBROIDER_TEST_SETUP_OPTIONS === 'optimized',
     fastboot: {
       hostWhitelist: [/^localhost:\d+$/],
     },
