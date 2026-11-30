@@ -1,30 +1,39 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
-import { hbs } from 'ember-cli-htmlbars';
 import setupNoDeprecations from '../../../helpers/setup-no-deprecations';
+import BsNavbar from 'ember-bootstrap/components/bs-navbar';
+import BsNavbarNav from 'ember-bootstrap/components/bs-navbar/nav';
 
 module('Integration | Component | bs-navbar/nav', function (hooks) {
   setupRenderingTest(hooks);
   setupNoDeprecations(hooks);
 
   test('it renders', async function (assert) {
-    await render(hbs`<BsNavbar::Nav />`);
+    await render(<template><BsNavbarNav /></template>);
 
     assert.dom('*').hasText('');
 
     // Template block usage:
-    await render(hbs`<BsNavbar::Nav>
-  template block text
-</BsNavbar::Nav>`);
+    await render(
+      <template>
+        <BsNavbarNav>
+          template block text
+        </BsNavbarNav>
+      </template>,
+    );
 
     assert.dom('*').hasText('template block text');
   });
 
   test('it has correct markup', async function (assert) {
-    await render(hbs`<BsNavbar::Nav>
-  Nav
-</BsNavbar::Nav>`);
+    await render(
+      <template>
+        <BsNavbarNav>
+          Nav
+        </BsNavbarNav>
+      </template>,
+    );
 
     assert.dom('*').hasText('Nav');
     assert
@@ -42,7 +51,7 @@ module('Integration | Component | bs-navbar/nav', function (hooks) {
   });
 
   test('it no longer supports the justified option', async function (assert) {
-    await render(hbs`<BsNavbar::Nav @justified={{true}} />`);
+    await render(<template><BsNavbarNav @justified={{true}} /></template>);
 
     assert
       .dom('.navbar-justified')
@@ -52,26 +61,34 @@ module('Integration | Component | bs-navbar/nav', function (hooks) {
   test('link has nav-link class', async function (assert) {
     this.owner.setupRouter();
 
-    await render(hbs`<BsNavbar as |navbar|>
-  <navbar.nav as |nav|>
-    <nav.item>
-      <nav.link-to @route='index'>Link</nav.link-to>
-    </nav.item>
-  </navbar.nav>
-</BsNavbar>`);
+    await render(
+      <template>
+        <BsNavbar as |navbar|>
+          <navbar.nav as |nav|>
+            <nav.item>
+              <nav.link-to @route="index">Link</nav.link-to>
+            </nav.item>
+          </navbar.nav>
+        </BsNavbar>
+      </template>,
+    );
     assert.dom('a').hasClass('nav-link');
   });
 
   test('link has href attribute', async function (assert) {
     this.owner.setupRouter();
 
-    await render(hbs`<BsNavbar as |navbar|>
-  <navbar.nav as |nav|>
-    <nav.item>
-      <nav.link-to @route='acceptance.modal'>Link</nav.link-to>
-    </nav.item>
-  </navbar.nav>
-</BsNavbar>`);
+    await render(
+      <template>
+        <BsNavbar as |navbar|>
+          <navbar.nav as |nav|>
+            <nav.item>
+              <nav.link-to @route="acceptance.modal">Link</nav.link-to>
+            </nav.item>
+          </navbar.nav>
+        </BsNavbar>
+      </template>,
+    );
     assert.dom('a').hasAttribute('href', '/acceptance/modal');
   });
 });

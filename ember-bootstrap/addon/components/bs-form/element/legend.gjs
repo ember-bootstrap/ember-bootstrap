@@ -1,7 +1,7 @@
 /* global macroCondition */
 /* global macroGetOwnConfig */
-import FormElementLabel from 'ember-bootstrap/components/bs-form/element/label';
-import bsSizeClass from 'ember-bootstrap/helpers/bs-size-class';
+import FormElementLabel from './label';
+import bsSizeClass from '../../../helpers/bs-size-class';
 
 export default class FormElementLegend extends FormElementLabel {
   <template>

@@ -1,7 +1,7 @@
 import { action } from '@ember/object';
 import Control from '../control';
-import sizeClass from 'ember-bootstrap/utils/size-class';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
+import sizeClass from '../../../../utils/size-class';
+import bsDefault from '../../../../helpers/bs-default';
 import { on } from '@ember/modifier';
 
 /**

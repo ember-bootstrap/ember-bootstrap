@@ -9,9 +9,9 @@ import { cached, tracked } from '@glimmer/tracking';
 import { modifier } from 'ember-modifier';
 import { on } from '@ember/modifier';
 import { hash } from '@ember/helper';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsFormElement from 'ember-bootstrap/components/bs-form/element';
-import BsButton from 'ember-bootstrap/components/bs-button';
+import bsDefault from '../helpers/bs-default';
+import BsFormElement from './bs-form/element';
+import BsButton from './bs-button';
 
 /**
   Render a form with the appropriate Bootstrap layout class (see `formLayout`).

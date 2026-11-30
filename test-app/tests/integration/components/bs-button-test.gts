@@ -1,19 +1,26 @@
-import { run } from '@ember/runloop';
 import { module } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { click, find, render, settled, waitUntil } from '@ember/test-helpers';
+import {
+  click,
+  find,
+  render,
+  rerender,
+  settled,
+  waitUntil,
+} from '@ember/test-helpers';
+import { on } from '@ember/modifier';
+import { tracked } from '@glimmer/tracking';
 import {
   defaultButtonClass,
   test,
   testForBootstrap,
 } from '../../helpers/bootstrap';
 import { defer } from '../../helpers/defer';
-import { hbs } from 'ember-cli-htmlbars';
 import setupNoDeprecations from '../../helpers/setup-no-deprecations';
 import { setupAssertionsForErrorsNotHandledByEmberOnError } from '../../helpers/assert-errors';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
-import sinon, { type SinonSpy } from 'sinon';
-import type { CustomTestContext } from '../../helpers';
+import sinon from 'sinon';
+import BsButton from 'ember-bootstrap/components/bs-button';
 
 module('Integration | Component | bs-button', function (hooks) {
   setupRenderingTest(hooks);
@@ -21,7 +28,11 @@ module('Integration | Component | bs-button', function (hooks) {
   setupAssertionsForErrorsNotHandledByEmberOnError(hooks);
 
   test('button has correct default markup', async function (assert) {
-    await render(hbs`<BsButton>Test</BsButton>`);
+    await render(
+      <template>
+        <BsButton>Test</BsButton>
+      </template>,
+    );
 
     assert.dom('button').hasClass('btn', 'button has btn class');
     assert
@@ -30,13 +41,21 @@ module('Integration | Component | bs-button', function (hooks) {
   });
 
   test('button has correct size', async function (assert) {
-    await render(hbs`<BsButton @size='lg'>Test</BsButton>`);
+    await render(
+      <template>
+        <BsButton @size="lg">Test</BsButton>
+      </template>,
+    );
 
     assert.dom('button').hasClass('btn-lg', 'button has size class');
   });
 
   test('button has correct type', async function (assert) {
-    await render(hbs`<BsButton @type='primary'>Test</BsButton>`);
+    await render(
+      <template>
+        <BsButton @type="primary">Test</BsButton>
+      </template>,
+    );
 
     assert.dom('button').hasClass('btn', 'button has btn class');
     assert.dom('button').hasClass('btn-primary', 'button has type class');
@@ -49,26 +68,36 @@ module('Integration | Component | bs-button', function (hooks) {
   });
 
   test('button can be active', async function (assert) {
-    await render(hbs`<BsButton @active={{true}}>Test</BsButton>`);
+    await render(
+      <template>
+        <BsButton @active={{true}}>Test</BsButton>
+      </template>,
+    );
 
     assert.dom('button').hasClass('active', 'button has active class');
   });
 
   testForBootstrap([3, 4], 'button can be block', async function (assert) {
-    await render(hbs`{{! template-lint-disable no-capital-arguments }}
-<BsButton @block={{true}}>Test</BsButton>`);
+    await render(
+      <template>
+        {{! template-lint-disable no-capital-arguments }}
+        <BsButton @block={{true}}>Test</BsButton>
+      </template>,
+    );
 
     assert.dom('button').hasClass('btn-block', 'button has block class');
   });
 
   test('button has HTML attributes', async function (assert) {
     await render(
-      hbs`<BsButton
-  id='test'
-  disabled={{true}}
-  title='title'
-  type='submit'
->Test</BsButton>`,
+      <template>
+        <BsButton
+          id="test"
+          disabled={{true}}
+          title="title"
+          type="submit"
+        >Test</BsButton>
+      </template>,
     );
 
     assert.equal(
@@ -87,84 +116,91 @@ module('Integration | Component | bs-button', function (hooks) {
   });
 
   test('button has default label', async function (assert) {
-    await render(hbs`<BsButton @defaultText='test' />`);
+    await render(<template><BsButton @defaultText="test" /></template>);
     assert.dom('button').hasText('test');
   });
 
   test('button has default type "button"', async function (assert) {
-    await render(hbs`<BsButton />`);
+    await render(<template><BsButton /></template>);
     assert.equal(this.element.querySelector('button')?.type, 'button');
   });
 
   test('button with icon property shows icon', async function (assert) {
-    await render(hbs`<BsButton @icon='fas fa-check' />`);
+    await render(<template><BsButton @icon="fas fa-check" /></template>);
 
     assert.dom('button i').hasClass('fas');
     assert.dom('button i').hasClass('fa-check');
   });
 
   test('button with outline property shows as outline', async function (assert) {
-    await render(hbs`<BsButton @type='primary' @outline={{true}} />`);
+    await render(
+      <template><BsButton @type="primary" @outline={{true}} /></template>,
+    );
     assert.dom('button').hasClass('btn-outline-primary');
     assert.dom('button').doesNotHaveClass('btn-primary');
   });
 
-  test<
-    CustomTestContext & { active: boolean }
-  >('button with iconActive and iconInactive properties shows icon depending on active state', async function (assert) {
-    this.active = false;
-    await render<typeof this>(
-      hbs`<BsButton
-  @active={{this.active}}
-  @iconInactive='fas fa-plus'
-  @iconActive='fas fa-minus'
-/>`,
+  test('button with iconActive and iconInactive properties shows icon depending on active state', async function (assert) {
+    class State {
+      @tracked active = false;
+    }
+    const state = new State();
+    await render(
+      <template>
+        <BsButton
+          @active={{state.active}}
+          @iconInactive="fas fa-plus"
+          @iconActive="fas fa-minus"
+        />
+      </template>,
     );
 
     assert.dom('button i').hasClass('fas');
     assert.dom('button i').hasClass('fa-plus');
 
-    this.set('active', true);
+    state.active = true;
+    await rerender();
 
     assert.dom('button i').hasClass('fas');
     assert.dom('button i').hasClass('fa-minus');
 
-    this.set('active', false);
+    state.active = false;
+    await rerender();
 
     assert.dom('button i').hasClass('fas');
     assert.dom('button i').hasClass('fa-plus');
   });
 
-  test<
-    CustomTestContext & { action: SinonSpy }
-  >('clicking a button sends onClick action with "value" property as a parameter', async function (this, assert) {
-    this.action = sinon.spy();
-    await render<typeof this>(
-      hbs`<BsButton @onClick={{this.action}} @value='dummy' />`,
+  test('clicking a button sends onClick action with "value" property as a parameter', async function (assert) {
+    const clickAction = sinon.spy();
+    await render(
+      <template><BsButton @onClick={{clickAction}} @value="dummy" /></template>,
     );
 
     await click('button');
     assert.ok(
-      this.action.calledWith('dummy'),
+      clickAction.calledWith('dummy'),
       'onClick action has been called with button value',
     );
   });
 
-  test<
-    CustomTestContext & { clickAction: () => void }
-  >('button text is changed according to button state', async function (assert) {
+  test('button text is changed according to button state', async function (assert) {
     let deferredClickAction = defer();
-    this.clickAction = () => {
-      return deferredClickAction.promise;
+    const clickAction = () => {
+      return deferredClickAction.promise as Promise<void>;
     };
 
-    await render<typeof this>(hbs`<BsButton
-  @defaultText='default text'
-  @pendingText='text for pending state'
-  @fulfilledText='text for fulfilled state'
-  @rejectedText='text for rejected state'
-  @onClick={{this.clickAction}}
-/>`);
+    await render(
+      <template>
+        <BsButton
+          @defaultText="default text"
+          @pendingText="text for pending state"
+          @fulfilledText="text for fulfilled state"
+          @rejectedText="text for rejected state"
+          @onClick={{clickAction}}
+        />
+      </template>,
+    );
     assert.dom('button').hasText('default text');
 
     click('button');
@@ -190,16 +226,16 @@ module('Integration | Component | bs-button', function (hooks) {
     assert.dom('button').hasText('text for rejected state');
   });
 
-  test<
-    CustomTestContext & { clickAction: () => void }
-  >("button text remains to default if no state text wasn't set", async function (assert) {
+  test("button text remains to default if no state text wasn't set", async function (assert) {
     let deferredClickAction = defer();
-    this.clickAction = () => {
-      return deferredClickAction.promise;
+    const clickAction = () => {
+      return deferredClickAction.promise as Promise<void>;
     };
 
-    await render<typeof this>(
-      hbs`<BsButton @defaultText='default text' @onClick={{this.clickAction}} />`,
+    await render(
+      <template>
+        <BsButton @defaultText="default text" @onClick={{clickAction}} />
+      </template>,
     );
     assert.dom('button').hasText('default text');
 
@@ -226,37 +262,42 @@ module('Integration | Component | bs-button', function (hooks) {
     assert.dom('button').hasText('default text');
   });
 
-  test<
-    CustomTestContext & { clickAction: () => void; reset?: boolean }
-  >('setting reset to true resets button text', async function (assert) {
-    this.clickAction = () => {
+  test('setting reset to true resets button text', async function (assert) {
+    const clickAction = () => {
       return Promise.resolve();
     };
+    class State {
+      @tracked reset?: boolean;
+    }
+    const state = new State();
 
-    await render<typeof this>(hbs`<BsButton
-  @defaultText='default text'
-  @fulfilledText='text for fulfilled state'
-  @reset={{this.reset}}
-  @onClick={{this.clickAction}}
-/>`);
+    await render(
+      <template>
+        <BsButton
+          @defaultText="default text"
+          @fulfilledText="text for fulfilled state"
+          @reset={{state.reset}}
+          @onClick={{clickAction}}
+        />
+      </template>,
+    );
     assert.dom('button').hasText('default text');
 
     await click('button');
     assert.dom('button').hasText('text for fulfilled state');
 
-    run(() => this.set('reset', true));
+    state.reset = true;
+    await rerender();
     assert.dom('button').hasText('default text');
   });
 
-  test<
-    CustomTestContext & { clickAction: () => void }
-  >('button is disabled while in pending state', async function (assert) {
+  test('button is disabled while in pending state', async function (assert) {
     const deferredClickAction = defer();
-    this.clickAction = () => {
-      return deferredClickAction.promise;
+    const clickAction = () => {
+      return deferredClickAction.promise as Promise<void>;
     };
 
-    await render<typeof this>(hbs`<BsButton @onClick={{this.clickAction}} />`);
+    await render(<template><BsButton @onClick={{clickAction}} /></template>);
     assert.dom('button').isNotDisabled();
 
     await click('button');
@@ -267,16 +308,16 @@ module('Integration | Component | bs-button', function (hooks) {
     assert.dom('button').isNotDisabled();
   });
 
-  test<
-    CustomTestContext & { clickAction: () => void }
-  >('button is not disabled while in pending state if preventConcurrency is false', async function (assert) {
+  test('button is not disabled while in pending state if preventConcurrency is false', async function (assert) {
     const deferredClickAction = defer();
-    this.clickAction = () => {
-      return deferredClickAction.promise;
+    const clickAction = () => {
+      return deferredClickAction.promise as Promise<void>;
     };
 
-    await render<typeof this>(
-      hbs`<BsButton @onClick={{this.clickAction}} @preventConcurrency={{false}} />`,
+    await render(
+      <template>
+        <BsButton @onClick={{clickAction}} @preventConcurrency={{false}} />
+      </template>,
     );
     await click('button');
     assert.dom('button').isNotDisabled();
@@ -285,16 +326,16 @@ module('Integration | Component | bs-button', function (hooks) {
     await settled();
   });
 
-  test<
-    CustomTestContext & { clickAction: () => void }
-  >('setting disabled HTML attribute to false prevents button from being disabled while in pending state', async function (assert) {
+  test('setting disabled HTML attribute to false prevents button from being disabled while in pending state', async function (assert) {
     const deferredClickAction = defer();
-    this.clickAction = () => {
-      return deferredClickAction.promise;
+    const clickAction = () => {
+      return deferredClickAction.promise as Promise<void>;
     };
 
-    await render<typeof this>(
-      hbs`<BsButton @onClick={{this.clickAction}} disabled={{false}} />`,
+    await render(
+      <template>
+        <BsButton @onClick={{clickAction}} disabled={{false}} />
+      </template>,
     );
     await click('button');
     assert.dom('button').isNotDisabled();
@@ -303,20 +344,25 @@ module('Integration | Component | bs-button', function (hooks) {
     await settled();
   });
 
-  test<
-    CustomTestContext & { clickAction: () => void; reset?: boolean }
-  >('isPending, isFulfilled and isRejected properties are yielded', async function (assert) {
+  test('isPending, isFulfilled and isRejected properties are yielded', async function (assert) {
     let deferredClickAction = defer();
-    this.clickAction = () => {
-      return deferredClickAction.promise;
+    const clickAction = () => {
+      return deferredClickAction.promise as Promise<void>;
     };
-    await render<
-      typeof this
-    >(hbs`<BsButton @reset={{this.reset}} @onClick={{this.clickAction}} as |button|>
-  {{#if button.isPending}}isPending{{/if}}
-  {{#if button.isFulfilled}}isFulfilled{{/if}}
-  {{#if button.isRejected}}isRejected{{/if}}
-</BsButton>`);
+    class State {
+      @tracked reset?: boolean;
+    }
+    const state = new State();
+
+    await render(
+      <template>
+        <BsButton @reset={{state.reset}} @onClick={{clickAction}} as |button|>
+          {{#if button.isPending}}isPending{{/if}}
+          {{#if button.isFulfilled}}isFulfilled{{/if}}
+          {{#if button.isRejected}}isRejected{{/if}}
+        </BsButton>
+      </template>,
+    );
     assert.dom('button').hasText('');
 
     click('button');
@@ -341,54 +387,64 @@ module('Integration | Component | bs-button', function (hooks) {
     }, expectedError);
     assert.dom('button').hasText('isRejected');
 
-    run(() => this.set('reset', true));
+    state.reset = true;
+    await rerender();
 
     assert.dom('button').hasText('');
   });
 
-  test<
-    CustomTestContext & { clickAction: () => void; reset?: boolean }
-  >('isSettled shorthand is yielded', async function (assert) {
-    this.clickAction = () => {
-      return Promise.resolve();
-    };
-    await render<
-      typeof this
-    >(hbs`<BsButton @reset={{this.reset}} @onClick={{this.clickAction}} as |button|>
-  {{#if button.isSettled}}isSettled{{/if}}
-</BsButton>`);
+  test('isSettled shorthand is yielded', async function (assert) {
+    class State {
+      @tracked reset?: boolean;
+      @tracked clickAction: () => Promise<void> = () => {
+        return Promise.resolve();
+      };
+    }
+    const state = new State();
+
+    await render(
+      <template>
+        <BsButton
+          @reset={{state.reset}}
+          @onClick={{state.clickAction}}
+          as |button|
+        >
+          {{#if button.isSettled}}isSettled{{/if}}
+        </BsButton>
+      </template>,
+    );
 
     assert.dom('button').hasText('');
 
     await click('button');
     assert.dom('button').hasText('isSettled');
 
-    run(() => this.set('reset', true));
+    state.reset = true;
+    await rerender();
     assert.dom('button').hasText('');
 
     const expectedError = new Error('error thrown for testing');
-    this.set('clickAction', async () => {
+    state.clickAction = async () => {
       throw expectedError;
-    });
+    };
+    await rerender();
     await assert.rejectsErrorNotHandledByEmberOnError?.(async () => {
       await click('button');
     }, expectedError);
     assert.dom('button').hasText('isSettled');
   });
 
-  test<
-    CustomTestContext & { parentClick: () => void; buttonClick: () => void }
-  >('clicking a button with onClick action will prevent event to bubble up', async function (assert) {
+  test('clicking a button with onClick action will prevent event to bubble up', async function (assert) {
     const buttonClick = sinon.spy();
-    this.buttonClick = buttonClick;
     const parentClick = sinon.spy();
-    this.parentClick = parentClick;
 
-    await render<typeof this>(
-      hbs`{{! template-lint-disable no-invalid-interactive }}
-<div {{on 'click' this.parentClick}}>!
-  <BsButton @onClick={{this.buttonClick}}>Button</BsButton>
-</div>`,
+    await render(
+      <template>
+        {{! template-lint-disable no-invalid-interactive }}
+        <div {{on "click" parentClick}}>!
+          <BsButton @onClick={{buttonClick}}>Button</BsButton>
+        </div>
+      </template>,
     );
 
     await click('button');
@@ -396,72 +452,70 @@ module('Integration | Component | bs-button', function (hooks) {
     assert.notOk(parentClick.called);
   });
 
-  test<
-    CustomTestContext & { parentClick: () => void; buttonClick: () => void }
-  >('clicking a button without onClick action will cause event to bubble up', async function (assert) {
+  test('clicking a button without onClick action will cause event to bubble up', async function (assert) {
     const parentClick = sinon.spy();
-    this.parentClick = parentClick;
 
-    await render<typeof this>(
-      hbs`{{! template-lint-disable no-invalid-interactive }}
-<div {{on 'click' this.parentClick}}>!
-  <BsButton>Button</BsButton>
-</div>`,
+    await render(
+      <template>
+        {{! template-lint-disable no-invalid-interactive }}
+        <div {{on "click" parentClick}}>!
+          <BsButton>Button</BsButton>
+        </div>
+      </template>,
     );
 
     await click('button');
     assert.ok(parentClick.called);
   });
 
-  test<
-    CustomTestContext & { parentClick: () => void; buttonClick: () => void }
-  >('clicking a button with onClick action and bubble=true will cause event to bubble up', async function (assert) {
+  test('clicking a button with onClick action and bubble=true will cause event to bubble up', async function (assert) {
     const buttonClick = sinon.spy();
-    this.buttonClick = buttonClick;
     const parentClick = sinon.spy();
-    this.parentClick = parentClick;
 
-    await render<
-      typeof this
-    >(hbs`{{! template-lint-disable no-invalid-interactive }}
-<div {{on 'click' this.parentClick}}>
-  <BsButton @bubble={{true}} @onClick={{this.buttonClick}}>Button</BsButton>
-</div>`);
+    await render(
+      <template>
+        {{! template-lint-disable no-invalid-interactive }}
+        <div {{on "click" parentClick}}>
+          <BsButton @bubble={{true}} @onClick={{buttonClick}}>Button</BsButton>
+        </div>
+      </template>,
+    );
 
     await click('button');
     assert.ok(buttonClick.called);
     assert.ok(parentClick.called);
   });
 
-  test<
-    CustomTestContext & { clickAction: () => void }
-  >('prevents onClick action to be fired concurrently', async function (assert) {
+  test('prevents onClick action to be fired concurrently', async function (assert) {
     const deferredClickAction = defer();
     let clickActionHasBeenExecuted = false;
-    this.clickAction = () => {
-      clickActionHasBeenExecuted = true;
-      return deferredClickAction.promise;
-    };
+    class State {
+      @tracked clickAction: () => void | Promise<void> = () => {
+        clickActionHasBeenExecuted = true;
+        return deferredClickAction.promise as Promise<void>;
+      };
+    }
+    const state = new State();
 
-    await render<typeof this>(hbs`<BsButton @onClick={{this.clickAction}} />`);
+    await render(
+      <template><BsButton @onClick={{state.clickAction}} /></template>,
+    );
     click('button');
     await waitUntil(() => clickActionHasBeenExecuted);
 
-    this.clickAction = () => {
+    state.clickAction = () => {
       assert.ok(false, 'onClick action is not executed concurrently');
     };
-    try {
-      await click('button');
-    } catch {
-      // click helper will throw on a disabled button
-    }
+    // click helper will throw on a disabled button
+    await click('button').catch(() => {});
 
     deferredClickAction.resolve();
     await settled();
 
-    this.set('clickAction', () => {
+    state.clickAction = () => {
       assert.step('onClick action');
-    });
+    };
+    await rerender();
     await click('button');
     assert.verifySteps(
       ['onClick action'],
@@ -469,18 +523,18 @@ module('Integration | Component | bs-button', function (hooks) {
     );
   });
 
-  test<
-    CustomTestContext & { clickAction: () => void }
-  >('preventConcurrency=false allows onClick action to be fired concurrently', async function (assert) {
+  test('preventConcurrency=false allows onClick action to be fired concurrently', async function (assert) {
     const deferredClickAction = defer();
     let clickActionExecutionCount = 0;
 
-    this.clickAction = () => {
+    const clickAction = () => {
       clickActionExecutionCount++;
-      return deferredClickAction.promise;
+      return deferredClickAction.promise as Promise<void>;
     };
-    await render<typeof this>(
-      hbs`<BsButton @onClick={{this.clickAction}} @preventConcurrency={{false}} />`,
+    await render(
+      <template>
+        <BsButton @onClick={{clickAction}} @preventConcurrency={{false}} />
+      </template>,
     );
 
     await click('button');
@@ -492,16 +546,14 @@ module('Integration | Component | bs-button', function (hooks) {
     deferredClickAction.resolve();
   });
 
-  test<
-    CustomTestContext & { clickHandler: () => void }
-  >('it does not catch errors throws by @onClick event handlers', async function (assert) {
+  test('it does not catch errors throws by @onClick event handlers', async function (assert) {
     const expectedError = new Error('error thrown for testing');
 
-    this.clickHandler = async () => {
+    const clickHandler = async () => {
       throw expectedError;
     };
 
-    await render<typeof this>(hbs`<BsButton @onClick={{this.clickHandler}} />`);
+    await render(<template><BsButton @onClick={{clickHandler}} /></template>);
 
     await assert.rejectsErrorNotHandledByEmberOnError?.(async () => {
       await click('button');
@@ -509,7 +561,11 @@ module('Integration | Component | bs-button', function (hooks) {
   });
 
   test('it passes accessibility checks', async function (assert) {
-    await render(hbs`<BsButton>Test</BsButton>`);
+    await render(
+      <template>
+        <BsButton>Test</BsButton>
+      </template>,
+    );
 
     await a11yAudit();
     assert.ok(true, 'A11y audit passed');

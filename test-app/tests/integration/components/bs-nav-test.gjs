@@ -2,9 +2,9 @@ import { module } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { click, render } from '@ember/test-helpers';
 import { test } from '../../helpers/bootstrap';
-import { hbs } from 'ember-cli-htmlbars';
 import setupNoDeprecations from '../../helpers/setup-no-deprecations';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
+import BsNav from 'ember-bootstrap/components/bs-nav';
 
 module('Integration | Component | bs-nav', function (hooks) {
   setupRenderingTest(hooks);
@@ -12,9 +12,13 @@ module('Integration | Component | bs-nav', function (hooks) {
 
   test('it has correct markup', async function (assert) {
     // Template block usage:
-    await render(hbs`<BsNav>
-  template block text
-</BsNav>`);
+    await render(
+      <template>
+        <BsNav>
+          template block text
+        </BsNav>
+      </template>,
+    );
 
     assert.dom('*').hasText('template block text', 'Shows block content');
     assert.dom('ul').exists({ count: 1 }, 'it is an unordered list');
@@ -24,7 +28,14 @@ module('Integration | Component | bs-nav', function (hooks) {
   test('it supports bootstrap options', async function (assert) {
     // Template block usage:
     await render(
-      hbs`<BsNav @justified={{true}} @stacked={{true}} @fill={{true}} @type='pills' />`,
+      <template>
+        <BsNav
+          @justified={{true}}
+          @stacked={{true}}
+          @fill={{true}}
+          @type="pills"
+        />
+      </template>,
     );
 
     assert.dom('ul').hasClass('nav-pills', 'has pills class');
@@ -36,20 +47,26 @@ module('Integration | Component | bs-nav', function (hooks) {
   test('it exposes contextual components', async function (assert) {
     this.owner.setupRouter();
 
-    await render(hbs`<BsNav as |nav|>
-  <nav.item>
-    <nav.link-to @route='application'>Dummy</nav.link-to>
-  </nav.item>
-  <nav.item>
-    <nav.linkTo @route='application'>Dummy</nav.linkTo>
-  </nav.item>
-  <nav.dropdown as |dd|>
-    <dd.toggle>Dropdown <span class='caret'></span></dd.toggle>
-    <dd.menu as |ddm|>
-      <ddm.item><ddm.link-to @route='index'>Home</ddm.link-to></ddm.item>
-    </dd.menu>
-  </nav.dropdown>
-</BsNav>`);
+    await render(
+      <template>
+        <BsNav as |nav|>
+          <nav.item>
+            <nav.link-to @route="application">Dummy</nav.link-to>
+          </nav.item>
+          <nav.item>
+            <nav.linkTo @route="application">Dummy</nav.linkTo>
+          </nav.item>
+          <nav.dropdown as |dd|>
+            <dd.toggle>Dropdown <span class="caret"></span></dd.toggle>
+            <dd.menu as |ddm|>
+              <ddm.item><ddm.link-to
+                  @route="index"
+                >Home</ddm.link-to></ddm.item>
+            </dd.menu>
+          </nav.dropdown>
+        </BsNav>
+      </template>,
+    );
 
     assert.dom('.nav').exists({ count: 1 }, 'it has the nav');
     assert.dom('.nav > li').exists({ count: 3 }, 'it has the nav item');
@@ -72,20 +89,24 @@ module('Integration | Component | bs-nav', function (hooks) {
   test('it passes accessibility checks', async function (assert) {
     this.owner.setupRouter();
 
-    await render(hbs`<BsNav as |nav|>
-  <nav.item>
-    <nav.link-to @route='application'>Dummy</nav.link-to>
-  </nav.item>
-  <nav.item>
-    <nav.linkTo @route='application'>Dummy</nav.linkTo>
-  </nav.item>
-  <nav.dropdown as |dd|>
-    <dd.toggle>Dropdown <span class='caret'></span></dd.toggle>
-    <dd.menu as |ddm|>
-      <ddm.item>{{#ddm.link-to 'index'}}Home{{/ddm.link-to}}</ddm.item>
-    </dd.menu>
-  </nav.dropdown>
-</BsNav>`);
+    await render(
+      <template>
+        <BsNav as |nav|>
+          <nav.item>
+            <nav.link-to @route="application">Dummy</nav.link-to>
+          </nav.item>
+          <nav.item>
+            <nav.linkTo @route="application">Dummy</nav.linkTo>
+          </nav.item>
+          <nav.dropdown as |dd|>
+            <dd.toggle>Dropdown <span class="caret"></span></dd.toggle>
+            <dd.menu as |ddm|>
+              <ddm.item>{{#ddm.link-to "index"}}Home{{/ddm.link-to}}</ddm.item>
+            </dd.menu>
+          </nav.dropdown>
+        </BsNav>
+      </template>,
+    );
 
     await a11yAudit();
     assert.ok(true, 'A11y audit passed');

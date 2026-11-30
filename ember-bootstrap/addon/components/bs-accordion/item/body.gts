@@ -1,7 +1,7 @@
 import { type TemplateOnlyComponent } from '@ember/component/template-only';
 import { macroCondition } from '@embroider/macros';
 declare function macroGetOwnConfig(path: string): boolean;
-import BsCollapse from 'ember-bootstrap/components/bs-collapse';
+import BsCollapse from '../../bs-collapse';
 
 /**
  Component for an accordion item body.

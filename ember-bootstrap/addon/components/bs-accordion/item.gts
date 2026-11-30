@@ -7,7 +7,7 @@ import type { BodySignature } from './item/body';
 import { macroCondition } from '@embroider/macros';
 import { fn, hash, uniqueId } from '@ember/helper';
 import bsDefault from '../../helpers/bs-default';
-import bsNoop from 'ember-bootstrap/helpers/bs-noop';
+import bsNoop from '../../helpers/bs-noop';
 import AccordionItemTitle from './item/title';
 import AccordionItemBody from './item/body';
 declare function macroGetOwnConfig(path: string): boolean;

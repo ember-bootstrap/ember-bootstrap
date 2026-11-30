@@ -1,9 +1,9 @@
 import type { ComponentLike } from '@glint/template';
 import type { TitleSignature } from './header/title';
 import type { CloseSignature } from './header/close';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsModalHeaderTitle from 'ember-bootstrap/components/bs-modal/header/title';
-import BsModalHeaderClose from 'ember-bootstrap/components/bs-modal/header/close';
+import bsDefault from '../../helpers/bs-default';
+import BsModalHeaderTitle from './header/title';
+import BsModalHeaderClose from './header/close';
 import { hash } from '@ember/helper';
 import type { TemplateOnlyComponent } from '@ember/component/template-only';
 

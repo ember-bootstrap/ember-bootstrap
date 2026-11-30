@@ -2,15 +2,19 @@ import { module, test, skip } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
 import { gte } from 'ember-compatibility-helpers';
-import { hbs } from 'ember-cli-htmlbars';
+import BsListGroup from 'ember-bootstrap/components/bs-list-group';
 
 module('Integration | Component | bs-list-group/item', function (hooks) {
   setupRenderingTest(hooks);
 
   test('item is yielded from bs-list-group', async function (assert) {
-    await render(hbs`<BsListGroup as |ListGroup|>
-  <ListGroup.item>First</ListGroup.item>
-</BsListGroup>`);
+    await render(
+      <template>
+        <BsListGroup as |ListGroup|>
+          <ListGroup.item>First</ListGroup.item>
+        </BsListGroup>
+      </template>,
+    );
     assert
       .dom('ul li.list-group-item')
       .exists('li with class list-group-item exists')
@@ -18,9 +22,17 @@ module('Integration | Component | bs-list-group/item', function (hooks) {
   });
 
   test('custom HTML-attributes can be added to list items', async function (assert) {
-    await render(hbs`<BsListGroup as |ListGroup|>
-  <ListGroup.item class='custom' role='list' data-test>First</ListGroup.item>
-</BsListGroup>`);
+    await render(
+      <template>
+        <BsListGroup as |ListGroup|>
+          <ListGroup.item
+            class="custom"
+            role="list"
+            data-test
+          >First</ListGroup.item>
+        </BsListGroup>
+      </template>,
+    );
     assert
       .dom('ul li.list-group-item')
       .hasClass('custom', 'class can be added')
@@ -29,10 +41,17 @@ module('Integration | Component | bs-list-group/item', function (hooks) {
   });
 
   test('item can be disabled', async function (assert) {
-    await render(hbs`<BsListGroup as |ListGroup|>
-  <ListGroup.item class='first' @disabled={{true}}>First</ListGroup.item>
-  <ListGroup.item class='second'>Second</ListGroup.item>
-</BsListGroup>`);
+    await render(
+      <template>
+        <BsListGroup as |ListGroup|>
+          <ListGroup.item
+            class="first"
+            @disabled={{true}}
+          >First</ListGroup.item>
+          <ListGroup.item class="second">Second</ListGroup.item>
+        </BsListGroup>
+      </template>,
+    );
     assert
       .dom('ul li.list-group-item.first')
       .hasClass('disabled', 'First item has class disabled')
@@ -48,10 +67,14 @@ module('Integration | Component | bs-list-group/item', function (hooks) {
   });
 
   test('item can be active', async function (assert) {
-    await render(hbs`<BsListGroup as |ListGroup|>
-  <ListGroup.item class='first' @active={{true}}>First</ListGroup.item>
-  <ListGroup.item class='second'>Second</ListGroup.item>
-</BsListGroup>`);
+    await render(
+      <template>
+        <BsListGroup as |ListGroup|>
+          <ListGroup.item class="first" @active={{true}}>First</ListGroup.item>
+          <ListGroup.item class="second">Second</ListGroup.item>
+        </BsListGroup>
+      </template>,
+    );
     assert
       .dom('ul li.list-group-item.first')
       .hasClass('active', 'First item has class active')
@@ -67,10 +90,17 @@ module('Integration | Component | bs-list-group/item', function (hooks) {
   });
 
   test('item can be typed', async function (assert) {
-    await render(hbs`<BsListGroup as |ListGroup|>
-  <ListGroup.item class='first' @type='primary'>First</ListGroup.item>
-  <ListGroup.item class='second' @type='secondary'>Second</ListGroup.item>
-</BsListGroup>`);
+    await render(
+      <template>
+        <BsListGroup as |ListGroup|>
+          <ListGroup.item class="first" @type="primary">First</ListGroup.item>
+          <ListGroup.item
+            class="second"
+            @type="secondary"
+          >Second</ListGroup.item>
+        </BsListGroup>
+      </template>,
+    );
 
     assert
       .dom('ul li.list-group-item.first')
@@ -88,10 +118,17 @@ module('Integration | Component | bs-list-group/item', function (hooks) {
   });
 
   test('custom HTML-tag (<button>) automatically set when `@actionable` is `true`', async function (assert) {
-    await render(hbs`<BsListGroup as |ListGroup|>
-  <ListGroup.item @actionable={{true}} class='first'>First</ListGroup.item>
-  <ListGroup.item class='second'>Second</ListGroup.item>
-</BsListGroup>`);
+    await render(
+      <template>
+        <BsListGroup as |ListGroup|>
+          <ListGroup.item
+            @actionable={{true}}
+            class="first"
+          >First</ListGroup.item>
+          <ListGroup.item class="second">Second</ListGroup.item>
+        </BsListGroup>
+      </template>,
+    );
 
     assert
       .dom('ul button.list-group-item.first')
@@ -113,13 +150,17 @@ module('Integration | Component | bs-list-group/item', function (hooks) {
   (gte('3.25.0') ? test : skip)(
     'default attributes for custom HTML-tag (<button>) may be overridden',
     async function (assert) {
-      await render(hbs`<BsListGroup as |ListGroup|>
-  <ListGroup.item
-    @actionable={{true}}
-    type='submit'
-    class='first'
-  >First</ListGroup.item>
-</BsListGroup>`);
+      await render(
+        <template>
+          <BsListGroup as |ListGroup|>
+            <ListGroup.item
+              @actionable={{true}}
+              type="submit"
+              class="first"
+            >First</ListGroup.item>
+          </BsListGroup>
+        </template>,
+      );
 
       assert
         .dom('ul button.list-group-item.first')

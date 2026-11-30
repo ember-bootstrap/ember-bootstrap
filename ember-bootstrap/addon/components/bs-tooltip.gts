@@ -1,8 +1,8 @@
 import ContextualHelp, {
   type ContextualHelpSignature,
 } from './bs-contextual-help';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsTooltipElement from 'ember-bootstrap/components/bs-tooltip/element';
+import bsDefault from '../helpers/bs-default';
+import BsTooltipElement from './bs-tooltip/element';
 import { hash } from '@ember/helper';
 import didInsertHelper from 'ember-render-helpers/helpers/did-insert-helper';
 import didUpdateHelper from 'ember-render-helpers/helpers/did-update-helper';

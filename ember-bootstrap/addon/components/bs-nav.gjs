@@ -1,9 +1,9 @@
 import Component from '@glimmer/component';
 import { hash } from '@ember/helper';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsNavItem from 'ember-bootstrap/components/bs-nav/item';
-import BsLinkTo from 'ember-bootstrap/components/bs-link-to';
-import BsDropdown from 'ember-bootstrap/components/bs-dropdown';
+import bsDefault from '../helpers/bs-default';
+import BsNavItem from './bs-nav/item';
+import BsLinkTo from './bs-link-to';
+import BsDropdown from './bs-dropdown';
 
 /**
   Component to generate [bootstrap navs](http://getbootstrap.com/components/#nav)

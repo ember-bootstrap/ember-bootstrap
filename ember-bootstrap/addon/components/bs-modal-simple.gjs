@@ -1,4 +1,4 @@
-import BsModal from 'ember-bootstrap/components/bs-modal';
+import BsModal from './bs-modal';
 import { hash } from '@ember/helper';
 
 <template>

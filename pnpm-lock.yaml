@@ -248,24 +248,12 @@ importers:
       '@embroider/macros':
         specifier: ^1.0.0
         version: 1.21.4(@babel/core@7.29.13)(@glint/template@1.11.1)
-      '@embroider/util':
-        specifier: ^1.0.0
-        version: 1.13.5(@babel/core@7.29.13)(@glint/environment-ember-loose@1.5.2(@glimmer/component@1.1.2(@babel/core@7.29.13))(@glint/template@1.11.1)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.13)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.13))(rsvp@4.8.5)))(ember-modifier@4.3.0(@babel/core@7.29.13)))(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.13))(rsvp@4.8.5))
-      broccoli-debug:
-        specifier: ^0.6.3
-        version: 0.6.5
-      chalk:
-        specifier: ^6.0.0
-        version: 6.0.1
       ember-auto-import:
         specifier: ^2.6.3
-        version: 2.13.1(@glint/template@1.11.1)(webpack@5.112.2)
+        version: 2.13.1(@glint/template@1.11.1)(webpack@5.112.2(postcss@8.5.32))
       ember-cli-babel:
         specifier: ^8.0.0
         version: 8.3.2(@babel/core@7.29.13)
-      ember-cli-build-config-editor:
-        specifier: ^0.5.1
-        version: 0.5.1
       ember-cli-htmlbars:
         specifier: ^7.0.0
         version: 7.0.1(@babel/core@7.29.13)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.13))(rsvp@4.8.5))
@@ -283,7 +271,7 @@ importers:
         version: 4.3.0(@babel/core@7.29.13)
       ember-popper-modifier:
         specifier: ^4.0.0
-        version: 4.1.1(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.13))(rsvp@4.8.5))(webpack@5.112.2)
+        version: 4.1.1(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.13))(rsvp@4.8.5))(webpack@5.112.2(postcss@8.5.32))
       ember-render-helpers:
         specifier: ^2.0.0
         version: 2.0.0(@babel/core@7.29.13)
@@ -296,9 +284,6 @@ importers:
       ember-template-imports:
         specifier: ^4.4.0
         version: 4.4.0
-      findup-sync:
-        specifier: ^5.0.0
-        version: 5.0.0
       tracked-toolbox:
         specifier: ^2.0.0
         version: 2.2.0(@babel/core@7.29.13)
@@ -309,9 +294,6 @@ importers:
       '@babel/plugin-proposal-decorators':
         specifier: 7.29.7
         version: 7.29.7(@babel/core@7.29.13)
-      '@embroider/test-setup':
-        specifier: 4.0.0
-        version: 4.0.0
       '@eslint/js':
         specifier: 9.39.5
         version: 9.39.5
@@ -14685,6 +14667,20 @@ snapshots:
     dependencies:
       '@embroider/addon-shim': 1.11.0
       '@simple-dom/document': 1.4.0
+
+  ember-popper-modifier@4.1.1(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.13))(rsvp@4.8.5))(webpack@5.112.2(postcss@8.5.32)):
+    dependencies:
+      '@babel/core': 7.29.13
+      '@popperjs/core': 2.11.8
+      ember-auto-import: 2.13.1(@glint/template@1.11.1)(webpack@5.112.2(postcss@8.5.32))
+      ember-cli-babel: 8.3.2(@babel/core@7.29.13)
+      ember-cli-htmlbars: 6.3.0
+      ember-modifier: 4.3.0(@babel/core@7.29.13)
+      ember-source: 6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.13))(rsvp@4.8.5)
+    transitivePeerDependencies:
+      - '@glint/template'
+      - supports-color
+      - webpack
 
   ember-popper-modifier@4.1.1(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.13))(rsvp@4.8.5))(webpack@5.112.2):
     dependencies:

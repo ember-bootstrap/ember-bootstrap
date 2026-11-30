@@ -1,8 +1,8 @@
 /* global macroCondition */
 /* global macroGetOwnConfig */
-import bsFormHorizInputClass from 'ember-bootstrap/helpers/bs-form-horiz-input-class';
-import bsFormHorizOffsetClass from 'ember-bootstrap/helpers/bs-form-horiz-offset-class';
-import bsEq from 'ember-bootstrap/helpers/bs-eq';
+import bsFormHorizInputClass from '../../../../../helpers/bs-form-horiz-input-class';
+import bsFormHorizOffsetClass from '../../../../../helpers/bs-form-horiz-offset-class';
+import bsEq from '../../../../../helpers/bs-eq';
 
 <template>
   {{! @glint-nocheck }}
