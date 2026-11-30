@@ -1,6 +1,6 @@
 import { on } from '@ember/modifier';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import bsNoop from 'ember-bootstrap/helpers/bs-noop';
+import bsDefault from '../../../helpers/bs-default';
+import bsNoop from '../../../helpers/bs-noop';
 import type { TemplateOnlyComponent } from '@ember/component/template-only';
 import { macroCondition } from '@embroider/macros';
 declare function macroGetOwnConfig(path: string): boolean;

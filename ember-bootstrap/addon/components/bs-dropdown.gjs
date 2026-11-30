@@ -6,11 +6,11 @@ import { tracked } from '@glimmer/tracking';
 import { next } from '@ember/runloop';
 import element_ from 'ember-element-helper/helpers/element';
 import { hash } from '@ember/helper';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsDropdownButton from 'ember-bootstrap/components/bs-dropdown/button';
-import BsDropdownToggle from 'ember-bootstrap/components/bs-dropdown/toggle';
-import BsDropdownMenu from 'ember-bootstrap/components/bs-dropdown/menu';
-import bsOnDocument from 'ember-bootstrap/helpers/bs-on-document';
+import bsDefault from '../helpers/bs-default';
+import BsDropdownButton from './bs-dropdown/button';
+import BsDropdownToggle from './bs-dropdown/toggle';
+import BsDropdownMenu from './bs-dropdown/menu';
+import bsOnDocument from '../helpers/bs-on-document';
 
 const ESCAPE_KEYCODE = 27; // KeyboardEvent.which value for Escape (Esc) key
 const SPACE_KEYCODE = 32; // KeyboardEvent.which value for space key

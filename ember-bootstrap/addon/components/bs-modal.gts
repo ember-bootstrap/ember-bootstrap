@@ -21,8 +21,8 @@ import type { ComponentLike } from '@glint/template';
 import { modifier } from 'ember-modifier';
 import didInsertHelper from 'ember-render-helpers/helpers/did-insert-helper';
 import didUpdateHelper from 'ember-render-helpers/helpers/did-update-helper';
-import bsOnWindow from 'ember-bootstrap/helpers/bs-on-window';
-import bsEq from 'ember-bootstrap/helpers/bs-eq';
+import bsOnWindow from '../helpers/bs-on-window';
+import bsEq from '../helpers/bs-eq';
 import { hash } from '@ember/helper';
 
 function nextRunloop() {

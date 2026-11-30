@@ -1,6 +1,6 @@
 import Component from '@glimmer/component';
 import { on } from '@ember/modifier';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
+import bsDefault from '../../helpers/bs-default';
 
 /**
  * Component to implement the responsive menu toggle behavior in a [Components.Navbar](Components.Navbar.html)

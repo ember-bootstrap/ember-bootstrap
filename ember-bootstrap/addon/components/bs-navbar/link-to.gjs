@@ -1,6 +1,6 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
-import BsLinkTo from 'ember-bootstrap/components/bs-link-to';
+import BsLinkTo from '../bs-link-to';
 import { on } from '@ember/modifier';
 
 /**

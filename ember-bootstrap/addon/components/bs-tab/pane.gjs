@@ -1,7 +1,7 @@
 import Component from '@glimmer/component';
 import { scheduleOnce } from '@ember/runloop';
-import transitionEnd from 'ember-bootstrap/utils/transition-end';
-import usesTransition from 'ember-bootstrap/utils/decorators/uses-transition';
+import transitionEnd from '../../utils/transition-end';
+import usesTransition from '../../utils/decorators/uses-transition';
 import { guidFor } from '@ember/object/internals';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';

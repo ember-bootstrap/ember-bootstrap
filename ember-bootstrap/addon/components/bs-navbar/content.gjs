@@ -1,4 +1,4 @@
-import BsCollapse from 'ember-bootstrap/components/bs-collapse';
+import BsCollapse from '../bs-collapse';
 
 <template>
   {{! @glint-nocheck }}

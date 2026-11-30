@@ -1,7 +1,7 @@
 import ContextualHelp from './bs-contextual-help';
 import arg from '../utils/decorators/arg';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsPopoverElement from 'ember-bootstrap/components/bs-popover/element';
+import bsDefault from '../helpers/bs-default';
+import BsPopoverElement from './bs-popover/element';
 import { hash } from '@ember/helper';
 import didInsertHelper from 'ember-render-helpers/helpers/did-insert-helper';
 import didUpdateHelper from 'ember-render-helpers/helpers/did-update-helper';

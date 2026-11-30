@@ -1,6 +1,6 @@
 import Control from '../control';
 import { concat, fn, get } from '@ember/helper';
-import bsEq from 'ember-bootstrap/helpers/bs-eq';
+import bsEq from '../../../../helpers/bs-eq';
 
 /**
 

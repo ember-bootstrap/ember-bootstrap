@@ -5,11 +5,11 @@ import { tracked } from '@glimmer/tracking';
 import { assert } from '@ember/debug';
 import { isBlank } from '@ember/utils';
 import { hash } from '@ember/helper';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsNavbarToggle from 'ember-bootstrap/components/bs-navbar/toggle';
-import BsNavbarContent from 'ember-bootstrap/components/bs-navbar/content';
-import BsNavbarNav from 'ember-bootstrap/components/bs-navbar/nav';
-import BsNavbarLinkTo from 'ember-bootstrap/components/bs-navbar/link-to';
+import bsDefault from '../helpers/bs-default';
+import BsNavbarToggle from './bs-navbar/toggle';
+import BsNavbarContent from './bs-navbar/content';
+import BsNavbarNav from './bs-navbar/nav';
+import BsNavbarLinkTo from './bs-navbar/link-to';
 import { macroCondition } from '@embroider/macros';
 
 /**

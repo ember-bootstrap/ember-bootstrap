@@ -2,13 +2,13 @@ import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { later } from '@ember/runloop';
-import usesTransition from 'ember-bootstrap/utils/decorators/uses-transition';
-import arg from 'ember-bootstrap/utils/decorators/arg';
-import bsTypeClass from 'ember-bootstrap/helpers/bs-type-class';
+import usesTransition from '../utils/decorators/uses-transition';
+import arg from '../utils/decorators/arg';
+import bsTypeClass from '../helpers/bs-type-class';
 import didUpdate from '@ember/render-modifiers/modifiers/did-update';
 import { on } from '@ember/modifier';
 import element_ from 'ember-element-helper/helpers/element';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
+import bsDefault from '../helpers/bs-default';
 import { macroCondition } from '@embroider/macros';
 declare function macroGetOwnConfig(path: string): boolean;
 

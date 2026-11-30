@@ -1,5 +1,5 @@
-import bsFormHorizInputClass from 'ember-bootstrap/helpers/bs-form-horiz-input-class';
-import bsFormHorizOffsetClass from 'ember-bootstrap/helpers/bs-form-horiz-offset-class';
+import bsFormHorizInputClass from '../../../../helpers/bs-form-horiz-input-class';
+import bsFormHorizOffsetClass from '../../../../helpers/bs-form-horiz-offset-class';
 
 <template>
   {{! @glint-nocheck }}

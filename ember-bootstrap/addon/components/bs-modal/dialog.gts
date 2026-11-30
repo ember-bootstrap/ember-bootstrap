@@ -9,7 +9,7 @@ import { on } from '@ember/modifier';
 import style_ from 'ember-style-modifier/modifiers/style';
 import { concat, hash } from '@ember/helper';
 import didInsert from '@ember/render-modifiers/modifiers/did-insert';
-import bsEq from 'ember-bootstrap/helpers/bs-eq';
+import bsEq from '../../helpers/bs-eq';
 import focusTrap from 'ember-focus-trap/modifiers/focus-trap';
 import { macroCondition } from '@embroider/macros';
 declare function macroGetOwnConfig(path: string): boolean;
