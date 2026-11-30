@@ -28,13 +28,6 @@ module.exports = {
   },
 
   options: {
-    '@embroider/macros': {
-      // Defaults to Bootstrap 5. Apps opt into Bootstrap 4 by setting `isBS4`
-      // through `setConfig` of `@embroider/macros`, which takes precedence.
-      setOwnConfig: {
-        isBS4: false,
-      },
-    },
     'ember-cli-babel': { enableTypeScriptTransform: true },
     babel: {
       plugins: [

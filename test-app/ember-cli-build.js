@@ -9,13 +9,6 @@ module.exports = function (defaults) {
   const trees = {};
 
   const options = {
-    '@embroider/macros': {
-      setConfig: {
-        'ember-bootstrap': {
-          isBS4: bootstrapVersion === 4,
-        },
-      },
-    },
     'ember-cli-babel': {
       includePolyfill: !!process.env.BABELPOLYFILL,
       enableTypeScriptTransform: true,
@@ -26,6 +19,18 @@ module.exports = function (defaults) {
     },
     trees,
   };
+
+  // Bootstrap 5 is the default. Only configure ember-bootstrap for Bootstrap 4,
+  // so that the Bootstrap 5 test runs cover apps without any config.
+  if (bootstrapVersion === 4) {
+    options['@embroider/macros'] = {
+      setConfig: {
+        'ember-bootstrap': {
+          isBS4: true,
+        },
+      },
+    };
+  }
 
   const app = new EmberApp(defaults, options);
 

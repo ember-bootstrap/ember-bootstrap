@@ -252,7 +252,7 @@ export default class Dropdown extends Component {
    * @private
    */
   get containerClass() {
-    if (macroCondition(getOwnConfig().isBS4)) {
+    if (macroCondition(getOwnConfig()?.isBS4 ?? false)) {
       // BS4: no special direction handling
     } else {
       if (this.direction === 'left') {
