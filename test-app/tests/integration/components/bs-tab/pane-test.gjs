@@ -1,22 +1,27 @@
 import { module } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { render, settled } from '@ember/test-helpers';
+import { render, rerender, settled } from '@ember/test-helpers';
+import { tracked } from '@glimmer/tracking';
 import {
   test,
   testRequiringTransitions,
   visibilityClass,
 } from '../../../helpers/bootstrap';
-import { hbs } from 'ember-cli-htmlbars';
 import setupNoDeprecations from '../../../helpers/setup-no-deprecations';
+import BsTabPane from 'ember-bootstrap/components/bs-tab/pane';
 
 module('Integration | Component | bs-tab/pane', function (hooks) {
   setupRenderingTest(hooks);
   setupNoDeprecations(hooks);
 
   test('it has correct markup', async function (assert) {
-    await render(hbs`<BsTab::Pane @fade={{true}} @activeId='pane1' @id='pane1'>
-  template block text
-</BsTab::Pane>`);
+    await render(
+      <template>
+        <BsTabPane @fade={{true}} @activeId="pane1" @id="pane1">
+          template block text
+        </BsTabPane>
+      </template>,
+    );
 
     assert.dom('*').hasText('template block text', 'Shows block content');
     assert.dom('div.tab-pane').exists({ count: 1 }, 'has tab-pane class');
@@ -27,10 +32,17 @@ module('Integration | Component | bs-tab/pane', function (hooks) {
   });
 
   test('it has correct markup when switching active pane and fade=false', async function (assert) {
-    this.set('activeId', null);
-    await render(hbs`<BsTab::Pane @fade={{false}} @activeId={{this.activeId}} @id='pane1'>
-  template block text
-</BsTab::Pane>`);
+    class State {
+      @tracked activeId = null;
+    }
+    const state = new State();
+    await render(
+      <template>
+        <BsTabPane @fade={{false}} @activeId={{state.activeId}} @id="pane1">
+          template block text
+        </BsTabPane>
+      </template>,
+    );
 
     assert
       .dom('div.tab-pane')
@@ -43,13 +55,15 @@ module('Integration | Component | bs-tab/pane', function (hooks) {
       .dom('div.tab-pane')
       .hasNoClass(visibilityClass(), 'tab-pane does not have visibility class');
 
-    this.set('activeId', 'pane1');
+    state.activeId = 'pane1';
+    await rerender();
     assert.dom('div.tab-pane').hasClass('active', 'tab-pane has active class');
     assert
       .dom('div.tab-pane')
       .hasNoClass(visibilityClass(), 'tab-pane does not have visibility class');
 
-    this.set('activeId', null);
+    state.activeId = null;
+    await rerender();
     assert
       .dom('div.tab-pane')
       .hasNoClass('active', 'tab-pane does not have active class');
@@ -61,10 +75,17 @@ module('Integration | Component | bs-tab/pane', function (hooks) {
   testRequiringTransitions(
     'it has correct markup when switching active pane and fade=true',
     async function (assert) {
-      this.set('activeId', null);
-      await render(hbs`<BsTab::Pane @fade={{true}} @activeId={{this.activeId}} @id='pane1'>
-  template block text
-</BsTab::Pane>`);
+      class State {
+        @tracked activeId = null;
+      }
+      const state = new State();
+      await render(
+        <template>
+          <BsTabPane @fade={{true}} @activeId={{state.activeId}} @id="pane1">
+            template block text
+          </BsTabPane>
+        </template>,
+      );
 
       assert.dom('div.tab-pane').hasClass('fade', 'tab-pane has fade class');
       assert
@@ -77,7 +98,8 @@ module('Integration | Component | bs-tab/pane', function (hooks) {
           'tab-pane does not have visibility class',
         );
 
-      this.set('activeId', 'pane1');
+      state.activeId = 'pane1';
+      await rerender();
       assert
         .dom('div.tab-pane')
         .hasNoClass('active', 'tab-pane does not have active class');
@@ -97,7 +119,8 @@ module('Integration | Component | bs-tab/pane', function (hooks) {
         .dom('div.tab-pane')
         .hasClass(visibilityClass(), 'tab-pane has visibility class');
 
-      this.set('activeId', null);
+      state.activeId = null;
+      await rerender();
       assert
         .dom('div.tab-pane')
         .hasClass('active', 'tab-pane has active class');

@@ -3,28 +3,32 @@ import { module } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
 import { formFeedbackClass, test } from '../../../../helpers/bootstrap';
-import { hbs } from 'ember-cli-htmlbars';
 import setupNoDeprecations from '../../../../helpers/setup-no-deprecations';
+import BsFormElementErrors from 'ember-bootstrap/components/bs-form/element/errors';
 
 module('Integration | Component | bs form/element/errors', function (hooks) {
   setupRenderingTest(hooks);
   setupNoDeprecations(hooks);
 
   test('is empty by default', async function (assert) {
-    this.set('messages', ['foo', 'bar']);
+    const messages = ['foo', 'bar'];
 
     await render(
-      hbs`<BsForm::Element::Errors @show={{false}} @messages={{this.messages}} />`,
+      <template>
+        <BsFormElementErrors @show={{false}} @messages={{messages}} />
+      </template>,
     );
 
     assert.dom(`.${formFeedbackClass()}`).doesNotExist();
   });
 
   test('shows first message', async function (assert) {
-    this.set('messages', A(['foo', 'bar']));
+    const messages = A(['foo', 'bar']);
 
     await render(
-      hbs`<BsForm::Element::Errors @show={{true}} @messages={{this.messages}} />`,
+      <template>
+        <BsFormElementErrors @show={{true}} @messages={{messages}} />
+      </template>,
     );
 
     assert.dom(`.${formFeedbackClass()}`).exists({ count: 1 });
@@ -32,13 +36,15 @@ module('Integration | Component | bs form/element/errors', function (hooks) {
   });
 
   test('shows multiple errors', async function (assert) {
-    this.set('messages', A(['foo', 'bar']));
+    const messages = A(['foo', 'bar']);
     await render(
-      hbs`<BsForm::Element::Errors
-  @messages={{this.messages}}
-  @show={{true}}
-  @showMultipleErrors={{true}}
-/>`,
+      <template>
+        <BsFormElementErrors
+          @messages={{messages}}
+          @show={{true}}
+          @showMultipleErrors={{true}}
+        />
+      </template>,
     );
     assert.dom(`.${formFeedbackClass()}`).exists({ count: 2 });
     assert.dom(`.${formFeedbackClass()}:first-child`).hasText('foo');

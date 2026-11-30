@@ -1,8 +1,8 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
-import { hbs } from 'ember-cli-htmlbars';
 import setupNoDeprecations from '../../../../helpers/setup-no-deprecations';
+import BsDropdownMenuDivider from 'ember-bootstrap/components/bs-dropdown/menu/divider';
 
 module('Integration | Component | bs-dropdown/menu/divider', function (hooks) {
   setupRenderingTest(hooks);
@@ -10,7 +10,7 @@ module('Integration | Component | bs-dropdown/menu/divider', function (hooks) {
 
   test('it has correct markup', async function (assert) {
     // Template inline usage:
-    await render(hbs`<BsDropdown::Menu::Divider />`);
+    await render(<template><BsDropdownMenuDivider /></template>);
 
     assert
       .dom('div')
@@ -19,7 +19,9 @@ module('Integration | Component | bs-dropdown/menu/divider', function (hooks) {
 
   test('it support custom html attributes', async function (assert) {
     // Template inline usage:
-    await render(hbs`<BsDropdown::Menu::Divider data-custom-html-attribute />`);
+    await render(
+      <template><BsDropdownMenuDivider data-custom-html-attribute /></template>,
+    );
 
     assert
       .dom('div[data-custom-html-attribute]')

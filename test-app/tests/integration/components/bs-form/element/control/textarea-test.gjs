@@ -1,8 +1,8 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
-import { hbs } from 'ember-cli-htmlbars';
 import setupNoDeprecations from '../../../../../helpers/setup-no-deprecations';
+import BsFormElementControlTextarea from 'ember-bootstrap/components/bs-form/element/control/textarea';
 
 module(
   'Integration | Component | bs form/element/control/textarea',
@@ -11,7 +11,7 @@ module(
     setupNoDeprecations(hooks);
 
     test('it renders', async function (assert) {
-      await render(hbs`<BsForm::Element::Control::Textarea />`);
+      await render(<template><BsFormElementControlTextarea /></template>);
 
       assert.dom('textarea').exists({ count: 1 });
     });
