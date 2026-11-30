@@ -220,6 +220,8 @@ export default class CarouselSlide extends Component<CarouselSlideSignature> {
    * Makes things more stable, especially when fast changing.
    */
   reflow() {
+    // reading offsetHeight forces the browser to reflow
+    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     this._element?.offsetHeight;
   }
 

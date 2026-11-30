@@ -1,4 +1,4 @@
 {
-  "*.js": "eslint --cache --fix",
+  "*.{js,gjs,ts,gts,mjs,cjs}": ["eslint --cache --fix", "prettier --write"],
   "*.hbs": "ember-template-lint --fix"
 }

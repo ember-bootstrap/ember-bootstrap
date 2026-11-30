@@ -101,7 +101,9 @@ export default class Accordion extends Component<AccordionSignature> {
     // ideally we would have used @localCopy here, but unfortunately this fails for Ember 3.16 in this special case
     // see https://github.com/pzuraq/tracked-toolbox/issues/17
     // So don't look at this, it is going to get ugly...
-    this._isSelected; // just consume this to invalidate the getter when this changes
+    // just consume this to invalidate the getter when this changes
+    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+    this._isSelected;
 
     if (this.args.selected && this._prevSelected !== this.args.selected) {
       // eslint-disable-next-line ember/no-side-effects
