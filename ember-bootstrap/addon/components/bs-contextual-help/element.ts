@@ -203,7 +203,11 @@ export default class ContextualHelpElement<
   get actualPlacementClass() {
     let ending: string | undefined = this.actualPlacement;
 
-    if (macroCondition(getOwnConfig<EmberBootstrapMacrosConfig>().isBS4)) {
+    if (
+      macroCondition(
+        getOwnConfig<EmberBootstrapMacrosConfig | undefined>()?.isBS4 ?? false,
+      )
+    ) {
       // no renaming for BS4
     } else {
       if (ending === 'right') {

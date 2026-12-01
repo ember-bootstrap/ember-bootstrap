@@ -49,7 +49,7 @@ export default class ButtonGroupButton extends Button {
   }
 
   get isBS5ToggleButton() {
-    if (macroCondition(getOwnConfig().isBS4)) {
+    if (macroCondition(getOwnConfig()?.isBS4 ?? false)) {
       return false;
     }
 

@@ -24,19 +24,22 @@ import type Owner from '@ember/owner';
 const TRANSITION_DURATION = 50;
 
 const INDICATOR_ELEMENT = macroCondition(
-  getConfig<EmberBootstrapMacrosConfig>('ember-bootstrap').isBS4,
+  getConfig<EmberBootstrapMacrosConfig | undefined>('ember-bootstrap')?.isBS4 ??
+    false,
 )
   ? 'li'
   : 'button';
 
 const DIRECTION_NEXT = macroCondition(
-  getConfig<EmberBootstrapMacrosConfig>('ember-bootstrap').isBS4,
+  getConfig<EmberBootstrapMacrosConfig | undefined>('ember-bootstrap')?.isBS4 ??
+    false,
 )
   ? 'left'
   : 'start';
 
 const DIRECTION_PREVIOUS = macroCondition(
-  getConfig<EmberBootstrapMacrosConfig>('ember-bootstrap').isBS4,
+  getConfig<EmberBootstrapMacrosConfig | undefined>('ember-bootstrap')?.isBS4 ??
+    false,
 )
   ? 'right'
   : 'end';
