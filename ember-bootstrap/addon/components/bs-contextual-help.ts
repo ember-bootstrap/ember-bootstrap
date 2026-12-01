@@ -5,10 +5,8 @@ import transitionEnd from '../utils/transition-end';
 import { getDestinationElement } from '../utils/dom';
 import usesTransition from '../utils/decorators/uses-transition';
 import { assert } from '@ember/debug';
-import { getViewBounds } from '@ember/-internals/views';
 import arg from '../utils/decorators/arg';
 import { tracked } from '@glimmer/tracking';
-import type { View } from '@ember/-internals/glimmer/lib/renderer';
 import type { Placement } from '@popperjs/core';
 import type { SimpleElement } from '@simple-dom/interface';
 import { modifier } from 'ember-modifier';
@@ -723,22 +721,10 @@ export default abstract class ContextualHelp<
       return;
     }
 
-    let parent: ParentNode | SimpleElement | null =
+    const parent: ParentNode | SimpleElement | null =
       this._parentFinder.parentNode;
     if (!(parent instanceof Element)) {
       return;
-    }
-    // In the rare case of using FastBoot w/ rehydration, the parent finder TextNode rendered by FastBoot will be reused,
-    // so our own instance on the component is not rendered, only exists here as detached from DOM and thus has no parent.
-    // In this case we try to use Ember's private API as a fallback.
-    // Related: https://github.com/emberjs/rfcs/issues/168
-    if (!parent) {
-      try {
-        parent = getViewBounds(this as unknown as View).parentElement;
-      } catch (e) {
-        // we catch the possibly broken private API call, the component can still work if the trigger element is defined
-        // using a CSS selector.
-      }
     }
     this._parent = parent;
 
