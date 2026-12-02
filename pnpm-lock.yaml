@@ -280,7 +280,7 @@ importers:
         version: 6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.16))(rsvp@4.8.5)
       ember-style-modifier:
         specifier: ^4.0.0
-        version: 4.6.0(@babel/core@7.29.16)
+        version: 4.7.0(@babel/core@7.29.16)
       ember-template-imports:
         specifier: ^4.4.0
         version: 4.4.0
@@ -569,8 +569,8 @@ importers:
         specifier: 3.0.0
         version: 3.0.0(encoding@0.1.14)
       ember-style-modifier:
-        specifier: 4.6.0
-        version: 4.6.0(@babel/core@7.29.16)
+        specifier: 4.7.0
+        version: 4.7.0(@babel/core@7.29.16)
       ember-template-lint:
         specifier: 7.9.4
         version: 7.9.4
@@ -4667,8 +4667,8 @@ packages:
     peerDependencies:
       '@glimmer/component': '>= 1.1.2'
 
-  ember-style-modifier@4.6.0:
-    resolution: {integrity: sha512-ZM1pztpyEdZDfQEgOkWREiiUrsfnYGJGJzEw5QO60Sd2GAZIXLhCHxOTaT3ox5pUGb+ldG4I9Fk3srQreMJlQw==}
+  ember-style-modifier@4.7.0:
+    resolution: {integrity: sha512-Oa2xR1Xps0Yw/+0XnglBE61+fGCFVucOX4m8FYib2NWAZEw5Vy0JjM6CdFD3quUK51ck/cql1tNk2iuv5vMkGQ==}
     engines: {node: 18.* || >= 20, pnpm: '>= 10.*'}
 
   ember-template-imports@4.4.0:
@@ -13988,7 +13988,7 @@ snapshots:
       decorator-transforms: 2.4.0(@babel/core@7.29.16)
       ember-element-helper: 1.0.0(@babel/core@7.29.16)(@glint/template@1.11.1)
       ember-modifier: 4.3.0(@babel/core@7.29.16)
-      ember-style-modifier: 4.6.0(@babel/core@7.29.16)
+      ember-style-modifier: 4.7.0(@babel/core@7.29.16)
       ember-truth-helpers: 5.0.0
     transitivePeerDependencies:
       - '@babel/core'
@@ -14884,7 +14884,7 @@ snapshots:
       - rsvp
       - supports-color
 
-  ember-style-modifier@4.6.0(@babel/core@7.29.16):
+  ember-style-modifier@4.7.0(@babel/core@7.29.16):
     dependencies:
       '@embroider/addon-shim': 1.11.0
       csstype: 3.2.3
