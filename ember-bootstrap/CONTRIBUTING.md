@@ -83,6 +83,10 @@ variable to "4", e.g. `BOOTSTRAPVERSION=4 ember test`.
 
 To run tests in Bootstrap 4 mode, prefix these commands with `BOOTSTRAPVERSION=4` as described [here](#testing).
 
+The test app uses an injected copy of the addon (`dependenciesMeta.injected` in `test-app/package.json`), so that
+the addon resolves the same `ember-source` as the test app in every scenario. Changes to existing files are picked up
+directly. After adding, removing or renaming files in the addon, run `pnpm install` again.
+
 ### Running the dummy application
 
 - `ember serve`

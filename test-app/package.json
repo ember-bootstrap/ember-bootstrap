@@ -31,7 +31,7 @@
     "@embroider/test-setup": "4.0.0",
     "@embroider/util": "1.13.5",
     "@eslint/js": "9.39.5",
-    "@glimmer/component": "1.1.2",
+    "@glimmer/component": "2.2.1",
     "@glimmer/tracking": "1.1.2",
     "@glint/core": "1.5.2",
     "@glint/environment-ember-loose": "1.5.2",
@@ -120,5 +120,10 @@
   },
   "dependencies": {
     "ember-template-imports": "^4.3.0"
+  },
+  "dependenciesMeta": {
+    "ember-bootstrap": {
+      "injected": true
+    }
   }
 }
