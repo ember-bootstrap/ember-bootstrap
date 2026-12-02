@@ -8,3 +8,8 @@ allowBuilds:
   '@parcel/watcher': false
   core-js: false
   es5-ext: false
+# test-app consumes an injected copy of ember-bootstrap; re-sync it after the
+# addon's build scripts, so generated files like `declarations/` are included.
+syncInjectedDepsAfterScripts:
+  - build
+  - build:types
