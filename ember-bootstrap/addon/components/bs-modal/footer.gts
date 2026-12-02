@@ -1,9 +1,9 @@
 import type { ComponentLike } from '@glint/template';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsButton from 'ember-bootstrap/components/bs-button';
+import bsDefault from '../../helpers/bs-default';
+import BsButton from '../bs-button';
 import { on } from '@ember/modifier';
-import bsNoop from 'ember-bootstrap/helpers/bs-noop';
-import bsConditionalAttribute from 'ember-bootstrap/modifiers/bs-conditional-attribute';
+import bsNoop from '../../helpers/bs-noop';
+import bsConditionalAttribute from '../../modifiers/bs-conditional-attribute';
 import type { TemplateOnlyComponent } from '@ember/component/template-only';
 
 export interface FooterSignature {

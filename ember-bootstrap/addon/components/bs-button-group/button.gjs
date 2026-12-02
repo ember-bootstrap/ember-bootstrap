@@ -1,11 +1,11 @@
 import { isArray } from '@ember/array';
-import Button from 'ember-bootstrap/components/bs-button';
+import Button from '../bs-button';
 import { guidFor } from '@ember/object/internals';
 import { getOwnConfig, macroCondition } from '@embroider/macros';
 import { on } from '@ember/modifier';
 import didUpdate from '@ember/render-modifiers/modifiers/did-update';
-import bsSizeClass from 'ember-bootstrap/helpers/bs-size-class';
-import bsTypeClass from 'ember-bootstrap/helpers/bs-type-class';
+import bsSizeClass from '../../helpers/bs-size-class';
+import bsTypeClass from '../../helpers/bs-type-class';
 import { hash } from '@ember/helper';
 
 /**
@@ -49,7 +49,7 @@ export default class ButtonGroupButton extends Button {
   }
 
   get isBS5ToggleButton() {
-    if (macroCondition(getOwnConfig().isBS4)) {
+    if (macroCondition(getOwnConfig()?.isBS4 ?? false)) {
       return false;
     }
 

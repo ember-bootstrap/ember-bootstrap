@@ -1,6 +1,6 @@
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
-import arg from 'ember-bootstrap/utils/decorators/arg';
+import arg from '../../utils/decorators/arg';
 import { tracked } from '@glimmer/tracking';
 import { getOwnConfig, macroCondition } from '@embroider/macros';
 import type { EmberBootstrapMacrosConfig } from '../../macros-config';
@@ -203,7 +203,11 @@ export default class ContextualHelpElement<
   get actualPlacementClass() {
     let ending: string | undefined = this.actualPlacement;
 
-    if (macroCondition(getOwnConfig<EmberBootstrapMacrosConfig>().isBS4)) {
+    if (
+      macroCondition(
+        getOwnConfig<EmberBootstrapMacrosConfig | undefined>()?.isBS4 ?? false,
+      )
+    ) {
       // no renaming for BS4
     } else {
       if (ending === 'right') {

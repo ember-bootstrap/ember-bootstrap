@@ -1,6 +1,6 @@
 /* global macroCondition */
 /* global macroGetOwnConfig */
-import bsEq from 'ember-bootstrap/helpers/bs-eq';
+import bsEq from '../../../../../helpers/bs-eq';
 
 <template>
   {{! @glint-nocheck }}

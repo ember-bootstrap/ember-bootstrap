@@ -11,10 +11,10 @@ import { tracked } from '@glimmer/tracking';
 import type { ComponentLike } from '@glint/template';
 import { on } from '@ember/modifier';
 import didUpdate from '@ember/render-modifiers/modifiers/did-update';
-import bsEq from 'ember-bootstrap/helpers/bs-eq';
+import bsEq from '../helpers/bs-eq';
 import { fn, hash } from '@ember/helper';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsCarouselSlide from 'ember-bootstrap/components/bs-carousel/slide';
+import bsDefault from '../helpers/bs-default';
+import BsCarouselSlide from './bs-carousel/slide';
 import { macroCondition } from '@embroider/macros';
 declare function macroGetOwnConfig(path: string): boolean;
 

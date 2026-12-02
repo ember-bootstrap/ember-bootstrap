@@ -1,16 +1,16 @@
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
-import { getDestinationElement } from 'ember-bootstrap/utils/dom';
+import { getDestinationElement } from '../../utils/dom';
 import { getOwnConfig, macroCondition } from '@embroider/macros';
 import { modifier } from 'ember-modifier';
 import popperTooltip from 'ember-popper-modifier/modifiers/popper-tooltip';
 import didInsert from '@ember/render-modifiers/modifiers/did-insert';
 import willDestroy from '@ember/render-modifiers/modifiers/will-destroy';
 import { hash } from '@ember/helper';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsDropdownMenuItem from 'ember-bootstrap/components/bs-dropdown/menu/item';
-import BsLinkTo from 'ember-bootstrap/components/bs-link-to';
-import BsDropdownMenuDivider from 'ember-bootstrap/components/bs-dropdown/menu/divider';
+import bsDefault from '../../helpers/bs-default';
+import BsDropdownMenuItem from './menu/item';
+import BsLinkTo from '../bs-link-to';
+import BsDropdownMenuDivider from './menu/divider';
 
 /**
  Component for the dropdown menu.
@@ -101,7 +101,9 @@ export default class DropdownMenu extends Component {
 
   get alignClass() {
     if (this.align === 'right') {
-      const alignClass = macroCondition(getOwnConfig().isBS4) ? 'right' : 'end';
+      const alignClass = macroCondition(getOwnConfig()?.isBS4 ?? false)
+        ? 'right'
+        : 'end';
       return `dropdown-menu-${alignClass}`;
     }
 

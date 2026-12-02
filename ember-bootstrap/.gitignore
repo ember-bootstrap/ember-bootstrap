@@ -37,9 +37,6 @@
 /yarn.lock.ember-try
 /pnpm.lock.ember-try
 
-# broccoli-debug
-/DEBUG/
-
 # IDE
 /.idea/
 /*.iml

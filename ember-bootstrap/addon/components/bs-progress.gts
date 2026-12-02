@@ -1,8 +1,8 @@
 import type { ComponentLike } from '@glint/template';
 import type { ProgressBarSignature } from './bs-progress/bar';
 import { hash } from '@ember/helper';
-import bsDefault from 'ember-bootstrap/helpers/bs-default';
-import BsProgressBar from 'ember-bootstrap/components/bs-progress/bar';
+import bsDefault from '../helpers/bs-default';
+import BsProgressBar from './bs-progress/bar';
 import type { TemplateOnlyComponent } from '@ember/component/template-only';
 
 interface BsProgressSignature {

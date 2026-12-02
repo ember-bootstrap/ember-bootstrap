@@ -17,7 +17,9 @@ export default class PopoverElement extends ContextualHelpElement {
    * @public
    */
 
-  arrowClass = macroCondition(getOwnConfig().isBS4) ? 'arrow' : 'popover-arrow';
+  arrowClass = macroCondition(getOwnConfig()?.isBS4 ?? false)
+    ? 'arrow'
+    : 'popover-arrow';
   placementClassPrefix = 'bs-popover-';
   offset = [0, 8];
 
