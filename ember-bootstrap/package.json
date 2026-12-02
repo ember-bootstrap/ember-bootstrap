@@ -73,7 +73,7 @@
     "ember-template-lint": "7.9.4",
     "ember-template-lint-plugin-prettier": "5.0.0",
     "eslint": "9.39.5",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.1.9",
     "eslint-plugin-ember": "12.7.5",
     "eslint-plugin-n": "17.24.0",
     "focus-trap": "7.8.0",
