@@ -23,7 +23,11 @@ import { hash } from '@ember/helper';
     ...attributes
     as |modal|
   >
-    <modal.header @title={{@title}} @closeButton={{@closeButton}} />
+    <modal.header
+      @title={{@title}}
+      @closeButton={{@closeButton}}
+      @closeLabel={{@closeLabel}}
+    />
     <modal.body>
       {{yield (hash close=modal.close submit=modal.submit)}}
     </modal.body>

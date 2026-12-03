@@ -10,6 +10,7 @@ import type { TemplateOnlyComponent } from '@ember/component/template-only';
 export interface HeaderSignature {
   Args: {
     closeButton?: boolean;
+    closeLabel?: string;
     title?: string;
     titleComponent?: ComponentLike<TitleSignature>;
     closeComponent?: ComponentLike<CloseSignature>;
@@ -32,6 +33,7 @@ export default <template>
     (component
       (bsDefault @closeComponent (component BsModalHeaderClose))
       onClick=@onClose
+      closeLabel=@closeLabel
     )
     as |Title Close|
   }}
