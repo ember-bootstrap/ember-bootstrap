@@ -68,7 +68,7 @@
     "@simple-dom/interface": "1.4.0",
     "@tsconfig/ember": "3.0.13",
     "@types/rsvp": "4.0.9",
-    "concurrently": "10.0.7",
+    "concurrently": "10.1.0",
     "ember-cli": "7.4.0",
     "ember-template-lint": "7.9.4",
     "ember-template-lint-plugin-prettier": "5.0.0",

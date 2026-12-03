@@ -31,7 +31,7 @@
     "@glimmer/tracking": "1.1.2",
     "bootstrap": "5.3.9",
     "broccoli-asset-rev": "3.0.0",
-    "concurrently": "10.0.7",
+    "concurrently": "10.1.0",
     "ember-auto-import": "2.13.1",
     "ember-basic-dropdown": "9.1.0",
     "ember-bootstrap": "workspace:*",
