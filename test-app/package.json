@@ -19,9 +19,9 @@
     "test:ember-compatibility": "ember try:each"
   },
   "devDependencies": {
-    "@babel/core": "7.29.17",
-    "@babel/eslint-parser": "7.29.17",
-    "@babel/plugin-proposal-decorators": "7.29.17",
+    "@babel/core": "8.1.5",
+    "@babel/eslint-parser": "8.1.5",
+    "@babel/plugin-proposal-decorators": "8.1.5",
     "@ember/optional-features": "3.0.0",
     "@ember/render-modifiers": "4.0.0",
     "@ember/string": "4.0.1",
