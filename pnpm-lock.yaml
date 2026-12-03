@@ -273,8 +273,8 @@ importers:
         specifier: ^4.0.0
         version: 4.1.1(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5))(webpack@5.113.0)
       ember-render-helpers:
-        specifier: ^2.0.0
-        version: 2.0.0(@babel/core@7.29.17)
+        specifier: ^3.0.0
+        version: 3.0.4(@babel/core@7.29.17)
       ember-source:
         specifier: '>= 5.12.0'
         version: 6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5)
@@ -548,8 +548,8 @@ importers:
         specifier: 9.2.1
         version: 9.2.1(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(qunit@2.26.0)
       ember-render-helpers:
-        specifier: 2.0.0
-        version: 2.0.0(@babel/core@7.29.17)
+        specifier: 3.0.4
+        version: 3.0.4(@babel/core@7.29.17)
       ember-resolver:
         specifier: 13.2.0
         version: 13.2.0
@@ -4635,9 +4635,9 @@ packages:
       '@ember/test-helpers': '>=3.0.3'
       qunit: ^2.13.0 || ^3.0.0
 
-  ember-render-helpers@2.0.0:
-    resolution: {integrity: sha512-jbjOQWs+eN4bETCCSfxtN4vdgSVYrV0YQaVrao/C0d0JOafN0x2dljevW/OaV5px1m4yRBdeuqtxHTwahWPXdg==}
-    engines: {node: 20.* || >= 22}
+  ember-render-helpers@3.0.4:
+    resolution: {integrity: sha512-r42zsbxlr/WnT6sBn/MoyRxzpJE23Ncc+i5ECyloa9nhM/Grpme73Vd69N2KQ6ZXMf3r8VhwCoEuc/wkK4vtoQ==}
+    engines: {node: 22.* || >= 24}
 
   ember-resolver@13.2.0:
     resolution: {integrity: sha512-A+BffoSKC0ngiczbgaz/IOY66ovZVRRHHIDDi+d7so5i0By8xuB4nXgZZ6Dv3u/3WwoUyixgUvb0xTUO+MtupA==}
@@ -14777,7 +14777,7 @@ snapshots:
       qunit: 2.26.0
       qunit-theme-ember: 1.0.0
 
-  ember-render-helpers@2.0.0(@babel/core@7.29.17):
+  ember-render-helpers@3.0.4(@babel/core@7.29.17):
     dependencies:
       '@embroider/addon-shim': 1.11.0
       decorator-transforms: 2.4.0(@babel/core@7.29.17)
