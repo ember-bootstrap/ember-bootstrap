@@ -8,7 +8,12 @@ import {
   waitFor,
 } from '@ember/test-helpers';
 import { setupRenderingTest } from 'ember-qunit';
-import { delay, test, visuallyHiddenClass } from '../../helpers/bootstrap';
+import {
+  delay,
+  test,
+  testBS5,
+  visuallyHiddenClass,
+} from '../../helpers/bootstrap';
 import setupNoDeprecations from '../../helpers/setup-no-deprecations';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import sinon from 'sinon';
@@ -504,6 +509,24 @@ module('Integration | Component | bs-carousel', function (hooks) {
     await settled();
     assert.ok(getActivatedSlide(1), 'left control changes slide');
     assert.notOk(getActivatedSlide(2), 'autoPlay has correct behavior');
+  });
+
+  testBS5('indicators have an accessible label', async function (assert) {
+    await render(
+      <template>
+        <BsCarousel as |car|>
+          <car.slide>Slide 1</car.slide>
+          <car.slide>Slide 2</car.slide>
+        </BsCarousel>
+      </template>,
+    );
+
+    assert
+      .dom('.carousel-indicators button:nth-child(1)')
+      .hasAttribute('aria-label', 'Slide 1');
+    assert
+      .dom('.carousel-indicators button:nth-child(2)')
+      .hasAttribute('aria-label', 'Slide 2');
   });
 
   test('carousel has functional indicators', async function (assert) {
