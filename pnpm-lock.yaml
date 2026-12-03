@@ -61,7 +61,7 @@ importers:
         version: 10.1.0
       ember-auto-import:
         specifier: 2.13.1
-        version: 2.13.1(@glint/template@1.11.1)(webpack@5.112.2(postcss@8.5.32))
+        version: 2.13.1(@glint/template@1.11.1)(webpack@5.113.0(postcss@8.5.32))
       ember-basic-dropdown:
         specifier: 9.1.0
         version: 9.1.0(@babel/core@7.29.17)(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(@embroider/macros@1.21.4(@babel/core@7.29.17)(@glint/template@1.11.1))(@glimmer/component@2.2.1)(@glint/template@1.11.1)
@@ -139,7 +139,7 @@ importers:
         version: 8.12.2(@babel/core@7.29.17)(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(@glimmer/component@2.2.1)(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.2.1)(@glint/template@1.11.1)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.17)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@4.3.0(@babel/core@7.29.17)))(@glint/template@1.11.1)(ember-basic-dropdown@9.1.0(@babel/core@7.29.17)(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(@embroider/macros@1.21.4(@babel/core@7.29.17)(@glint/template@1.11.1))(@glimmer/component@2.2.1)(@glint/template@1.11.1))(ember-concurrency@5.3.0(@babel/core@7.29.17)(@glint/template@1.11.1))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
       ember-prism:
         specifier: 1.0.0
-        version: 1.0.0(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))(webpack@5.112.2(postcss@8.5.32))
+        version: 1.0.0(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))(webpack@5.113.0(postcss@8.5.32))
       ember-qunit:
         specifier: 9.2.1
         version: 9.2.1(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(qunit@2.26.0)
@@ -237,8 +237,8 @@ importers:
         specifier: 4.1.2
         version: 4.1.2(@babel/core@7.29.17)
       webpack:
-        specifier: 5.112.2
-        version: 5.112.2(postcss@8.5.32)
+        specifier: 5.113.0
+        version: 5.113.0(postcss@8.5.32)
 
   ember-bootstrap:
     dependencies:
@@ -250,7 +250,7 @@ importers:
         version: 1.21.4(@babel/core@7.29.17)(@glint/template@1.11.1)
       ember-auto-import:
         specifier: ^2.6.3
-        version: 2.13.1(@glint/template@1.11.1)(webpack@5.112.2)
+        version: 2.13.1(@glint/template@1.11.1)(webpack@5.113.0)
       ember-cli-babel:
         specifier: ^8.0.0
         version: 8.3.2(@babel/core@7.29.17)
@@ -271,7 +271,7 @@ importers:
         version: 4.3.0(@babel/core@7.29.17)
       ember-popper-modifier:
         specifier: ^4.0.0
-        version: 4.1.1(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5))(webpack@5.112.2)
+        version: 4.1.1(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5))(webpack@5.113.0)
       ember-render-helpers:
         specifier: ^2.0.0
         version: 2.0.0(@babel/core@7.29.17)
@@ -474,7 +474,7 @@ importers:
         version: 8.0.1(@babel/core@7.29.17)(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(@ember/test-waiters@4.1.2)(axe-core@4.14.0)(qunit@2.26.0)
       ember-auto-import:
         specifier: 2.13.1
-        version: 2.13.1(@glint/template@1.11.1)(webpack@5.112.2)
+        version: 2.13.1(@glint/template@1.11.1)(webpack@5.113.0)
       ember-bootstrap:
         specifier: workspace:*
         version: link:../ember-bootstrap
@@ -504,7 +504,7 @@ importers:
         version: 6.0.0
       ember-cli-fastboot-testing:
         specifier: 0.9.0
-        version: 0.9.0(@babel/core@7.29.17)(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5))(webpack@5.112.2)
+        version: 0.9.0(@babel/core@7.29.17)(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5))(webpack@5.113.0)
       ember-cli-htmlbars:
         specifier: 7.0.1
         version: 7.0.1(@babel/core@7.29.17)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5))
@@ -543,7 +543,7 @@ importers:
         version: 9.1.0
       ember-popper-modifier:
         specifier: 4.1.1
-        version: 4.1.1(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5))(webpack@5.112.2)
+        version: 4.1.1(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5))(webpack@5.113.0)
       ember-qunit:
         specifier: 9.2.1
         version: 9.2.1(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(qunit@2.26.0)
@@ -641,8 +641,8 @@ importers:
         specifier: 8.74.0
         version: 8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       webpack:
-        specifier: 5.112.2
-        version: 5.112.2
+        specifier: 5.113.0
+        version: 5.113.0
 
 packages:
 
@@ -4745,8 +4745,8 @@ packages:
     resolution: {integrity: sha512-z34mGpLoY/82ZbkX1LqGMIaf3wjVMPL6gVC681QDqnmzJ26synI8qAE32P+a7UazmpJZ8UGrFIeAavgRfXzYrg==}
     engines: {node: '>=10.2.0'}
 
-  enhanced-resolve@5.26.0:
-    resolution: {integrity: sha512-9vhedylFonb2YGogzUKX6+Ja72gOJbN1QHAqdrvqLwhdl/QWbKopzoUC9EbQNVsAns/bx/4uyqalrQAoy1IByw==}
+  enhanced-resolve@5.27.1:
+    resolution: {integrity: sha512-QnT3ioXm47iCbUZ4yz+I04XStINU9hslvd0XuifFqp9VjkEP3tOAhmhfbRCn4W5uFlpP76XqzFh4eQ8wRGRWMQ==}
     engines: {node: '>=10.13.0'}
 
   ensure-posix-path@1.1.1:
@@ -4802,9 +4802,6 @@ packages:
   es-errors@1.3.0:
     resolution: {integrity: sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==}
     engines: {node: '>= 0.4'}
-
-  es-module-lexer@2.3.2:
-    resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
 
   es-object-atoms@1.1.2:
     resolution: {integrity: sha512-HWcBoN6NileqtSydK2FqHbS/LoDd2pqrnQHLyJzBj4kOp/ky2MWMN694xOfkK8/SnUsW2DH7EfyVlydKCsm1Zw==}
@@ -8319,12 +8316,12 @@ packages:
     resolution: {integrity: sha512-pN/yOAvcC+5rQ5nERGuwrjLlYvLTbCibnZ1I7B1LaiAz9BRBlE9GMgE/eqV30P7aJQUf7Ddimy/RsbYO/GrVGg==}
     engines: {node: '>= 10.13.0'}
 
-  schema-utils@4.8.1:
-    resolution: {integrity: sha512-x39pYlJPyH7Uge5QO64B9XGP9zLDc9WNmiQZc+CE3IzZPvMu3lHOuAMGpYNoPixEL7MSWlGhYTg5UlLSL8G6iw==}
+  schema-utils@4.8.5:
+    resolution: {integrity: sha512-K1RRP7aTUAY2lGXNzPwjMK6AMMzbETdpF3pTPMEnH/RrpmPx6K1X47/gSebrV+1I9pRcgpwZwqpYBlyZAsliiw==}
     engines: {node: '>= 10.13.0'}
     hasBin: true
     peerDependencies:
-      webpack: ^5.112.0
+      webpack: ^5.0.0
     peerDependenciesMeta:
       webpack:
         optional: true
@@ -8898,8 +8895,8 @@ packages:
     resolution: {integrity: sha512-03mQI7QhfVZHJqGgFyxNTgUbgsG41ZzpWSb7k1Gangmf9hF71Jpb0Fczs7KtOdUDaHx+KxlPUdM2pQJaijebGA==}
     engines: {node: 20 || >=22}
 
-  tapable@2.3.3:
-    resolution: {integrity: sha512-uxc/zpqFg6x7C8vOE7lh6Lbda8eEL9zmVm/PLeTPBRhh1xCgdWaQ+J1CUieGpIfm2HdtsUpRv+HshiasBMcc6A==}
+  tapable@2.3.4:
+    resolution: {integrity: sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg==}
     engines: {node: '>=6'}
 
   tar@6.2.1:
@@ -9408,8 +9405,8 @@ packages:
     resolution: {integrity: sha512-c9gP6tfJ8vK+eH84IF4+8r4Z/g2KhRc+XwLGl208tAIHR1mz0o7zy5Hkm+4XpACh8lNp9/EHqXHIQkw2nBbdYA==}
     engines: {node: '>= 8'}
 
-  watchpack@2.6.3:
-    resolution: {integrity: sha512-s3NZy0QpTY9qGqzc0wtz4qI28z3+5qKbbAec4MV4G9N3CfgZ9wgvQRr0cl2jh/tqkWG1NWHkmVMHZpCamev5Wg==}
+  watchpack@2.6.4:
+    resolution: {integrity: sha512-5H3Tce2GfzWbcr9VnSqyak2whFaONw4BdmI5BDnMXold4qSlCFd64XaMQESRh2vkDKmdUkv6rUo17UvZ9f9nXw==}
     engines: {node: '>=10.13.0'}
 
   wcwidth@1.0.1:
@@ -9422,12 +9419,12 @@ packages:
     resolution: {integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==}
     engines: {node: '>=12'}
 
-  webpack-sources@3.6.0:
-    resolution: {integrity: sha512-EIMmPVvNI0CYXyRPp34F2Qk7W37/BZVZIofS6LAUnrNjCVahS+hO4mxwFJDjQjODTGZDtVzLYoN2+1dYkhk9qA==}
+  webpack-sources@3.7.1:
+    resolution: {integrity: sha512-mcxs7A2LsEdwsNqQburqS4QHPR2Ca3NGplUakn6J5GPQvnVZ4oD4IM4FJcT3f8AVN2e2EsjuIVxKj4rorHvyuQ==}
     engines: {node: '>=10.13.0'}
 
-  webpack@5.112.2:
-    resolution: {integrity: sha512-B2tp1LI9D8GVpPDqprdt12ukTkXXahj9MzqSWJq4faSPgOUM7CdZaGAB6HrL/8E6UwbBpdj4vzWDbKoFnVoU6g==}
+  webpack@5.113.0:
+    resolution: {integrity: sha512-q54iF0LNaAAdLEt3al9qMXC2zARvcx7LVKjHp+ExjCRkGx0M8TmawGHAXykXwofWzxhNzPTAh3kLVXvNg0El4A==}
     engines: {node: '>=10.13.0'}
     hasBin: true
     peerDependencies:
@@ -12330,23 +12327,23 @@ snapshots:
 
   babel-import-util@3.0.1: {}
 
-  babel-loader@8.4.1(@babel/core@7.29.17)(webpack@5.112.2(postcss@8.5.32)):
+  babel-loader@8.4.1(@babel/core@7.29.17)(webpack@5.113.0(postcss@8.5.32)):
     dependencies:
       '@babel/core': 7.29.17
       find-cache-dir: 3.3.2
       loader-utils: 2.0.4
       make-dir: 3.1.0
       schema-utils: 2.7.1
-      webpack: 5.112.2(postcss@8.5.32)
+      webpack: 5.113.0(postcss@8.5.32)
 
-  babel-loader@8.4.1(@babel/core@7.29.17)(webpack@5.112.2):
+  babel-loader@8.4.1(@babel/core@7.29.17)(webpack@5.113.0):
     dependencies:
       '@babel/core': 7.29.17
       find-cache-dir: 3.3.2
       loader-utils: 2.0.4
       make-dir: 3.1.0
       schema-utils: 2.7.1
-      webpack: 5.112.2
+      webpack: 5.113.0
 
   babel-plugin-debug-macros@0.2.0(@babel/core@7.29.17):
     dependencies:
@@ -13608,7 +13605,7 @@ snapshots:
 
   css-functions-list@3.3.3: {}
 
-  css-loader@5.2.7(webpack@5.112.2(postcss@8.5.32)):
+  css-loader@5.2.7(webpack@5.113.0(postcss@8.5.32)):
     dependencies:
       icss-utils: 5.1.0(postcss@8.5.32)
       loader-utils: 2.0.4
@@ -13620,9 +13617,9 @@ snapshots:
       postcss-value-parser: 4.2.0
       schema-utils: 3.3.0
       semver: 7.8.6
-      webpack: 5.112.2(postcss@8.5.32)
+      webpack: 5.113.0(postcss@8.5.32)
 
-  css-loader@5.2.7(webpack@5.112.2):
+  css-loader@5.2.7(webpack@5.113.0):
     dependencies:
       icss-utils: 5.1.0(postcss@8.5.32)
       loader-utils: 2.0.4
@@ -13634,7 +13631,7 @@ snapshots:
       postcss-value-parser: 4.2.0
       schema-utils: 3.3.0
       semver: 7.8.6
-      webpack: 5.112.2
+      webpack: 5.113.0
 
   css-tree@3.2.1:
     dependencies:
@@ -13909,7 +13906,7 @@ snapshots:
     dependencies:
       '@embroider/addon-shim': 1.11.0
 
-  ember-auto-import@2.13.1(@glint/template@1.11.1)(webpack@5.112.2(postcss@8.5.32)):
+  ember-auto-import@2.13.1(@glint/template@1.11.1)(webpack@5.113.0(postcss@8.5.32)):
     dependencies:
       '@babel/core': 7.29.17
       '@babel/plugin-proposal-class-properties': 7.18.6(@babel/core@7.29.17)
@@ -13920,7 +13917,7 @@ snapshots:
       '@embroider/macros': 1.21.4(@babel/core@7.29.17)(@glint/template@1.11.1)
       '@embroider/reverse-exports': 0.2.0
       '@embroider/shared-internals': 2.9.2
-      babel-loader: 8.4.1(@babel/core@7.29.17)(webpack@5.112.2(postcss@8.5.32))
+      babel-loader: 8.4.1(@babel/core@7.29.17)(webpack@5.113.0(postcss@8.5.32))
       babel-plugin-ember-modules-api-polyfill: 3.5.0
       babel-plugin-ember-template-compilation: 2.4.1
       babel-plugin-htmlbars-inline-precompile: 5.3.1
@@ -13930,7 +13927,7 @@ snapshots:
       broccoli-merge-trees: 4.2.0
       broccoli-plugin: 4.0.7
       broccoli-source: 3.0.1
-      css-loader: 5.2.7(webpack@5.112.2(postcss@8.5.32))
+      css-loader: 5.2.7(webpack@5.113.0(postcss@8.5.32))
       debug: 4.4.3
       fs-extra: 10.1.0
       fs-tree-diff: 2.0.1
@@ -13938,14 +13935,14 @@ snapshots:
       is-subdir: 1.2.0
       js-string-escape: 1.0.1
       lodash: 4.18.1
-      mini-css-extract-plugin: 2.10.2(webpack@5.112.2(postcss@8.5.32))
+      mini-css-extract-plugin: 2.10.2(webpack@5.113.0(postcss@8.5.32))
       minimatch: 3.1.5
       parse5: 6.0.1
       pkg-entry-points: 1.1.2
       resolve: 1.22.14
       resolve-package-path: 4.0.3
       semver: 7.8.6
-      style-loader: 2.0.0(webpack@5.112.2(postcss@8.5.32))
+      style-loader: 2.0.0(webpack@5.113.0(postcss@8.5.32))
       typescript-memoize: 1.1.1
       walk-sync: 3.0.0
     transitivePeerDependencies:
@@ -13953,7 +13950,7 @@ snapshots:
       - supports-color
       - webpack
 
-  ember-auto-import@2.13.1(@glint/template@1.11.1)(webpack@5.112.2):
+  ember-auto-import@2.13.1(@glint/template@1.11.1)(webpack@5.113.0):
     dependencies:
       '@babel/core': 7.29.17
       '@babel/plugin-proposal-class-properties': 7.18.6(@babel/core@7.29.17)
@@ -13964,7 +13961,7 @@ snapshots:
       '@embroider/macros': 1.21.4(@babel/core@7.29.17)(@glint/template@1.11.1)
       '@embroider/reverse-exports': 0.2.0
       '@embroider/shared-internals': 2.9.2
-      babel-loader: 8.4.1(@babel/core@7.29.17)(webpack@5.112.2)
+      babel-loader: 8.4.1(@babel/core@7.29.17)(webpack@5.113.0)
       babel-plugin-ember-modules-api-polyfill: 3.5.0
       babel-plugin-ember-template-compilation: 2.4.1
       babel-plugin-htmlbars-inline-precompile: 5.3.1
@@ -13974,7 +13971,7 @@ snapshots:
       broccoli-merge-trees: 4.2.0
       broccoli-plugin: 4.0.7
       broccoli-source: 3.0.1
-      css-loader: 5.2.7(webpack@5.112.2)
+      css-loader: 5.2.7(webpack@5.113.0)
       debug: 4.4.3
       fs-extra: 10.1.0
       fs-tree-diff: 2.0.1
@@ -13982,14 +13979,14 @@ snapshots:
       is-subdir: 1.2.0
       js-string-escape: 1.0.1
       lodash: 4.18.1
-      mini-css-extract-plugin: 2.10.2(webpack@5.112.2)
+      mini-css-extract-plugin: 2.10.2(webpack@5.113.0)
       minimatch: 3.1.5
       parse5: 6.0.1
       pkg-entry-points: 1.1.2
       resolve: 1.22.14
       resolve-package-path: 4.0.3
       semver: 7.8.6
-      style-loader: 2.0.0(webpack@5.112.2)
+      style-loader: 2.0.0(webpack@5.113.0)
       typescript-memoize: 1.1.1
       walk-sync: 3.0.0
     transitivePeerDependencies:
@@ -14169,11 +14166,11 @@ snapshots:
     transitivePeerDependencies:
       - '@babel/core'
 
-  ember-cli-fastboot-testing@0.9.0(@babel/core@7.29.17)(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5))(webpack@5.112.2):
+  ember-cli-fastboot-testing@0.9.0(@babel/core@7.29.17)(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5))(webpack@5.113.0):
     dependencies:
       '@ember/test-helpers': 5.4.3(@babel/core@7.29.17)
       body-parser: 2.4.0
-      ember-auto-import: 2.13.1(@glint/template@1.11.1)(webpack@5.112.2)
+      ember-auto-import: 2.13.1(@glint/template@1.11.1)(webpack@5.113.0)
       ember-cli-babel: 8.3.2(@babel/core@7.29.17)
       ember-source: 6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5)
       fastboot: 6.0.0
@@ -14723,11 +14720,11 @@ snapshots:
       '@embroider/addon-shim': 1.11.0
       '@simple-dom/document': 1.4.0
 
-  ember-popper-modifier@4.1.1(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5))(webpack@5.112.2):
+  ember-popper-modifier@4.1.1(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5))(webpack@5.113.0):
     dependencies:
       '@babel/core': 7.29.17
       '@popperjs/core': 2.11.8
-      ember-auto-import: 2.13.1(@glint/template@1.11.1)(webpack@5.112.2)
+      ember-auto-import: 2.13.1(@glint/template@1.11.1)(webpack@5.113.0)
       ember-cli-babel: 8.3.2(@babel/core@7.29.17)
       ember-cli-htmlbars: 6.3.0
       ember-modifier: 4.3.0(@babel/core@7.29.17)
@@ -14757,11 +14754,11 @@ snapshots:
       - ember-source
       - supports-color
 
-  ember-prism@1.0.0(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))(webpack@5.112.2(postcss@8.5.32)):
+  ember-prism@1.0.0(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))(webpack@5.113.0(postcss@8.5.32)):
     dependencies:
       '@babel/core': 7.29.17
       '@ember/render-modifiers': 2.1.0(@babel/core@7.29.17)(@glint/template@1.11.1)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
-      ember-auto-import: 2.13.1(@glint/template@1.11.1)(webpack@5.112.2(postcss@8.5.32))
+      ember-auto-import: 2.13.1(@glint/template@1.11.1)(webpack@5.113.0(postcss@8.5.32))
       ember-cli-babel: 8.3.2(@babel/core@7.29.17)
       ember-cli-htmlbars: 6.3.0
       ember-cli-node-assets: 0.2.2
@@ -15011,10 +15008,10 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  enhanced-resolve@5.26.0:
+  enhanced-resolve@5.27.1:
     dependencies:
       graceful-fs: 4.2.11
-      tapable: 2.3.3
+      tapable: 2.3.4
 
   ensure-posix-path@1.1.1: {}
 
@@ -15109,8 +15106,6 @@ snapshots:
   es-define-property@1.0.1: {}
 
   es-errors@1.3.0: {}
-
-  es-module-lexer@2.3.2: {}
 
   es-object-atoms@1.1.2:
     dependencies:
@@ -15220,7 +15215,7 @@ snapshots:
   eslint-plugin-n@17.24.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@9.39.5(jiti@2.7.0))
-      enhanced-resolve: 5.26.0
+      enhanced-resolve: 5.27.1
       eslint: 9.39.5(jiti@2.7.0)
       eslint-plugin-es-x: 7.8.0(eslint@9.39.5(jiti@2.7.0))
       get-tsconfig: 4.14.3
@@ -17813,17 +17808,17 @@ snapshots:
 
   mimic-response@1.0.1: {}
 
-  mini-css-extract-plugin@2.10.2(webpack@5.112.2(postcss@8.5.32)):
+  mini-css-extract-plugin@2.10.2(webpack@5.113.0(postcss@8.5.32)):
     dependencies:
-      schema-utils: 4.8.1(webpack@5.112.2(postcss@8.5.32))
-      tapable: 2.3.3
-      webpack: 5.112.2(postcss@8.5.32)
+      schema-utils: 4.8.5(webpack@5.113.0(postcss@8.5.32))
+      tapable: 2.3.4
+      webpack: 5.113.0(postcss@8.5.32)
 
-  mini-css-extract-plugin@2.10.2(webpack@5.112.2):
+  mini-css-extract-plugin@2.10.2(webpack@5.113.0):
     dependencies:
-      schema-utils: 4.8.1(webpack@5.112.2)
-      tapable: 2.3.3
-      webpack: 5.112.2
+      schema-utils: 4.8.5(webpack@5.113.0)
+      tapable: 2.3.4
+      webpack: 5.113.0
 
   minimatch@10.2.6:
     dependencies:
@@ -17852,21 +17847,21 @@ snapshots:
 
   minimist@1.2.8: {}
 
-  minimizer-webpack-plugin@5.14.0(postcss@8.5.32)(webpack@5.112.2(postcss@8.5.32)):
+  minimizer-webpack-plugin@5.14.0(postcss@8.5.32)(webpack@5.113.0(postcss@8.5.32)):
     dependencies:
       jest-worker: 27.5.1
-      schema-utils: 4.8.1(webpack@5.112.2(postcss@8.5.32))
+      schema-utils: 4.8.5(webpack@5.113.0(postcss@8.5.32))
       terser: 5.51.2
-      webpack: 5.112.2(postcss@8.5.32)
+      webpack: 5.113.0(postcss@8.5.32)
     optionalDependencies:
       postcss: 8.5.32
 
-  minimizer-webpack-plugin@5.14.0(webpack@5.112.2):
+  minimizer-webpack-plugin@5.14.0(webpack@5.113.0):
     dependencies:
       jest-worker: 27.5.1
-      schema-utils: 4.8.1(webpack@5.112.2)
+      schema-utils: 4.8.5(webpack@5.113.0)
       terser: 5.51.2
-      webpack: 5.112.2
+      webpack: 5.113.0
 
   minipass-collect@1.0.2:
     dependencies:
@@ -19246,23 +19241,23 @@ snapshots:
       ajv: 6.15.0
       ajv-keywords: 3.5.2(ajv@6.15.0)
 
-  schema-utils@4.8.1(webpack@5.112.2(postcss@8.5.32)):
+  schema-utils@4.8.5(webpack@5.113.0(postcss@8.5.32)):
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.112.2(postcss@8.5.32)
+      webpack: 5.113.0(postcss@8.5.32)
 
-  schema-utils@4.8.1(webpack@5.112.2):
+  schema-utils@4.8.5(webpack@5.113.0):
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.112.2
+      webpack: 5.113.0
 
   semver-deprecate@1.1.0:
     dependencies:
@@ -19838,17 +19833,17 @@ snapshots:
 
   stubborn-utils@1.0.2: {}
 
-  style-loader@2.0.0(webpack@5.112.2(postcss@8.5.32)):
+  style-loader@2.0.0(webpack@5.113.0(postcss@8.5.32)):
     dependencies:
       loader-utils: 2.0.4
       schema-utils: 3.3.0
-      webpack: 5.112.2(postcss@8.5.32)
+      webpack: 5.113.0(postcss@8.5.32)
 
-  style-loader@2.0.0(webpack@5.112.2):
+  style-loader@2.0.0(webpack@5.113.0):
     dependencies:
       loader-utils: 2.0.4
       schema-utils: 3.3.0
-      webpack: 5.112.2
+      webpack: 5.113.0
 
   styled_string@0.0.1: {}
 
@@ -20015,7 +20010,7 @@ snapshots:
       yaml: 2.9.1
       yaml-types: 0.4.0(yaml@2.9.1)
 
-  tapable@2.3.3: {}
+  tapable@2.3.4: {}
 
   tar@6.2.1:
     dependencies:
@@ -20678,7 +20673,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  watchpack@2.6.3:
+  watchpack@2.6.4:
     dependencies:
       graceful-fs: 4.2.11
 
@@ -20690,9 +20685,9 @@ snapshots:
 
   webidl-conversions@7.0.0: {}
 
-  webpack-sources@3.6.0: {}
+  webpack-sources@3.7.1: {}
 
-  webpack@5.112.2:
+  webpack@5.113.0:
     dependencies:
       '@types/estree': 1.0.10
       '@types/json-schema': 7.0.15
@@ -20701,16 +20696,15 @@ snapshots:
       '@webassemblyjs/wasm-parser': 1.14.1
       browserslist: 4.29.5
       chrome-trace-event: 1.0.4
-      enhanced-resolve: 5.26.0
-      es-module-lexer: 2.3.2
+      enhanced-resolve: 5.27.1
       events: 3.3.0
       graceful-fs: 4.2.11
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.14.0(webpack@5.112.2)
-      schema-utils: 4.8.1(webpack@5.112.2)
-      tapable: 2.3.3
-      watchpack: 2.6.3
-      webpack-sources: 3.6.0
+      minimizer-webpack-plugin: 5.14.0(webpack@5.113.0)
+      schema-utils: 4.8.5(webpack@5.113.0)
+      tapable: 2.3.4
+      watchpack: 2.6.4
+      webpack-sources: 3.7.1
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
@@ -20729,7 +20723,7 @@ snapshots:
       - svgo
       - uglify-js
 
-  webpack@5.112.2(postcss@8.5.32):
+  webpack@5.113.0(postcss@8.5.32):
     dependencies:
       '@types/estree': 1.0.10
       '@types/json-schema': 7.0.15
@@ -20738,16 +20732,15 @@ snapshots:
       '@webassemblyjs/wasm-parser': 1.14.1
       browserslist: 4.29.5
       chrome-trace-event: 1.0.4
-      enhanced-resolve: 5.26.0
-      es-module-lexer: 2.3.2
+      enhanced-resolve: 5.27.1
       events: 3.3.0
       graceful-fs: 4.2.11
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.14.0(postcss@8.5.32)(webpack@5.112.2(postcss@8.5.32))
-      schema-utils: 4.8.1(webpack@5.112.2(postcss@8.5.32))
-      tapable: 2.3.3
-      watchpack: 2.6.3
-      webpack-sources: 3.6.0
+      minimizer-webpack-plugin: 5.14.0(postcss@8.5.32)(webpack@5.113.0(postcss@8.5.32))
+      schema-utils: 4.8.5(webpack@5.113.0(postcss@8.5.32))
+      tapable: 2.3.4
+      watchpack: 2.6.4
+      webpack-sources: 3.7.1
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'

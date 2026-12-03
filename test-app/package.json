@@ -107,7 +107,7 @@
     "tracked-toolbox": "2.2.0",
     "typescript": "5.9.3",
     "typescript-eslint": "8.74.0",
-    "webpack": "5.112.2"
+    "webpack": "5.113.0"
   },
   "engines": {
     "node": "22.* || 24.* || >= 26"
