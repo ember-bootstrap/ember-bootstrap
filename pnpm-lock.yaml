@@ -261,8 +261,8 @@ importers:
         specifier: ^5.0.0
         version: 5.3.0(@babel/core@7.29.17)(@glint/template@1.11.1)
       ember-element-helper:
-        specifier: ^0.8.0
-        version: 0.8.8
+        specifier: ^1.0.0
+        version: 1.0.0(@babel/core@7.29.17)(@glint/template@1.11.1)
       ember-focus-trap:
         specifier: ^2.0.0
         version: 2.0.0(@babel/core@7.29.17)
@@ -527,8 +527,8 @@ importers:
         specifier: 1.2.7
         version: 1.2.7(@babel/core@7.29.17)
       ember-element-helper:
-        specifier: 0.8.8
-        version: 0.8.8
+        specifier: 1.0.0
+        version: 1.0.0(@babel/core@7.29.17)(@glint/template@1.11.1)
       ember-eslint-parser:
         specifier: 0.16.1
         version: 0.16.1(@babel/eslint-parser@7.29.17(@babel/core@7.29.17)(eslint@9.39.5(jiti@2.7.0)))(@typescript-eslint/parser@8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(typescript@5.9.3)

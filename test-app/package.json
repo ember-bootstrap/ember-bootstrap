@@ -68,7 +68,7 @@
     "ember-cli-test-loader": "3.1.0",
     "ember-cli-version-checker": "5.1.2",
     "ember-compatibility-helpers": "1.2.7",
-    "ember-element-helper": "0.8.8",
+    "ember-element-helper": "1.0.0",
     "ember-eslint-parser": "0.16.1",
     "ember-focus-trap": "2.0.0",
     "ember-load-initializers": "3.0.1",
