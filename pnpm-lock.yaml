@@ -165,8 +165,8 @@ importers:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)
       eslint-config-prettier:
-        specifier: 10.1.9
-        version: 10.1.9(eslint@9.39.5(jiti@2.7.0))
+        specifier: 10.2.0
+        version: 10.2.0(eslint@9.39.5(jiti@2.7.0))
       eslint-plugin-ember:
         specifier: 12.7.5
         version: 12.7.5(@babel/core@7.29.17)(@typescript-eslint/parser@8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
@@ -343,8 +343,8 @@ importers:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)
       eslint-config-prettier:
-        specifier: 10.1.9
-        version: 10.1.9(eslint@9.39.5(jiti@2.7.0))
+        specifier: 10.2.0
+        version: 10.2.0(eslint@9.39.5(jiti@2.7.0))
       eslint-plugin-ember:
         specifier: 12.7.5
         version: 12.7.5(@babel/core@7.29.17)(@typescript-eslint/parser@8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
@@ -584,8 +584,8 @@ importers:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)
       eslint-config-prettier:
-        specifier: 10.1.9
-        version: 10.1.9(eslint@9.39.5(jiti@2.7.0))
+        specifier: 10.2.0
+        version: 10.2.0(eslint@9.39.5(jiti@2.7.0))
       eslint-plugin-ember:
         specifier: 12.7.5
         version: 12.7.5(@babel/core@7.29.17)(@typescript-eslint/parser@8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
@@ -4858,8 +4858,8 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  eslint-config-prettier@10.1.9:
-    resolution: {integrity: sha512-JnOR0K4u67CWOiSS3vaduGlLUWS32lGiyglMIV6AyvK9DBRpS+QhR2ESKaUe2eWGRsdVmrxy77yaOk2hzDa4Bg==}
+  eslint-config-prettier@10.2.0:
+    resolution: {integrity: sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA==}
     hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
@@ -15165,7 +15165,7 @@ snapshots:
       eslint: 9.39.5(jiti@2.7.0)
       semver: 7.8.6
 
-  eslint-config-prettier@10.1.9(eslint@9.39.5(jiti@2.7.0)):
+  eslint-config-prettier@10.2.0(eslint@9.39.5(jiti@2.7.0)):
     dependencies:
       eslint: 9.39.5(jiti@2.7.0)
 
