@@ -141,8 +141,8 @@ importers:
         specifier: 1.0.0
         version: 1.0.0(@glint/template@1.11.2)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))(webpack@5.113.0(postcss@8.5.32))
       ember-qunit:
-        specifier: 9.2.2
-        version: 9.2.2(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(qunit@2.26.0)
+        specifier: 9.3.0
+        version: 9.3.0(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(qunit@2.26.0)
       ember-resolver:
         specifier: 13.2.0
         version: 13.2.0
@@ -545,8 +545,8 @@ importers:
         specifier: 4.1.1
         version: 4.1.1(@glint/template@1.11.2)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.17))(rsvp@4.8.5))(webpack@5.113.0)
       ember-qunit:
-        specifier: 9.2.2
-        version: 9.2.2(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(qunit@2.26.0)
+        specifier: 9.3.0
+        version: 9.3.0(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(qunit@2.26.0)
       ember-render-helpers:
         specifier: 2.0.0
         version: 2.0.0(@babel/core@7.29.17)
@@ -4626,8 +4626,8 @@ packages:
     peerDependencies:
       ember-source: '>= 4.0.0'
 
-  ember-qunit@9.2.2:
-    resolution: {integrity: sha512-n9ETl9tVBumsU5E5f30mtJ6w/lw/Ut/dlsIvml/4gu8qq4UXbbISHm3zGRLjmpxAVhWWu2ynGQlELH9X/2lHkQ==}
+  ember-qunit@9.3.0:
+    resolution: {integrity: sha512-ADUjhlGR9suiGD9Hsdwjx06EQQCHWLqz5aFsOn0J4iDvADFBV7wVm4Ppx2DUXzEVq7kVG1C16dnnJZmyXHtLgA==}
     peerDependencies:
       '@ember/test-helpers': '>=3.0.3'
       qunit: ^2.13.0 || ^3.0.0
@@ -14758,7 +14758,7 @@ snapshots:
       - supports-color
       - webpack
 
-  ember-qunit@9.2.2(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(qunit@2.26.0):
+  ember-qunit@9.3.0(@ember/test-helpers@5.4.3(@babel/core@7.29.17))(qunit@2.26.0):
     dependencies:
       '@ember/test-helpers': 5.4.3(@babel/core@7.29.17)
       '@embroider/addon-shim': 1.11.0
