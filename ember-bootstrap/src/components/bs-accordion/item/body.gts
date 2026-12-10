@@ -1,0 +1,44 @@
+import bootstrapClasses from '../../../utils/bootstrap-classes.ts';
+import { type TemplateOnlyComponent } from '@ember/component/template-only';
+import BsCollapse from '../../bs-collapse.gts';
+
+/**
+ Component for an accordion item body.
+
+ See [Components.Accordion](Components.Accordion.html) for examples.
+
+ @class AccordionItemBody
+ @namespace Components
+ @extends Ember.Component
+ @public
+ */
+
+/**
+ * @property collapsed
+ * @type boolean
+ * @public
+ */
+
+export interface BodySignature {
+  Args: {
+    collapsableId?: string;
+    collapsed?: boolean;
+    describedby?: string;
+  };
+  Blocks: {
+    default: [];
+  };
+}
+
+export default <template>
+  <BsCollapse
+    @collapsed={{@collapsed}}
+    class='accordion-collapse'
+    id={{@collapsableId}}
+    aria-describedby={{@describedby}}
+  >
+    <div class='{{bootstrapClasses.accordionBody}}'>
+      {{yield}}
+    </div>
+  </BsCollapse>
+</template> satisfies TemplateOnlyComponent<BodySignature>;
