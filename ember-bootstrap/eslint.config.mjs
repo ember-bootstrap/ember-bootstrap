@@ -81,7 +81,7 @@ export default ts.config(
    * CJS node files
    */
   {
-    files: ['**/*.cjs', 'index.js', '.template-lintrc.js'],
+    files: ['**/*.cjs', 'addon-main.js', '.template-lintrc.js'],
     plugins: {
       n,
     },

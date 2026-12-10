@@ -37,7 +37,7 @@ module.exports = function (defaults) {
   // import Bootstrap CSS
   app.import('node_modules/bootstrap/dist/css/bootstrap.css');
   if (bootstrapVersion === 4) {
-    app.import('node_modules/ember-bootstrap/overwrites-for-bs4.css');
+    app.import('node_modules/ember-bootstrap/src/overwrites-for-bs4.css');
   }
 
   /*
