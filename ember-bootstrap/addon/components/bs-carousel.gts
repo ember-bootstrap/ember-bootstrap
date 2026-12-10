@@ -247,7 +247,7 @@ export default class Carousel extends Component<CarouselSignature> {
    * @private
    */
   get indicators() {
-    return [...Array(this.childSlides.length)];
+    return this.childSlides.map((_slide, i) => i + 1);
   }
 
   /**
@@ -726,6 +726,7 @@ export default class Carousel extends Component<CarouselSignature> {
                 type='button'
                 class={{if (bsEq this.currentIndex _index) 'active'}}
                 aria-current='{{bsEq this.currentIndex _index}}'
+                aria-label='Slide {{indicator}}'
                 {{on 'click' (fn this.toSlide _index)}}
               />
             {{/each}}
