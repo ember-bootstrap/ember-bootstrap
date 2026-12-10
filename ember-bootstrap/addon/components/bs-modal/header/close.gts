@@ -8,6 +8,7 @@ declare function macroGetOwnConfig(path: string): boolean;
 export interface CloseSignature {
   Args: {
     onClick?: (event: MouseEvent) => void;
+    closeLabel?: string;
   };
   Blocks: {
     default: [];
@@ -18,7 +19,7 @@ export interface CloseSignature {
 export default <template>
   <button
     type='button'
-    aria-label='Close'
+    aria-label={{bsDefault @closeLabel 'Close'}}
     class={{if
       (macroCondition (macroGetOwnConfig 'isBS4'))
       'close'

@@ -14,6 +14,7 @@ declare function macroGetOwnConfig(path: string): boolean;
 
 interface BsAlertSignature {
   Args: {
+    closeLabel?: string;
     dismissible?: boolean;
     fade?: boolean;
     fadeDuration?: number;
@@ -84,6 +85,15 @@ export default class Alert extends Component<BsAlertSignature> {
    */
   @arg
   dismissible = true;
+
+  /**
+   * The accessible name (`aria-label`) of the dismiss button. Use it to translate the label.
+   *
+   * @property closeLabel
+   * @type string
+   * @default 'Close'
+   * @public
+   */
 
   /**
    * If true the alert is completely hidden. Will be set when the fade animation has finished.
@@ -280,7 +290,7 @@ export default class Alert extends Component<BsAlertSignature> {
               'close'
               'btn-close'
             }}
-            aria-label='Close'
+            aria-label={{bsDefault @closeLabel 'Close'}}
             {{on 'click' this.dismiss}}
           >
             {{#if (macroCondition (macroGetOwnConfig 'isBS4'))}}<span
