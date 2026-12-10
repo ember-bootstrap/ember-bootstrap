@@ -68,7 +68,7 @@
     "ember-template-lint-plugin-prettier": "5.0.0",
     "eslint": "9.39.5",
     "eslint-config-prettier": "10.2.0",
-    "eslint-plugin-ember": "12.7.5",
+    "eslint-plugin-ember": "13.11.12",
     "eslint-plugin-n": "17.24.0",
     "eslint-plugin-qunit": "8.2.6",
     "execa": "5.1.1",
