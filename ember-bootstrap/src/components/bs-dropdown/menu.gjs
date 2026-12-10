@@ -195,13 +195,27 @@ export default class DropdownMenu extends Component {
           {{yield
             (hash
               item=(bsDefault @itemComponent (component BsDropdownMenuItem))
-              link-to=(bsDefault
-                @linkToComponent
-                (component BsLinkTo attrClassInternal='dropdown-item')
+              link-to=(if
+                @inNav
+                (component
+                  (bsDefault @linkToComponent BsLinkTo)
+                  attrClassInternal='dropdown-item'
+                )
+                (bsDefault
+                  @linkToComponent
+                  (component BsLinkTo attrClassInternal='dropdown-item')
+                )
               )
-              linkTo=(bsDefault
-                @linkToComponent
-                (component BsLinkTo attrClassInternal='dropdown-item')
+              linkTo=(if
+                @inNav
+                (component
+                  (bsDefault @linkToComponent BsLinkTo)
+                  attrClassInternal='dropdown-item'
+                )
+                (bsDefault
+                  @linkToComponent
+                  (component BsLinkTo attrClassInternal='dropdown-item')
+                )
               )
               divider=(bsDefault
                 @dividerComponent (component BsDropdownMenuDivider)
@@ -224,13 +238,27 @@ export default class DropdownMenu extends Component {
             {{yield
               (hash
                 item=(bsDefault @itemComponent (component BsDropdownMenuItem))
-                link-to=(bsDefault
-                  @linkToComponent
-                  (component BsLinkTo attrClassInternal='dropdown-item')
+                link-to=(if
+                  @inNav
+                  (component
+                    (bsDefault @linkToComponent BsLinkTo)
+                    attrClassInternal='dropdown-item'
+                  )
+                  (bsDefault
+                    @linkToComponent
+                    (component BsLinkTo attrClassInternal='dropdown-item')
+                  )
                 )
-                linkTo=(bsDefault
-                  @linkToComponent
-                  (component BsLinkTo attrClassInternal='dropdown-item')
+                linkTo=(if
+                  @inNav
+                  (component
+                    (bsDefault @linkToComponent BsLinkTo)
+                    attrClassInternal='dropdown-item'
+                  )
+                  (bsDefault
+                    @linkToComponent
+                    (component BsLinkTo attrClassInternal='dropdown-item')
+                  )
                 )
                 divider=(bsDefault
                   @dividerComponent (component BsDropdownMenuDivider)

@@ -180,6 +180,7 @@ export default class Nav extends Component {
             (bsDefault @dropdownComponent (component BsDropdown))
             inNav=true
             htmlTag='li'
+            linkToComponent=@linkToComponent
           )
         )
       }}

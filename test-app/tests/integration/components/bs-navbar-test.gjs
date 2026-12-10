@@ -13,6 +13,7 @@ import setupNoDeprecations from '../../helpers/setup-no-deprecations';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import sinon from 'sinon';
 import BsNavbar from 'ember-bootstrap/components/bs-navbar';
+import BsDropdown from 'ember-bootstrap/components/bs-dropdown';
 import { tracked } from '@glimmer/tracking';
 import { on } from '@ember/modifier';
 
@@ -589,5 +590,68 @@ module('Integration | Component | bs-navbar', function (hooks) {
 
     await a11yAudit();
     assert.ok(true, 'A11y audit passed');
+  });
+
+  test('clicking a nav dropdown menu link collapses the navbar', async function (assert) {
+    const collapseAction = sinon.spy();
+
+    await render(
+      <template>
+        <BsNavbar
+          @collapsed={{false}}
+          @onCollapse={{collapseAction}}
+          as |navbar|
+        >
+          <navbar.nav as |nav|>
+            <nav.dropdown as |dd|>
+              <dd.toggle>Dropdown</dd.toggle>
+              <dd.menu as |ddm|>
+                <ddm.link-to @route="index">Home</ddm.link-to>
+              </dd.menu>
+            </nav.dropdown>
+          </navbar.nav>
+        </BsNavbar>
+      </template>,
+    );
+
+    await click('.dropdown-toggle');
+    assert
+      .dom('.dropdown-item')
+      .exists({ count: 1 }, 'the menu link keeps the dropdown-item class');
+    await click('.dropdown-item');
+
+    assert.strictEqual(
+      collapseAction.callCount,
+      1,
+      'onCollapse was called once when the dropdown menu link was clicked',
+    );
+  });
+
+  test('a custom linkToComponent on a dropdown outside a navbar is rendered without dropdown-item', async function (assert) {
+    const CustomLink = <template>
+      <a href="#" class="custom-link" ...attributes>{{yield}}</a>
+    </template>;
+
+    await render(
+      <template>
+        <BsDropdown as |dd|>
+          <dd.toggle>Dropdown</dd.toggle>
+          <dd.menu @linkToComponent={{CustomLink}} as |ddm|>
+            <ddm.link-to>Custom</ddm.link-to>
+          </dd.menu>
+        </BsDropdown>
+      </template>,
+    );
+
+    await click('.dropdown-toggle');
+    assert
+      .dom('.custom-link')
+      .exists({ count: 1 }, 'the custom link component is rendered');
+    assert
+      .dom('.custom-link')
+      .doesNotHaveClass(
+        'dropdown-item',
+        'the custom component receives no dropdown-item class outside a navbar',
+      );
   });
 });

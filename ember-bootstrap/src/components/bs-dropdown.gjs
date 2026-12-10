@@ -491,6 +491,7 @@ export default class Dropdown extends Component {
               (bsDefault @menuComponent (component BsDropdownMenu))
               isOpen=this.isOpen
               inNav=@inNav
+              linkToComponent=@linkToComponent
               direction=this.direction
               toggleElement=this.toggleElement
               registerChildElement=this.registerChildElement
