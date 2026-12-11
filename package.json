@@ -20,7 +20,7 @@
     "lint-staged": "16.4.0"
   },
   "volta": {
-    "node": "22.23.5"
+    "node": "22.24.0"
   },
   "packageManager": "pnpm@10.34.10+sha512.d3f54fd81d194586d220d5aeb3989e627aa3cd0ad8a26162bae2a4a6e0a4178d5e99056d8d33f63034b0633da942c7f59f843baba3716a9837a826c9aaa01e4a"
 }
