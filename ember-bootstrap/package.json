@@ -69,7 +69,7 @@
     "@tsconfig/ember": "3.0.13",
     "@types/rsvp": "4.0.9",
     "concurrently": "10.1.0",
-    "ember-cli": "7.4.0",
+    "ember-cli": "7.5.0",
     "ember-template-lint": "7.9.4",
     "ember-template-lint-plugin-prettier": "5.0.0",
     "eslint": "9.39.5",
