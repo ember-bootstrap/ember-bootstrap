@@ -71,8 +71,8 @@ module('Integration | Component | bs-dropdown', function (hooks) {
   test('supports setting btn-group class', async function (assert) {
     await render(
       <template>
-        <BsDropdown class="btn-group" as |dd|><dd.button>Dropdown
-            <span class="caret"></span></dd.button><dd.menu><li><a
+        <BsDropdown class="btn-group" as |dd|><dd.toggle>Dropdown
+            <span class="caret"></span></dd.toggle><dd.menu><li><a
                 href="#"
               >Something</a></li></dd.menu></BsDropdown>
       </template>,
@@ -91,12 +91,12 @@ module('Integration | Component | bs-dropdown', function (hooks) {
     );
 
     assert.dom('.dropdown-menu').doesNotExist('Dropdown is closed');
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom('.dropdown-menu').exists();
     assert
       .dom(dropdownVisibilityElementSelector())
       .hasClass(openClass(), 'Dropdown is open');
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom('.dropdown-menu').doesNotExist('Dropdown is closed');
   });
 
@@ -111,26 +111,26 @@ module('Integration | Component | bs-dropdown', function (hooks) {
     );
 
     assert.dom('.dropdown-toggle').hasAttribute('aria-expanded', 'false');
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom('.dropdown-toggle').hasAttribute('aria-expanded', 'true');
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom('.dropdown-toggle').hasAttribute('aria-expanded', 'false');
   });
 
-  test('dropdown button has aria-expanded attribute', async function (assert) {
+  test('dropdown toggle rendered as anchor has aria-expanded attribute', async function (assert) {
     await render(
       <template>
-        <BsDropdown as |dd|><dd.button>Dropdown
-            <span class="caret"></span></dd.button><dd.menu><li><a
+        <BsDropdown as |dd|><dd.toggle @htmlTag="a">Dropdown
+            <span class="caret"></span></dd.toggle><dd.menu><li><a
                 href="#"
               >Something</a></li></dd.menu></BsDropdown>
       </template>,
     );
 
     assert.dom('.dropdown-toggle').hasAttribute('aria-expanded', 'false');
-    await click('button.dropdown-toggle');
+    await click('a.dropdown-toggle');
     assert.dom('.dropdown-toggle').hasAttribute('aria-expanded', 'true');
-    await click('button.dropdown-toggle');
+    await click('a.dropdown-toggle');
     assert.dom('.dropdown-toggle').hasAttribute('aria-expanded', 'false');
   });
 
@@ -144,7 +144,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
       </template>,
     );
 
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert
       .dom(dropdownVisibilityElementSelector())
       .hasClass(openClass(), 'Dropdown is open');
@@ -165,7 +165,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
       </template>,
     );
 
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert
       .dom(dropdownVisibilityElementSelector())
       .hasClass(openClass(), 'Dropdown is open');
@@ -183,7 +183,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
               >Something</a></li></dd.menu></BsDropdown>
       </template>,
     );
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom('.dropdown-menu').exists();
     assert
       .dom(dropdownVisibilityElementSelector())
@@ -204,7 +204,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
               >Something</a></li></dd.menu></BsDropdown>
       </template>,
     );
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom('.dropdown-menu').exists();
     assert
       .dom(dropdownVisibilityElementSelector())
@@ -233,7 +233,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
       </template>,
     );
 
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom(`.${openClass()}`).exists('Dropdown is open');
 
     await click('#target');
@@ -249,7 +249,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
         </BsDropdown>
       </template>,
     );
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom('.dropdown-menu').exists();
     assert
       .dom(dropdownVisibilityElementSelector())
@@ -271,7 +271,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
         </BsDropdown>
       </template>,
     );
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom('.dropdown-menu').exists();
     assert
       .dom(dropdownVisibilityElementSelector())
@@ -288,7 +288,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
     assert.dom('.dropdown-menu').doesNotExist();
 
     // toggle the menu again
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom('.dropdown-menu').exists();
     assert
       .dom(dropdownVisibilityElementSelector())
@@ -310,7 +310,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
               >Something</a></li></dd.menu></BsDropdown>
       </template>,
     );
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom('.dropdown-menu').exists();
     assert
       .dom(dropdownVisibilityElementSelector())
@@ -330,7 +330,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
           ><li><a href="#">Something</a></li></dd.menu></BsDropdown>
       </template>,
     );
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom('.dropdown-menu').exists();
     assert
       .dom(dropdownVisibilityElementSelector())
@@ -352,9 +352,9 @@ module('Integration | Component | bs-dropdown', function (hooks) {
     );
 
     assert.dom('#toggleText').hasText('closed', 'Dropdown is closed');
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom('#toggleText').hasText('open', 'Dropdown is open');
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.dom('#toggleText').hasText('closed', 'Dropdown is closed');
   });
 
@@ -397,7 +397,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
       </template>,
     );
 
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.ok(showAction.calledOnce);
   });
 
@@ -413,7 +413,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
       </template>,
     );
 
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     await click('.dropdown-menu a');
     assert.ok(hideAction.calledOnce);
   });
@@ -430,7 +430,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
       </template>,
     );
 
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     await click('*');
     assert.dom('.dropdown-menu').doesNotExist('Dropdown is closed');
     assert.ok(hideAction.calledOnce, 'onHide was called on close');
@@ -485,7 +485,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
       </template>,
     );
 
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     await click('.custom-close');
     assert.ok(hideAction.calledOnce);
   });
@@ -544,7 +544,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
 
     assert.ok(isHidden(this.element.querySelector('.dropdown-menu')));
 
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert.ok(isVisible(this.element.querySelector('.dropdown-menu a')));
     assert.notStrictEqual(
       this.element.querySelector('.dropdown-menu').offsetParent,
@@ -571,7 +571,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
       </template>,
     );
 
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
 
     assert.ok(
       this.element.querySelector('.dropdown-menu').style.length > 0,
@@ -601,7 +601,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
       </template>,
     );
 
-    await click('a.dropdown-toggle');
+    await click('.dropdown-toggle');
     assert
       .dom('#ember-bootstrap-wormhole .dropdown-menu')
       .exists({ count: 1 }, 'Menu is rendered in wormhole');
@@ -624,9 +624,9 @@ module('Integration | Component | bs-dropdown', function (hooks) {
           </template>,
         );
 
-        await click('a.dropdown-toggle');
+        await click('.dropdown-toggle');
         let expectedFocusElement = renderInPlace
-          ? 'a.dropdown-toggle'
+          ? '.dropdown-toggle'
           : '.dropdown-menu';
 
         assert.dom(expectedFocusElement).isFocused();
@@ -647,17 +647,17 @@ module('Integration | Component | bs-dropdown', function (hooks) {
           </template>,
         );
 
-        await focus('a.dropdown-toggle');
-        await triggerKeyEvent('a.dropdown-toggle', 'keydown', 40); // down
+        await focus('.dropdown-toggle');
+        await triggerKeyEvent('.dropdown-toggle', 'keydown', 40); // down
 
         assert.dom('.dropdown-menu').exists();
       });
 
-      test('should show if down key is pressed on button', async function (assert) {
+      test('should show if down key is pressed on toggle rendered as anchor', async function (assert) {
         await render(
           <template>
             <BsDropdown as |dd|>
-              <dd.button>Dropdown</dd.button>
+              <dd.toggle @htmlTag="a">Dropdown</dd.toggle>
               <dd.menu @renderInPlace={{renderInPlace}} as |menu|>
                 <menu.item><a
                     class="dropdown-item"
@@ -668,8 +668,8 @@ module('Integration | Component | bs-dropdown', function (hooks) {
           </template>,
         );
 
-        await focus('button.dropdown-toggle');
-        await triggerKeyEvent('button.dropdown-toggle', 'keydown', 40); // down
+        await focus('a.dropdown-toggle');
+        await triggerKeyEvent('a.dropdown-toggle', 'keydown', 40); // down
 
         assert.dom('.dropdown-menu').exists();
       });
@@ -689,7 +689,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
           </template>,
         );
 
-        await click('a.dropdown-toggle');
+        await click('.dropdown-toggle');
 
         assert.dom('.dropdown-menu').exists();
 
@@ -698,7 +698,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
         await triggerKeyEvent(document.activeElement, 'keydown', 27); // escape
 
         assert.dom('.dropdown-menu').doesNotExist();
-        assert.dom('a.dropdown-toggle').isFocused();
+        assert.dom('.dropdown-toggle').isFocused();
       });
 
       test('should hide if tabbing outside of menu', async function (assert) {
@@ -716,7 +716,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
           </template>,
         );
 
-        await click('a.dropdown-toggle');
+        await click('.dropdown-toggle');
 
         assert.dom('.dropdown-menu').exists();
 
@@ -740,7 +740,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
           </template>,
         );
 
-        await click('a.dropdown-toggle');
+        await click('.dropdown-toggle');
 
         assert.dom('.dropdown-menu').exists();
 
@@ -770,7 +770,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
           </template>,
         );
 
-        await click('a.dropdown-toggle');
+        await click('.dropdown-toggle');
 
         await triggerKeyEvent(document.activeElement, 'keydown', 40); // down
         assert.dom('#item1').isFocused();
@@ -804,7 +804,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
           </template>,
         );
 
-        await click('a.dropdown-toggle');
+        await click('.dropdown-toggle');
 
         await new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -832,7 +832,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
           </template>,
         );
 
-        await click('a.dropdown-toggle');
+        await click('.dropdown-toggle');
         await focus('input');
 
         await triggerKeyEvent(document.activeElement, 'keydown', 38); // up
@@ -862,7 +862,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
           </template>,
         );
 
-        await click('a.dropdown-toggle');
+        await click('.dropdown-toggle');
 
         await triggerKeyEvent(document.activeElement, 'keydown', 40); // down
         assert.dom('#item1').isFocused();
