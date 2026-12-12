@@ -210,8 +210,8 @@ importers:
         specifier: 3.6.2
         version: 3.6.2
       prettier-plugin-ember-template-tag:
-        specifier: 2.1.0
-        version: 2.1.0(prettier@3.6.2)
+        specifier: 2.1.9
+        version: 2.1.9(prettier@3.6.2)
       qunit:
         specifier: 2.26.0
         version: 2.26.0
@@ -361,8 +361,8 @@ importers:
         specifier: 3.6.2
         version: 3.6.2
       prettier-plugin-ember-template-tag:
-        specifier: 2.1.0
-        version: 2.1.0(prettier@3.6.2)
+        specifier: 2.1.9
+        version: 2.1.9(prettier@3.6.2)
       release-it:
         specifier: 19.2.4
         version: 19.2.4(@types/node@26.6.12)
@@ -614,8 +614,8 @@ importers:
         specifier: 3.6.2
         version: 3.6.2
       prettier-plugin-ember-template-tag:
-        specifier: 2.1.0
-        version: 2.1.0(prettier@3.6.2)
+        specifier: 2.1.9
+        version: 2.1.9(prettier@3.6.2)
       qunit:
         specifier: 2.26.0
         version: 2.26.0
@@ -7806,8 +7806,8 @@ packages:
     resolution: {integrity: sha512-SxToR7P8Y2lWmv/kTzVLC1t/GDI2WGjMwNhLLE9qtH8Q13C+aEmuRlzDst4Up4s0Wc8sF2M+J57iB3cMLqftfg==}
     engines: {node: '>=6.0.0'}
 
-  prettier-plugin-ember-template-tag@2.1.0:
-    resolution: {integrity: sha512-Ium+m2zHSZKzRFt1Shn+sv8j1BzfFWP3E0tZeKTKP1U7v/tMyLuQNBRyRCJ7REdKc9bWkIJG/hCSf0CKqCVU1w==}
+  prettier-plugin-ember-template-tag@2.1.9:
+    resolution: {integrity: sha512-dCovhHDz0DBhoKJMWy1bWBx5W0OGFyEiylNCIx9NKVSpjHsLKx4nACRfvY9TSQrJMNZWZB/PR162AI7emuJs3Q==}
     engines: {node: 18.* || >= 20}
     peerDependencies:
       prettier: '>= 3.0.0'
@@ -18683,13 +18683,11 @@ snapshots:
     dependencies:
       fast-diff: 1.3.0
 
-  prettier-plugin-ember-template-tag@2.1.0(prettier@3.6.2):
+  prettier-plugin-ember-template-tag@2.1.9(prettier@3.6.2):
     dependencies:
-      '@babel/core': 7.29.19
+      '@babel/traverse': 8.1.7
       content-tag: 4.3.0
       prettier: 3.6.2
-    transitivePeerDependencies:
-      - supports-color
 
   prettier@2.8.8: {}
 
