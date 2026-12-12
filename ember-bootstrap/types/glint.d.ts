@@ -1,6 +1,6 @@
 import '@glint/environment-ember-loose';
 
-import type EmberBootstrapRegistry from '../addon/template-registry';
+import type EmberBootstrapRegistry from '../src/template-registry';
 import type { EmbroiderMacrosRegistry } from '@embroider/macros';
 import type EmberElementHelperRegistry from 'ember-element-helper/template-registry';
 import type EmberFocusTrapRegistry from 'ember-focus-trap/template-registry';
@@ -11,27 +11,27 @@ import type EmberFocusTrapRegistry from 'ember-focus-trap/template-registry';
 import type RenderModifiersRegistry from '@ember/render-modifiers/template-registry';
 import type RenderHelpersRegistry from 'ember-render-helpers/template-registry';
 import type EmberStyleModifierRegistry from 'ember-style-modifier/template-registry';
-import type defaultHelper from '../addon/helpers/bs-default';
-import type eqHelper from '../addon/helpers/bs-eq';
-import type noopHelper from '../addon/helpers/bs-noop';
-import type sizeClassHelper from '../addon/helpers/bs-size-class';
-import type typeClassHelper from '../addon/helpers/bs-type-class';
-import type BsConditionalAttribute from '../addon/modifiers/bs-conditional-attribute';
+import type defaultHelper from '../src/helpers/bs-default';
+import type eqHelper from '../src/helpers/bs-eq';
+import type noopHelper from '../src/helpers/bs-noop';
+import type sizeClassHelper from '../src/helpers/bs-size-class';
+import type typeClassHelper from '../src/helpers/bs-type-class';
+import type BsConditionalAttribute from '../src/modifiers/bs-conditional-attribute';
 
 import type { HelperLike } from '@glint/template';
-import type { EmberBootstrapMacrosConfig } from '../addon/macros-config';
-import type BsAccordionItem from '../addon/components/bs-accordion/item';
-import type BsAccordionItemBody from '../addon/components/bs-accordion/item/body';
-import type BsAccordionItemTitle from '../addon/components/bs-accordion/item/title';
-import type BsButton from '../addon/components/bs-button';
-import type BsCarouselSlide from '../addon/components/bs-carousel/slide';
-import type BsModalHeaderClose from '../addon/components/bs-modal/header/close';
-import type BsModalHeaderTitle from '../addon/components/bs-modal/header/title';
-import type BsModalHeader from '../addon/components/bs-modal/header';
-import type BsModalBody from '../addon/components/bs-modal/body';
-import type BsModalFooter from '../addon/components/bs-modal/footer';
-import type BsModalDialog from '../addon/components/bs-modal/footer';
-import type BsProgressBar from '../addon/components/bs-progress/bar';
+import type { EmberBootstrapMacrosConfig } from '../src/macros-config';
+import type BsAccordionItem from '../src/components/bs-accordion/item';
+import type BsAccordionItemBody from '../src/components/bs-accordion/item/body';
+import type BsAccordionItemTitle from '../src/components/bs-accordion/item/title';
+import type BsButton from '../src/components/bs-button';
+import type BsCarouselSlide from '../src/components/bs-carousel/slide';
+import type BsModalHeaderClose from '../src/components/bs-modal/header/close';
+import type BsModalHeaderTitle from '../src/components/bs-modal/header/title';
+import type BsModalHeader from '../src/components/bs-modal/header';
+import type BsModalBody from '../src/components/bs-modal/body';
+import type BsModalFooter from '../src/components/bs-modal/footer';
+import type BsModalDialog from '../src/components/bs-modal/footer';
+import type BsProgressBar from '../src/components/bs-progress/bar';
 
 type macroGetOwnConfig = HelperLike<{
   Args: {
