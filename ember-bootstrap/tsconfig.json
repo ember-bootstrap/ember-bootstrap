@@ -4,6 +4,7 @@
     // allow declarations to be emitted when despite having glint-nocheck directives.
     // See https://github.com/typed-ember/glint/issues/599
     "noEmitOnError": false,
+    "allowImportingTsExtensions": true,
 
     "declarationDir": "declarations",
 
@@ -12,8 +13,8 @@
     // work with TypeScript.
     "baseUrl": ".",
     "paths": {
-      "ember-bootstrap": ["addon"],
-      "ember-bootstrap/*": ["addon/*"],
+      "ember-bootstrap": ["src"],
+      "ember-bootstrap/*": ["src/*"],
       "*": ["types/*"]
     }
   },

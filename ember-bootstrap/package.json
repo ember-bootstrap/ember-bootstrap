@@ -24,8 +24,27 @@
       ]
     }
   },
+  "files": [
+    "addon-main.js",
+    "declarations",
+    "dist",
+    "overwrites-for-bs4.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./declarations/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./addon-main.js": "./addon-main.js",
+    "./*.css": "./dist/*.css",
+    "./_app_/*": "./dist/_app_/*.js",
+    "./*": {
+      "types": "./declarations/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
   "scripts": {
-    "build": "concurrently \"npm:build:*(!fix)\" --names \"build:\"",
+    "build": "pnpm run build:types && rollup --config",
     "build:types": "glint --declaration",
     "format": "prettier . --cache --write",
     "lint": "concurrently \"npm:lint:*(!fix)\" --names \"lint:\"",
@@ -36,33 +55,35 @@
     "lint:js": "eslint . --cache",
     "lint:js:fix": "eslint . --fix",
     "lint:types": "glint",
-    "prepack": "pnpm run build:types",
+    "prepack": "pnpm run build",
     "release": "pnpm exec release-it"
   },
   "dependencies": {
+    "@embroider/addon-shim": "^1.11.0",
     "@ember/render-modifiers": "^4.0.0",
-    "@embroider/macros": "^1.0.0",
-    "ember-auto-import": "^2.6.3",
-    "ember-cli-babel": "^8.0.0",
-    "ember-cli-htmlbars": "^7.0.0",
     "ember-concurrency": "^5.0.0",
+    "decorator-transforms": "^2.4.0",
     "ember-element-helper": "^1.0.0",
     "ember-focus-trap": "^2.0.0",
     "ember-popper-modifier": "^4.0.0",
     "ember-render-helpers": "^3.0.0",
     "ember-style-modifier": "^4.0.0",
-    "ember-template-imports": "^4.4.0",
     "tracked-toolbox": "^2.0.0"
   },
   "devDependencies": {
+    "@babel/core": "7.29.19",
     "@babel/eslint-parser": "7.29.17",
     "@babel/plugin-proposal-decorators": "7.29.17",
+    "@babel/plugin-transform-typescript": "7.29.9",
+    "@embroider/addon-dev": "8.6.0",
+    "@embroider/macros": "1.21.4",
     "@eslint/js": "9.39.5",
     "@glimmer/component": "1.1.2",
     "@glint/core": "1.5.2",
     "@glint/environment-ember-loose": "1.5.2",
     "@glint/environment-ember-template-imports": "1.5.2",
     "@glint/template": "1.11.2",
+    "@rollup/plugin-babel": "7.2.0",
     "@popperjs/core": "2.11.8",
     "@release-it-plugins/lerna-changelog": "9.0.0",
     "@simple-dom/interface": "1.4.0",
@@ -72,6 +93,7 @@
     "ember-cli": "7.5.0",
     "ember-template-lint": "7.9.4",
     "ember-template-lint-plugin-prettier": "5.0.0",
+    "babel-plugin-ember-template-compilation": "3.1.0",
     "eslint": "9.39.5",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-ember": "13.11.12",
@@ -81,12 +103,19 @@
     "prettier": "3.6.2",
     "prettier-plugin-ember-template-tag": "2.1.0",
     "release-it": "19.2.4",
+    "rollup": "4.66.0",
     "typescript": "5.9.3",
     "typescript-eslint": "8.75.0"
   },
   "peerDependencies": {
+    "@ember/test-helpers": "^5.0.0",
     "ember-modifier": "^3.2.7 || ^4.0.0",
     "ember-source": ">= 5.12.0"
+  },
+  "peerDependenciesMeta": {
+    "@ember/test-helpers": {
+      "optional": true
+    }
   },
   "engines": {
     "node": "22.* || 24.* || >= 26"
@@ -95,10 +124,33 @@
     "edition": "octane"
   },
   "ember-addon": {
+    "main": "addon-main.js",
+    "type": "addon",
+    "version": 2,
     "versionCompatibility": {
       "ember": ">=4.8.0"
     },
-    "demoURL": "https://www.ember-bootstrap.com"
+    "demoURL": "https://www.ember-bootstrap.com",
+    "app-js": {
+      "./components/bs-accordion.js": "./dist/_app_/components/bs-accordion.js",
+      "./components/bs-alert.js": "./dist/_app_/components/bs-alert.js",
+      "./components/bs-button-group.js": "./dist/_app_/components/bs-button-group.js",
+      "./components/bs-button.js": "./dist/_app_/components/bs-button.js",
+      "./components/bs-carousel.js": "./dist/_app_/components/bs-carousel.js",
+      "./components/bs-collapse.js": "./dist/_app_/components/bs-collapse.js",
+      "./components/bs-dropdown.js": "./dist/_app_/components/bs-dropdown.js",
+      "./components/bs-form.js": "./dist/_app_/components/bs-form.js",
+      "./components/bs-list-group.js": "./dist/_app_/components/bs-list-group.js",
+      "./components/bs-modal-simple.js": "./dist/_app_/components/bs-modal-simple.js",
+      "./components/bs-modal.js": "./dist/_app_/components/bs-modal.js",
+      "./components/bs-nav.js": "./dist/_app_/components/bs-nav.js",
+      "./components/bs-navbar.js": "./dist/_app_/components/bs-navbar.js",
+      "./components/bs-popover.js": "./dist/_app_/components/bs-popover.js",
+      "./components/bs-progress.js": "./dist/_app_/components/bs-progress.js",
+      "./components/bs-spinner.js": "./dist/_app_/components/bs-spinner.js",
+      "./components/bs-tab.js": "./dist/_app_/components/bs-tab.js",
+      "./components/bs-tooltip.js": "./dist/_app_/components/bs-tooltip.js"
+    }
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org"
