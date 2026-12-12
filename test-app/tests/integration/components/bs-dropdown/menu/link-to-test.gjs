@@ -17,7 +17,7 @@ module('Integration | Component | bs-dropdown/menu/link-to', function (hooks) {
     await render(
       <template>
         <BsDropdown as |dd|>
-          <dd.button>Dropdown</dd.button>
+          <dd.toggle>Dropdown</dd.toggle>
           <dd.menu as |menu|>
             <menu.item><menu.link-to @route="index">template block text</menu.link-to></menu.item>
           </dd.menu>
@@ -40,7 +40,7 @@ module('Integration | Component | bs-dropdown/menu/link-to', function (hooks) {
       await render(
         <template>
           <BsDropdown as |dd|>
-            <dd.button>Dropdown</dd.button>
+            <dd.toggle>Dropdown</dd.toggle>
             <dd.menu as |menu|>
               <menu.item><menu.link-to
                   @route="index"
@@ -60,7 +60,7 @@ module('Integration | Component | bs-dropdown/menu/link-to', function (hooks) {
       await render(
         <template>
           <BsDropdown as |dd|>
-            <dd.button>Dropdown</dd.button>
+            <dd.toggle>Dropdown</dd.toggle>
             <dd.menu as |menu|>
               <menu.item><menu.link-to
                   @route="acceptance.link"
@@ -81,7 +81,7 @@ module('Integration | Component | bs-dropdown/menu/link-to', function (hooks) {
       await render(
         <template>
           <BsDropdown as |dd|>
-            <dd.button>Dropdown</dd.button>
+            <dd.toggle>Dropdown</dd.toggle>
             <dd.menu as |menu|>
               <menu.item><menu.link-to
                   @route="index"
