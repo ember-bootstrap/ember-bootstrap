@@ -50,7 +50,7 @@
     "chalk": "6.0.1",
     "concurrently": "10.1.0",
     "ember-a11y-testing": "8.0.1",
-    "ember-auto-import": "2.13.1",
+    "ember-auto-import": "2.13.2",
     "ember-bootstrap": "workspace:*",
     "ember-cli": "7.5.0",
     "ember-cli-app-version": "7.0.0",
