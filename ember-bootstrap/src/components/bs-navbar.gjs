@@ -1,4 +1,4 @@
-import NavbarContainer from './bs-navbar/container.gts';
+/* global macroGetOwnConfig */
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
@@ -10,6 +10,7 @@ import BsNavbarToggle from './bs-navbar/toggle.gjs';
 import BsNavbarContent from './bs-navbar/content.gjs';
 import BsNavbarNav from './bs-navbar/nav.js';
 import BsNavbarLinkTo from './bs-navbar/link-to.gjs';
+import { macroCondition } from '@embroider/macros';
 
 /**
   Component to generate [Bootstrap navbars](http://getbootstrap.com/components/#navbar).
@@ -372,12 +373,19 @@ export default class Navbar extends Component {
           {{this.backgroundClass}}'
         ...attributes
       >
-        <NavbarContainer
-          @fluid={{this.fluid}}
-          @containerClass={{this.containerClass}}
-        >
-          {{yield yieldedHash}}
-        </NavbarContainer>
+        {{#if (macroCondition (macroGetOwnConfig 'isBS4'))}}
+          {{#if this.fluid}}
+            {{yield yieldedHash}}
+          {{else}}
+            <div class='container'>
+              {{yield yieldedHash}}
+            </div>
+          {{/if}}
+        {{else}}
+          <div class={{this.containerClass}}>
+            {{yield yieldedHash}}
+          </div>
+        {{/if}}
       </nav>
     {{/let}}
   </template>

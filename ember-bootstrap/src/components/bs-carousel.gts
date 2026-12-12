@@ -1,4 +1,3 @@
-import bootstrapClasses from '../utils/bootstrap-classes.ts';
 import { action } from '@ember/object';
 import CarouselSlide, {
   type CarouselSlideSignature,
@@ -12,10 +11,12 @@ import { tracked } from '@glimmer/tracking';
 import type { ComponentLike } from '@glint/template';
 import { on } from '@ember/modifier';
 import didUpdate from '@ember/render-modifiers/modifiers/did-update';
-import { hash } from '@ember/helper';
+import bsEq from '../helpers/bs-eq.ts';
+import { fn, hash } from '@ember/helper';
 import bsDefault from '../helpers/bs-default.ts';
 import BsCarouselSlide from './bs-carousel/slide.gts';
-import BsCarouselIndicators from './bs-carousel/indicators.gts';
+import { macroCondition } from '@embroider/macros';
+declare function macroGetOwnConfig(path: string): boolean;
 
 export type PresentationState = 'didTransition' | 'willTransit';
 export type TransitionType = 'slide' | 'fade';
@@ -707,11 +708,30 @@ export default class Carousel extends Component<CarouselSignature> {
       {{didUpdate this.indexObserver this.index}}
     >
       {{#if this.showIndicators}}
-        <BsCarouselIndicators
-          @indicators={{this.indicators}}
-          @currentIndex={{this.currentIndex}}
-          @toSlide={{this.toSlide}}
-        />
+        {{#if (macroCondition (macroGetOwnConfig 'isBS4'))}}
+          <ol class='carousel-indicators'>
+            {{#each this.indicators as |indicator _index|}}
+              <li
+                role='button'
+                class={{if (bsEq this.currentIndex _index) 'active'}}
+                {{on 'click' (fn this.toSlide _index)}}
+              />
+            {{/each}}
+          </ol>
+        {{else}}
+          <div class='carousel-indicators'>
+            {{#each this.indicators as |indicator _index|}}
+              <button
+                data-bs-target
+                type='button'
+                class={{if (bsEq this.currentIndex _index) 'active'}}
+                aria-current='{{bsEq this.currentIndex _index}}'
+                {{on 'click' (fn this.toSlide _index)}}
+              />
+            {{/each}}
+          </div>
+        {{/if}}
+
       {{/if}}
 
       <div class='carousel-inner' role='listbox'>
@@ -739,7 +759,11 @@ export default class Carousel extends Component<CarouselSignature> {
         >
           <span aria-hidden='true' class='carousel-control-prev-icon'></span>
           <span
-            class={{bootstrapClasses.screenReaderOnly}}
+            class={{if
+              (macroCondition (macroGetOwnConfig 'isBS4'))
+              'sr-only'
+              'visually-hidden'
+            }}
           >{{this.prevControlLabel}}</span>
         </button>
         <button
@@ -749,7 +773,11 @@ export default class Carousel extends Component<CarouselSignature> {
         >
           <span aria-hidden='true' class='carousel-control-next-icon'></span>
           <span
-            class={{bootstrapClasses.screenReaderOnly}}
+            class={{if
+              (macroCondition (macroGetOwnConfig 'isBS4'))
+              'sr-only'
+              'visually-hidden'
+            }}
           >{{this.nextControlLabel}}</span>
         </button>
       {{/if}}

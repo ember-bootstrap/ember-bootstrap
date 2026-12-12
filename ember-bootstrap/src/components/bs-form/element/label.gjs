@@ -1,4 +1,5 @@
-import bootstrapClasses from '../../../utils/bootstrap-classes.ts';
+/* global macroCondition */
+/* global macroGetOwnConfig */
 import Component from '@glimmer/component';
 import arg from '../../../utils/decorators/arg.ts';
 import bsEq from '../../../helpers/bs-eq.ts';
@@ -109,12 +110,29 @@ export default class FormElementLabel extends Component {
     {{! @glint-nocheck }}
     <label
       {{! template-lint-disable simple-unless }}
-      class='{{bootstrapClasses.formLabel}}
-        {{if @invisibleLabel bootstrapClasses.screenReaderOnly}}
+      class='{{unless
+          (macroCondition (macroGetOwnConfig "isBS4"))
+          "form-label"
+        }}
+        {{if
+          @invisibleLabel
+          (if
+            (macroCondition (macroGetOwnConfig "isBS4"))
+            "sr-only"
+            "visually-hidden"
+          )
+        }}
         {{@labelClass}}
         {{if this.isHorizontalAndNotCheckbox "col-form-label"}}
         {{if this.isCheckbox "form-check-label"}}
-        {{if (bsEq "switch" @controlType) bootstrapClasses.switchLabel}}
+        {{if
+          (bsEq "switch" @controlType)
+          (if
+            (macroCondition (macroGetOwnConfig "isBS4"))
+            "custom-control-label"
+            "form-check-label"
+          )
+        }}
         {{if this.isHorizontal (bsSizeClass "col-form-label" @size)}}'
       for={{@formElementId}}
       ...attributes

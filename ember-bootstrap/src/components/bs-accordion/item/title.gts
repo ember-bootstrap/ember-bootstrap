@@ -1,9 +1,21 @@
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
-import TitleTemplate from './title-template.gts';
-import type { TitleSignature } from './title-signature.ts';
+import { on } from '@ember/modifier';
+import { macroCondition } from '@embroider/macros';
+declare function macroGetOwnConfig(path: string): boolean;
 
-export type { TitleSignature } from './title-signature.ts';
+export interface TitleSignature {
+  Args: {
+    controls?: string;
+    collapsed?: boolean;
+    disabled?: boolean;
+    onClick?: () => void;
+  };
+  Blocks: {
+    default: [];
+  };
+  Element: HTMLHeadingElement;
+}
 /**
  Component for an accordion item title.
 
@@ -41,14 +53,40 @@ export default class AccordionItemTitle extends Component<TitleSignature> {
   }
 
   <template>
-    <TitleTemplate
-      @controls={{@controls}}
-      @collapsed={{@collapsed}}
-      @disabled={{@disabled}}
-      @onClick={{this.handleClick}}
-      ...attributes
-    >
-      {{yield}}
-    </TitleTemplate>
+    {{! template-lint-disable no-nested-interactive }}
+    {{! @todo fix this, see https://github.com/kaliber5/ember-bootstrap/issues/999 }}
+    {{#if (macroCondition (macroGetOwnConfig 'isBS4'))}}
+      <div class='card-header'>
+        <h2 class='mb-0' ...attributes>
+          <button
+            class='btn btn-link
+              {{if @disabled "disabled"}}
+              {{if @collapsed "collapsed" "expanded"}}'
+            type='button'
+            disabled={{@disabled}}
+            aria-controls={{@controls}}
+            aria-expanded={{if @collapsed 'false' 'true'}}
+            {{on 'click' this.handleClick}}
+          >
+            {{yield}}
+          </button>
+        </h2>
+      </div>
+    {{else}}
+      <h2 class='accordion-header' ...attributes>
+        <button
+          class='accordion-button
+            {{if @disabled "disabled"}}
+            {{if @collapsed "collapsed"}}'
+          type='button'
+          disabled={{@disabled}}
+          aria-controls={{@controls}}
+          aria-expanded={{if @collapsed 'false' 'true'}}
+          {{on 'click' this.handleClick}}
+        >
+          {{yield}}
+        </button>
+      </h2>
+    {{/if}}
   </template>
 }

@@ -1,5 +1,6 @@
-import bootstrapClasses from '../../../utils/bootstrap-classes.ts';
 import { type TemplateOnlyComponent } from '@ember/component/template-only';
+import { macroCondition } from '@embroider/macros';
+declare function macroGetOwnConfig(path: string): boolean;
 import BsCollapse from '../../bs-collapse.gts';
 
 /**
@@ -37,7 +38,13 @@ export default <template>
     id={{@collapsableId}}
     aria-describedby={{@describedby}}
   >
-    <div class='{{bootstrapClasses.accordionBody}}'>
+    <div
+      class='{{if
+          (macroCondition (macroGetOwnConfig "isBS4"))
+          "card-body"
+          "accordion-body"
+        }}'
+    >
       {{yield}}
     </div>
   </BsCollapse>
