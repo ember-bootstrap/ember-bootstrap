@@ -578,8 +578,8 @@ importers:
         specifier: 5.0.0
         version: 5.0.0(ember-template-lint@7.9.4)(prettier@3.6.2)
       ember-try:
-        specifier: 4.0.0
-        version: 4.0.0(encoding@0.1.14)
+        specifier: 5.0.0
+        version: 5.0.0(encoding@0.1.14)
       eslint:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)
@@ -4737,9 +4737,9 @@ packages:
     resolution: {integrity: sha512-jAv7fqYJK7QYYekPc/8Nr7KOqDpv/asqM6F8xcRnbmf9UrD35BkSffY63qUuiD9e0aR5qiMNBIQzH8f65rGDqw==}
     engines: {node: 10.* || 12.* || >= 14}
 
-  ember-try@4.0.0:
-    resolution: {integrity: sha512-gWG1k8+hio1rndJXxzIYhayL7ITof3ebkZ7HwFzFDaz3NARb8MjcVloKj1PFCheu8ZbY8iP8QTRPqb+J+N+Izg==}
-    engines: {node: '>= 18'}
+  ember-try@5.0.0:
+    resolution: {integrity: sha512-isJANACInldOtQkyERQllo+EZ4KqsrYjK0bhtHhviQQx4lQZ6XD3xQ54Ud4fo2ENP6vNJtH2+kTuhLbLlnK1Tw==}
+    engines: {node: '>= 22.12.0'}
 
   ember-validators@4.1.2:
     resolution: {integrity: sha512-aNyJW52eWvWhdcRfnb0pGYSDuQU4i4XjA682aDG1ocmz7eUEDw7bXXvKEYGtVsPTtPLtUPvTtaH9mXKpMG+1xA==}
@@ -15025,7 +15025,7 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  ember-try@4.0.0(encoding@0.1.14):
+  ember-try@5.0.0(encoding@0.1.14):
     dependencies:
       chalk: 4.1.2
       cli-table3: 0.6.5
@@ -15039,6 +15039,7 @@ snapshots:
       semver: 7.8.6
       temp-dir: 2.0.0
       walk-sync: 2.2.0
+      yaml: 2.9.1
     transitivePeerDependencies:
       - encoding
       - supports-color
