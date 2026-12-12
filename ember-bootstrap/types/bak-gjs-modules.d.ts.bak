@@ -1,9 +1,0 @@
-declare module '*.gjs' {
-  const component: import('@glint/template').ComponentLike<{
-    Args: Record<string, unknown>;
-    Blocks: Record<string, unknown>;
-    Element: Element;
-  }>;
-
-  export default component;
-}
