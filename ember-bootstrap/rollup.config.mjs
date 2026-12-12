@@ -1,6 +1,5 @@
 import { babel } from '@rollup/plugin-babel';
 import { Addon } from '@embroider/addon-dev/rollup';
-import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,18 +13,6 @@ const rootDirectory = dirname(fileURLToPath(import.meta.url));
 export default {
   output: addon.output(),
   plugins: [
-    {
-      name: 'bootstrap-4-css',
-      buildStart() {
-        const path = resolve(rootDirectory, 'src/overwrites-for-bs4.css');
-        this.addWatchFile(path);
-        this.emitFile({
-          type: 'asset',
-          fileName: 'overwrites-for-bs4.css',
-          source: readFileSync(path),
-        });
-      },
-    },
     addon.publicEntrypoints([
       '**/*.js',
       '**/*.ts',

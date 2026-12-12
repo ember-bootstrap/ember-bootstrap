@@ -27,7 +27,8 @@
   "files": [
     "addon-main.js",
     "declarations",
-    "dist"
+    "dist",
+    "overwrites-for-bs4.css"
   ],
   "exports": {
     ".": {
