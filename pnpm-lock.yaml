@@ -73,7 +73,7 @@ importers:
         version: 2.1.0
       ember-bootstrap-power-select:
         specifier: 7.0.0
-        version: 7.0.0(ember-bootstrap@ember-bootstrap)(ember-power-select@8.12.2(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@glimmer/component@2.2.1)(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.19)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@4.3.0(@babel/core@7.29.19)))(@glint/template@1.11.2)(ember-basic-dropdown@9.1.0(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@embroider/macros@1.21.4(@babel/core@7.29.19)(@glint/template@1.11.2))(@glimmer/component@2.2.1)(@glint/template@1.11.2))(ember-concurrency@5.3.1(@glint/template@1.11.2))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
+        version: 7.0.0(ember-bootstrap@ember-bootstrap)(ember-power-select@9.0.7(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-basic-dropdown@9.1.0(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@embroider/macros@1.21.4(@babel/core@7.29.19)(@glint/template@1.11.2))(@glimmer/component@2.2.1)(@glint/template@1.11.2))(ember-concurrency@5.3.1(@glint/template@1.11.2)))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
       ember-cli:
         specifier: 7.5.0
         version: 7.5.0(@babel/core@7.29.19)(@types/node@26.6.12)(ejs@3.1.10)(handlebars@4.7.10)(underscore@1.13.8)
@@ -135,8 +135,8 @@ importers:
         specifier: 9.1.0
         version: 9.1.0
       ember-power-select:
-        specifier: 8.12.2
-        version: 8.12.2(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@glimmer/component@2.2.1)(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.19)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@4.3.0(@babel/core@7.29.19)))(@glint/template@1.11.2)(ember-basic-dropdown@9.1.0(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@embroider/macros@1.21.4(@babel/core@7.29.19)(@glint/template@1.11.2))(@glimmer/component@2.2.1)(@glint/template@1.11.2))(ember-concurrency@5.3.1(@glint/template@1.11.2))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
+        specifier: 9.0.7
+        version: 9.0.7(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-basic-dropdown@9.1.0(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@embroider/macros@1.21.4(@babel/core@7.29.19)(@glint/template@1.11.2))(@glimmer/component@2.2.1)(@glint/template@1.11.2))(ember-concurrency@5.3.1(@glint/template@1.11.2))
       ember-prism:
         specifier: 1.0.0
         version: 1.0.0(@glint/template@1.11.2)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))(webpack@5.113.0(postcss@8.5.35))
@@ -4389,9 +4389,6 @@ packages:
       qunit:
         optional: true
 
-  ember-assign-helper@0.5.1:
-    resolution: {integrity: sha512-dXHbwlBTJWVjG7k4dhVrT3Gh4nQt6rC2LjyltuPztIhQ+YcPYHMqAPJRJYLGZu16aPSJbaGF8K+u51i7CLzqlQ==}
-
   ember-auto-import@2.13.2:
     resolution: {integrity: sha512-hRznj3NrYGYtACOrgKqzoRwm57JrJ1yTI7bcRV5T0YJKfVy6ugROe8U9eDIBdIeryV2qU+L7ggKrgpU9yIW8iw==}
     engines: {node: 12.* || 14.* || >= 16}
@@ -4602,10 +4599,6 @@ packages:
       ember-data:
         optional: true
 
-  ember-element-helper@0.8.8:
-    resolution: {integrity: sha512-3slTltQV5ke53t3YVP2GYoswsQ6y+lhuVzKmt09tbEx91DapG8I/xa8W5OA0StvcQlavL3/vHrz/vCQEFs8bBA==}
-    engines: {node: 14.* || 16.* || >= 18}
-
   ember-element-helper@1.0.0:
     resolution: {integrity: sha512-CJLe9tKet0vk1zTyJxzCyWNwh0CbjWGvCzwsB4uAgfsBzIiQLFcJBTsZbMFqVm0KXtZv+VSjSSXIJplZKtu6qg==}
 
@@ -4650,13 +4643,13 @@ packages:
     peerDependencies:
       ember-source: '>= 4.8.0'
 
-  ember-power-select@8.12.2:
-    resolution: {integrity: sha512-cbRUD2rbeaBiWpAaa7a+w7mC7RBWUopmjLAJUOh0gkI/+q2Py346RgOKoSttTv0qIpEprJYggmcPXh4b0R4Rqw==}
+  ember-power-select@9.0.7:
+    resolution: {integrity: sha512-d4IkFKXB78EvWy72SiBbRL70M0SiD6d8pnoeFHkfOmn+z+Tcpy07g0oOOM4VvyrxuyVMpqRKXGBw/euU8Cf0VQ==}
     peerDependencies:
-      '@ember/test-helpers': ^2.9.4 || ^3.2.1 || ^4.0.2 || ^5.0.0
-      '@glimmer/component': ^1.1.2 || ^2.0.0
-      ember-basic-dropdown: ^8.9.0
-      ember-concurrency: ^4.0.4 || ^5.1.0
+      '@ember/test-helpers': ^5.7.0
+      '@glimmer/component': ^2.2.1
+      ember-basic-dropdown: ^9.0.1
+      ember-concurrency: ^5.3.0
 
   ember-prism@1.0.0:
     resolution: {integrity: sha512-+7+LhQA0qc5l+Y1+VInRxCAUL1BUPW6ml6d7QoEKXgagPzu3DRoZ+VhcOx/0PzBOoSYw7CmxmokKXU/faiztrA==}
@@ -10885,19 +10878,6 @@ snapshots:
       - '@babel/core'
       - supports-color
 
-  '@embroider/util@1.13.5(@babel/core@7.29.19)(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.19)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@4.3.0(@babel/core@7.29.19)))(@glint/template@1.11.2)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))':
-    dependencies:
-      '@embroider/macros': 1.21.4(@babel/core@7.29.19)(@glint/template@1.11.2)
-      broccoli-funnel: 3.0.8
-      ember-cli-babel: 7.26.11
-      ember-source: 6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)
-    optionalDependencies:
-      '@glint/environment-ember-loose': 1.5.2(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.19)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@4.3.0(@babel/core@7.29.19))
-      '@glint/template': 1.11.2
-    transitivePeerDependencies:
-      - '@babel/core'
-      - supports-color
-
   '@emnapi/core@1.10.0':
     dependencies:
       '@emnapi/wasi-threads': 1.2.1
@@ -11042,15 +11022,6 @@ snapshots:
     optionalDependencies:
       ember-cli-htmlbars: 7.0.1(@babel/core@7.29.19)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.19))(rsvp@4.8.5))
       ember-modifier: 4.3.0(@babel/core@7.29.19)
-
-  '@glint/environment-ember-loose@1.5.2(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.19)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@4.3.0(@babel/core@7.29.19))':
-    dependencies:
-      '@glimmer/component': 2.2.1
-      '@glint/template': 1.11.2
-    optionalDependencies:
-      ember-cli-htmlbars: 7.0.1(@babel/core@7.29.19)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
-      ember-modifier: 4.3.0(@babel/core@7.29.19)
-    optional: true
 
   '@glint/environment-ember-template-imports@1.5.2(@glint/environment-ember-loose@1.5.2(@glimmer/component@1.1.2(@babel/core@7.29.19))(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.19)(ember-source@6.12.1(@glimmer/component@1.1.2(@babel/core@7.29.19))(rsvp@4.8.5)))(ember-modifier@4.3.0(@babel/core@7.29.19)))(@glint/template@1.11.2)':
     dependencies:
@@ -14006,10 +13977,6 @@ snapshots:
     transitivePeerDependencies:
       - '@babel/core'
 
-  ember-assign-helper@0.5.1:
-    dependencies:
-      '@embroider/addon-shim': 1.11.0
-
   ember-auto-import@2.13.2(@glint/template@1.11.2)(webpack@5.113.0(postcss@8.5.35)):
     dependencies:
       '@babel/core': 7.29.19
@@ -14121,7 +14088,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ember-bootstrap-power-select@7.0.0(ember-bootstrap@ember-bootstrap)(ember-power-select@8.12.2(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@glimmer/component@2.2.1)(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.19)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@4.3.0(@babel/core@7.29.19)))(@glint/template@1.11.2)(ember-basic-dropdown@9.1.0(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@embroider/macros@1.21.4(@babel/core@7.29.19)(@glint/template@1.11.2))(@glimmer/component@2.2.1)(@glint/template@1.11.2))(ember-concurrency@5.3.1(@glint/template@1.11.2))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)):
+  ember-bootstrap-power-select@7.0.0(ember-bootstrap@ember-bootstrap)(ember-power-select@9.0.7(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-basic-dropdown@9.1.0(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@embroider/macros@1.21.4(@babel/core@7.29.19)(@glint/template@1.11.2))(@glimmer/component@2.2.1)(@glint/template@1.11.2))(ember-concurrency@5.3.1(@glint/template@1.11.2)))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)):
     dependencies:
       '@babel/core': 7.29.19
       chalk: 6.0.1
@@ -14129,7 +14096,7 @@ snapshots:
       ember-cli-babel: 8.3.2(@babel/core@7.29.19)
       ember-cli-build-config-editor: 0.5.1
       ember-cli-htmlbars: 7.0.1(@babel/core@7.29.19)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
-      ember-power-select: 8.12.2(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@glimmer/component@2.2.1)(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.19)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@4.3.0(@babel/core@7.29.19)))(@glint/template@1.11.2)(ember-basic-dropdown@9.1.0(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@embroider/macros@1.21.4(@babel/core@7.29.19)(@glint/template@1.11.2))(@glimmer/component@2.2.1)(@glint/template@1.11.2))(ember-concurrency@5.3.1(@glint/template@1.11.2))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
+      ember-power-select: 9.0.7(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-basic-dropdown@9.1.0(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@embroider/macros@1.21.4(@babel/core@7.29.19)(@glint/template@1.11.2))(@glimmer/component@2.2.1)(@glint/template@1.11.2))(ember-concurrency@5.3.1(@glint/template@1.11.2))
       ember-source: 6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)
       ember-template-imports: 4.4.0
     transitivePeerDependencies:
@@ -14728,10 +14695,6 @@ snapshots:
       - '@glint/template'
       - supports-color
 
-  ember-element-helper@0.8.8:
-    dependencies:
-      '@embroider/addon-shim': 1.11.0
-
   ember-element-helper@1.0.0(@babel/core@7.29.19)(@glint/template@1.11.2):
     dependencies:
       '@embroider/addon-shim': 1.11.0
@@ -14817,24 +14780,20 @@ snapshots:
       - supports-color
       - webpack
 
-  ember-power-select@8.12.2(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@glimmer/component@2.2.1)(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.19)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@4.3.0(@babel/core@7.29.19)))(@glint/template@1.11.2)(ember-basic-dropdown@9.1.0(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@embroider/macros@1.21.4(@babel/core@7.29.19)(@glint/template@1.11.2))(@glimmer/component@2.2.1)(@glint/template@1.11.2))(ember-concurrency@5.3.1(@glint/template@1.11.2))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)):
+  ember-power-select@9.0.7(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-basic-dropdown@9.1.0(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@embroider/macros@1.21.4(@babel/core@7.29.19)(@glint/template@1.11.2))(@glimmer/component@2.2.1)(@glint/template@1.11.2))(ember-concurrency@5.3.1(@glint/template@1.11.2)):
     dependencies:
       '@ember/test-helpers': 5.4.3(@babel/core@7.29.19)
       '@embroider/addon-shim': 1.11.0
-      '@embroider/util': 1.13.5(@babel/core@7.29.19)(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.2.1)(@glint/template@1.11.2)(ember-cli-htmlbars@7.0.1(@babel/core@7.29.19)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@4.3.0(@babel/core@7.29.19)))(@glint/template@1.11.2)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
       '@glimmer/component': 2.2.1
       decorator-transforms: 2.4.0(@babel/core@7.29.19)
-      ember-assign-helper: 0.5.1
       ember-basic-dropdown: 9.1.0(@babel/core@7.29.19)(@ember/test-helpers@5.4.3(@babel/core@7.29.19))(@embroider/macros@1.21.4(@babel/core@7.29.19)(@glint/template@1.11.2))(@glimmer/component@2.2.1)(@glint/template@1.11.2)
       ember-concurrency: 5.3.1(@glint/template@1.11.2)
-      ember-element-helper: 0.8.8
+      ember-element-helper: 1.0.0(@babel/core@7.29.19)(@glint/template@1.11.2)
       ember-modifier: 4.3.0(@babel/core@7.29.19)
       ember-truth-helpers: 5.0.0
     transitivePeerDependencies:
       - '@babel/core'
-      - '@glint/environment-ember-loose'
       - '@glint/template'
-      - ember-source
       - supports-color
 
   ember-prism@1.0.0(@glint/template@1.11.2)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))(webpack@5.113.0(postcss@8.5.35)):
