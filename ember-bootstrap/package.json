@@ -28,8 +28,7 @@
     "addon-main.js",
     "declarations",
     "dist",
-    "src",
-    "types/gjs-modules.d.ts"
+    "src"
   ],
   "exports": {
     ".": {
