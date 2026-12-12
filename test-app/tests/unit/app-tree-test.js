@@ -35,7 +35,6 @@ const PRIVATE_COMPONENTS = [
   'bs-accordion/item/title',
   'bs-button-group/button',
   'bs-carousel/slide',
-  'bs-dropdown/button',
   'bs-dropdown/menu',
   'bs-dropdown/menu/divider',
   'bs-dropdown/menu/item',

@@ -3,7 +3,7 @@ import BsDropdown from 'ember-bootstrap/components/bs-dropdown';
 
 export default RouteTemplate(
   <template>
-    <BsDropdown @tagName="span" as |dd|>
+    <BsDropdown @htmlTag="span" as |dd|>
       <dd.toggle>
         Dropdown
         <span class="caret"></span>
