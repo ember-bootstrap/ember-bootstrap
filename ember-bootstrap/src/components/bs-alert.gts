@@ -1,5 +1,3 @@
-import BsCloseIcon from './bs-close-icon.gts';
-import bootstrapClasses from '../utils/bootstrap-classes.ts';
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
@@ -11,6 +9,8 @@ import didUpdate from '@ember/render-modifiers/modifiers/did-update';
 import { on } from '@ember/modifier';
 import element_ from 'ember-element-helper/helpers/element';
 import bsDefault from '../helpers/bs-default.ts';
+import { macroCondition } from '@embroider/macros';
+declare function macroGetOwnConfig(path: string): boolean;
 
 interface BsAlertSignature {
   Args: {
@@ -275,11 +275,17 @@ export default class Alert extends Component<BsAlertSignature> {
         {{#if this.dismissible}}
           <button
             type='button'
-            class={{bootstrapClasses.closeButton}}
+            class={{if
+              (macroCondition (macroGetOwnConfig 'isBS4'))
+              'close'
+              'btn-close'
+            }}
             aria-label='Close'
             {{on 'click' this.dismiss}}
           >
-            <BsCloseIcon />
+            {{#if (macroCondition (macroGetOwnConfig 'isBS4'))}}<span
+                aria-hidden='true'
+              >&times;</span>{{/if}}
           </button>
         {{/if}}
 

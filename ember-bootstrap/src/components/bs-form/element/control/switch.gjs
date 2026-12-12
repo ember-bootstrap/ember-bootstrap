@@ -1,4 +1,5 @@
-import bootstrapClasses from '../../../../utils/bootstrap-classes.ts';
+/* global macroCondition */
+/* global macroGetOwnConfig */
 import { action } from '@ember/object';
 import Control from '../control.js';
 import { on } from '@ember/modifier';
@@ -25,7 +26,12 @@ export default class FormElementControlSwitch extends Control {
       readonly={{@readonly}}
       aria-describedby={{@ariaDescribedBy}}
       checked={{@value}}
-      class='{{bootstrapClasses.switchInput}} {{this.formValidationClass}}'
+      class='{{if
+          (macroCondition (macroGetOwnConfig "isBS4"))
+          "custom-control-input"
+          "form-check-input"
+        }}
+        {{this.formValidationClass}}'
       ...attributes
       {{on 'click' this.handleClick}}
     />

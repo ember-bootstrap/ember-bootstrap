@@ -1,4 +1,5 @@
-import bootstrapClasses from '../../utils/bootstrap-classes.ts';
+/* global macroCondition */
+/* global macroGetOwnConfig */
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action, get } from '@ember/object';
@@ -828,14 +829,14 @@ export default class FormElement extends Component {
     {{! @glint-nocheck }}
     {{! template-lint-disable no-invalid-interactive simple-unless }}
     <div
-      class='{{bootstrapClasses.formGroup}}
-        {{if
-          (bsEq @formLayout "vertical")
-          bootstrapClasses.formGroupVerticalSpacing
+      class='{{if (macroCondition (macroGetOwnConfig "isBS4")) "form-group"}}
+        {{unless
+          (macroCondition (macroGetOwnConfig "isBS4"))
+          (if (bsEq @formLayout "vertical") "mb-3")
         }}
         {{if
           (bsEq @formLayout "horizontal")
-          bootstrapClasses.formGroupHorizontal
+          (if (macroCondition (macroGetOwnConfig "isBS4")) "row" "row mb-3")
         }}'
       ...attributes
       {{this.trackMainNode}}

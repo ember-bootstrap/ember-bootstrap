@@ -1,4 +1,3 @@
-import bootstrapClasses from '../../utils/bootstrap-classes.ts';
 import Component from '@glimmer/component';
 import { next } from '@ember/runloop';
 import { tracked } from '@glimmer/tracking';
@@ -8,6 +7,8 @@ import type Owner from '@ember/owner';
 import type { PresentationState } from '../bs-carousel.gts';
 import { modifier } from 'ember-modifier';
 import didUpdate from '@ember/render-modifiers/modifiers/did-update';
+import { macroCondition } from '@embroider/macros';
+declare function macroGetOwnConfig(path: string): boolean;
 
 export type DirectionalClassName = keyof Pick<CarouselSlide, 'left' | 'right'>;
 export type OrderClassName = keyof Pick<CarouselSlide, 'prev' | 'next'>;
@@ -228,10 +229,24 @@ export default class CarouselSlide extends Component<CarouselSlideSignature> {
     <div
       class='carousel-item
         {{if this.active "active"}}
-        {{if this.left bootstrapClasses.carouselItemLeft}}
+        {{if
+          this.left
+          (if
+            (macroCondition (macroGetOwnConfig "isBS4"))
+            "carousel-item-left"
+            "carousel-item-start"
+          )
+        }}
         {{if this.next "carousel-item-next"}}
         {{if this.prev "carousel-item-prev"}}
-        {{if this.right bootstrapClasses.carouselItemRight}}'
+        {{if
+          this.right
+          (if
+            (macroCondition (macroGetOwnConfig "isBS4"))
+            "carousel-item-right"
+            "carousel-item-end"
+          )
+        }}'
       ...attributes
       {{this.trackMainNode}}
       {{didUpdate

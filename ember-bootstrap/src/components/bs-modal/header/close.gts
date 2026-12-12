@@ -1,9 +1,9 @@
-import BsCloseIcon from '../../bs-close-icon.gts';
-import bootstrapClasses from '../../../utils/bootstrap-classes.ts';
 import { on } from '@ember/modifier';
 import bsDefault from '../../../helpers/bs-default.ts';
 import bsNoop from '../../../helpers/bs-noop.ts';
 import type { TemplateOnlyComponent } from '@ember/component/template-only';
+import { macroCondition } from '@embroider/macros';
+declare function macroGetOwnConfig(path: string): boolean;
 
 export interface CloseSignature {
   Args: {
@@ -19,10 +19,16 @@ export default <template>
   <button
     type='button'
     aria-label='Close'
-    class={{bootstrapClasses.closeButton}}
+    class={{if
+      (macroCondition (macroGetOwnConfig 'isBS4'))
+      'close'
+      'btn-close'
+    }}
     ...attributes
     {{on 'click' (bsDefault @onClick (bsNoop))}}
   >
-    <BsCloseIcon />
+    {{#if (macroCondition (macroGetOwnConfig 'isBS4'))}}<span
+        aria-hidden='true'
+      >&times;</span>{{/if}}
   </button>
 </template> satisfies TemplateOnlyComponent<CloseSignature>;

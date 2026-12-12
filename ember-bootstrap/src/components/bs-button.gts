@@ -1,4 +1,3 @@
-import bootstrapClasses from '../utils/bootstrap-classes.ts';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
@@ -8,6 +7,8 @@ import bsTypeClass from '../helpers/bs-type-class.ts';
 import { on } from '@ember/modifier';
 import didUpdate from '@ember/render-modifiers/modifiers/did-update';
 import { hash } from '@ember/helper';
+import { macroCondition } from '@embroider/macros';
+declare function macroGetOwnConfig(path: string): boolean;
 
 type ButtonState = 'default' | 'pending' | 'fulfilled' | 'rejected';
 
@@ -468,7 +469,10 @@ export default class Button<VALUE> extends Component<ButtonSignature<VALUE>> {
       type={{if @attrTypePrivateWorkaround @attrTypePrivateWorkaround 'button'}}
       class='btn
         {{if @active "active"}}
-        {{if this.block bootstrapClasses.btnBlock}}
+        {{if
+          (macroCondition (macroGetOwnConfig "isBS4"))
+          (if this.block "btn-block")
+        }}
         {{bsSizeClass "btn" @size}}
         {{bsTypeClass "btn" @type default='secondary' outline=@outline}}'
       ...attributes

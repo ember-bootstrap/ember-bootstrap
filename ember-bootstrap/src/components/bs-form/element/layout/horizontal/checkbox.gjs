@@ -1,4 +1,5 @@
-import bootstrapClasses from '../../../../../utils/bootstrap-classes.ts';
+/* global macroCondition */
+/* global macroGetOwnConfig */
 import bsFormHorizInputClass from '../../../../../helpers/bs-form-horiz-input-class.js';
 import bsFormHorizOffsetClass from '../../../../../helpers/bs-form-horiz-offset-class.js';
 import bsEq from '../../../../../helpers/bs-eq.ts';
@@ -12,7 +13,11 @@ import bsEq from '../../../../../helpers/bs-eq.ts';
     <div
       class='{{if
           (bsEq "switch" @controlType)
-          bootstrapClasses.switchGroup
+          (if
+            (macroCondition (macroGetOwnConfig "isBS4"))
+            "custom-control custom-switch"
+            "form-check form-switch"
+          )
           "form-check"
         }}'
     >

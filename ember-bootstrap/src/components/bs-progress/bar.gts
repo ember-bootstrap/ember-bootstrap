@@ -1,6 +1,7 @@
-import bootstrapClasses from '../../utils/bootstrap-classes.ts';
 import Component from '@glimmer/component';
 import style_ from 'ember-style-modifier/modifiers/style';
+import { macroCondition } from '@embroider/macros';
+declare function macroGetOwnConfig(path: string): boolean;
 
 export interface ProgressBarSignature {
   Args: {
@@ -200,12 +201,20 @@ export default class ProgressBar extends Component<ProgressBarSignature> {
         {{/if}}
       {{else}}
         {{#if (has-block)}}
-          <span class={{bootstrapClasses.screenReaderOnly}}>{{yield
-              this.percentRounded
-            }}</span>
+          <span
+            class={{if
+              (macroCondition (macroGetOwnConfig 'isBS4'))
+              'sr-only'
+              'visually-hidden'
+            }}
+          >{{yield this.percentRounded}}</span>
         {{else}}
           <span
-            class={{bootstrapClasses.screenReaderOnly}}
+            class={{if
+              (macroCondition (macroGetOwnConfig 'isBS4'))
+              'sr-only'
+              'visually-hidden'
+            }}
           >{{this.percentRounded}}%</span>
         {{/if}}
       {{/if}}

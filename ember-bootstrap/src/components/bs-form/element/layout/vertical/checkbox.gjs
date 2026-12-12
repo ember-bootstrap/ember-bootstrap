@@ -1,4 +1,5 @@
-import bootstrapClasses from '../../../../../utils/bootstrap-classes.ts';
+/* global macroCondition */
+/* global macroGetOwnConfig */
 import bsEq from '../../../../../helpers/bs-eq.ts';
 
 <template>
@@ -6,7 +7,11 @@ import bsEq from '../../../../../helpers/bs-eq.ts';
   <div
     class='{{if
         (bsEq "switch" @controlType)
-        bootstrapClasses.switchGroup
+        (if
+          (macroCondition (macroGetOwnConfig "isBS4"))
+          "custom-control custom-switch"
+          "form-check form-switch"
+        )
         "form-check"
       }}'
   >

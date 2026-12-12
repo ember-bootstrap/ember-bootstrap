@@ -1,9 +1,7 @@
 import { action } from '@ember/object';
 import { isBlank } from '@ember/utils';
 import Component from '@glimmer/component';
-import { getOwnConfig, macroCondition } from '@embroider/macros';
 import { next } from '@ember/runloop';
-import type { EmberBootstrapMacrosConfig } from '../../macros-config.ts';
 import { tracked } from '@glimmer/tracking';
 import { guidFor } from '@ember/object/internals';
 import { modifier } from 'ember-modifier';
@@ -11,7 +9,10 @@ import { on } from '@ember/modifier';
 import style_ from 'ember-style-modifier/modifiers/style';
 import { concat, hash } from '@ember/helper';
 import didInsert from '@ember/render-modifiers/modifiers/did-insert';
+import bsEq from '../../helpers/bs-eq.ts';
 import focusTrap from 'ember-focus-trap/modifiers/focus-trap';
+import { macroCondition } from '@embroider/macros';
+declare function macroGetOwnConfig(path: string): boolean;
 
 export type ModalSize = 'sm' | 'lg' | 'xl' | null;
 export type ModalFullscreen =
@@ -75,25 +76,6 @@ export default class ModalDialog extends Component<DialogSignature> {
   get sizeClass() {
     const size = this.args.size;
     return isBlank(size) ? null : `modal-${size}`;
-  }
-
-  get fullscreenClass() {
-    if (
-      macroCondition(
-        getOwnConfig<EmberBootstrapMacrosConfig | undefined>()?.isBS4 ?? false,
-      )
-    ) {
-      return undefined;
-    }
-
-    const fullscreen = this.args.fullscreen;
-    if (!fullscreen) {
-      return undefined;
-    }
-
-    return fullscreen === true
-      ? 'modal-fullscreen'
-      : `modal-fullscreen-${fullscreen}-down`;
   }
 
   /**
@@ -227,7 +209,17 @@ export default class ModalDialog extends Component<DialogSignature> {
           {{this.sizeClass}}
           {{if @centered "modal-dialog-centered"}}
           {{if @scrollable "modal-dialog-scrollable"}}
-          {{this.fullscreenClass}}
+          {{unless
+            (macroCondition (macroGetOwnConfig "isBS4"))
+            (if
+              @fullscreen
+              (if
+                (bsEq @fullscreen true)
+                "modal-fullscreen"
+                (concat "modal-fullscreen-" @fullscreen "-down")
+              )
+            )
+          }}
           '
         role='document'
       >
