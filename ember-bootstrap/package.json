@@ -27,8 +27,7 @@
   "files": [
     "addon-main.js",
     "declarations",
-    "dist",
-    "src"
+    "dist"
   ],
   "exports": {
     ".": {
@@ -36,7 +35,7 @@
       "default": "./dist/index.js"
     },
     "./addon-main.js": "./addon-main.js",
-    "./*.css": "./src/*.css",
+    "./*.css": "./dist/*.css",
     "./_app_/*": "./dist/_app_/*.js",
     "./*": {
       "types": "./declarations/*.d.ts",
