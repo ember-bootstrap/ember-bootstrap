@@ -2,8 +2,7 @@ import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 import { hash } from '@ember/helper';
-import BsButton from 'ember-bootstrap/components/bs-button';
-import BsCollapse from 'ember-bootstrap/components/bs-collapse';
+import { BsButton, BsCollapse } from 'ember-bootstrap';
 import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
 
 export default class CollapseTemplate extends Component {

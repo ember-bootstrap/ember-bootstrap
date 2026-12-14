@@ -1,8 +1,6 @@
 import { hash } from '@ember/helper';
 import getCodeSnippet from 'ember-code-snippet/helpers/get-code-snippet';
-import BsButtonGroup from 'ember-bootstrap/components/bs-button-group';
-import BsForm from 'ember-bootstrap/components/bs-form';
-import BsTab from 'ember-bootstrap/components/bs-tab';
+import { BsButtonGroup, BsForm, BsTab } from 'ember-bootstrap';
 import CodeBlock from 'ember-prism/components/code-block';
 import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
 

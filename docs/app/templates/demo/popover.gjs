@@ -1,6 +1,4 @@
-import BsAlert from 'ember-bootstrap/components/bs-alert';
-import BsButton from 'ember-bootstrap/components/bs-button';
-import BsPopover from 'ember-bootstrap/components/bs-popover';
+import { BsAlert, BsButton, BsPopover } from 'ember-bootstrap';
 import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
 
 <template>

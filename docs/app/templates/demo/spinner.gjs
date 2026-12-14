@@ -1,8 +1,7 @@
 import Component from '@glimmer/component';
 import { later } from '@ember/runloop';
 import { action } from '@ember/object';
-import BsButton from 'ember-bootstrap/components/bs-button';
-import BsSpinner from 'ember-bootstrap/components/bs-spinner';
+import { BsButton, BsSpinner } from 'ember-bootstrap';
 import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
 
 export default class SpinnerTemplate extends Component {

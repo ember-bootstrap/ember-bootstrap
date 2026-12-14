@@ -1,5 +1,5 @@
 import { fn } from '@ember/helper';
-import BsButtonGroup from 'ember-bootstrap/components/bs-button-group';
+import { BsButtonGroup } from 'ember-bootstrap';
 import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
 
 <template>
