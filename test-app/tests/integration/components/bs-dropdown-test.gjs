@@ -134,23 +134,43 @@ module('Integration | Component | bs-dropdown', function (hooks) {
     assert.dom('.dropdown-toggle').hasAttribute('aria-expanded', 'false');
   });
 
-  test('opened dropdown will close on outside click', async function (assert) {
+  for (const htmlTag of ['button', 'a']) {
+    test(`opened dropdown will close on outside click (toggle rendered as ${htmlTag})`, async function (assert) {
+      await render(
+        <template>
+          <BsDropdown as |dd|><dd.toggle @htmlTag={{htmlTag}}>Dropdown
+              <span class="caret"></span></dd.toggle><dd.menu><li><a
+                  href="#"
+                >Something</a></li></dd.menu></BsDropdown>
+        </template>,
+      );
+
+      await click('.dropdown-toggle');
+      assert
+        .dom(dropdownVisibilityElementSelector())
+        .hasClass(openClass(), 'Dropdown is open');
+
+      await click('*');
+      assert.dom('.dropdown-menu').doesNotExist('Dropdown is closed');
+    });
+  }
+
+  test('clicking toggle rendered as anchor does not navigate', async function (assert) {
+    const hashBefore = window.location.hash;
     await render(
       <template>
-        <BsDropdown as |dd|><dd.toggle>Dropdown
-            <span class="caret"></span></dd.toggle><dd.menu><li><a
-                href="#"
-              >Something</a></li></dd.menu></BsDropdown>
+        <BsDropdown as |dd|><dd.toggle @htmlTag="a">Dropdown</dd.toggle><dd.menu
+          ><li><a href="#">Something</a></li></dd.menu></BsDropdown>
       </template>,
     );
 
-    await click('.dropdown-toggle');
-    assert
-      .dom(dropdownVisibilityElementSelector())
-      .hasClass(openClass(), 'Dropdown is open');
-
-    await click('*');
-    assert.dom('.dropdown-menu').doesNotExist('Dropdown is closed');
+    await click('a.dropdown-toggle');
+    assert.dom('.dropdown-menu').exists('Dropdown is open');
+    assert.strictEqual(
+      window.location.hash,
+      hashBefore,
+      'URL hash has not been changed',
+    );
   });
 
   test('opened dropdown will not close on outside click if onHide returns false', async function (assert) {
@@ -588,6 +608,46 @@ module('Integration | Component | bs-dropdown', function (hooks) {
     );
   });
 
+  test('dropdown keeps working when toggle switches between button and anchor', async function (assert) {
+    class State {
+      @tracked inNav = false;
+    }
+    const state = new State();
+
+    await render(
+      <template>
+        <div id="outside">outside</div>
+        <BsDropdown @inNav={{state.inNav}} as |dd|>
+          <dd.toggle>Dropdown</dd.toggle>
+          <dd.menu as |menu|>
+            <menu.item><a
+                class="dropdown-item"
+                href="#"
+              >Something</a></menu.item>
+          </dd.menu>
+        </BsDropdown>
+      </template>,
+    );
+    assert.dom('button.dropdown-toggle').exists('toggle is a button');
+
+    // switches toggle from button to anchor
+    state.inNav = true;
+    await settled();
+    assert.dom('a.dropdown-toggle').exists('toggle is an anchor');
+
+    await click('a.dropdown-toggle');
+    assert.dom('.dropdown-menu').exists('Dropdown is open');
+    await click('#outside');
+    assert
+      .dom('.dropdown-menu')
+      .doesNotExist('Dropdown is closed on outside click');
+
+    await click('a.dropdown-toggle');
+    await triggerKeyEvent('a.dropdown-toggle', 'keydown', 27); // escape
+    assert.dom('.dropdown-menu').doesNotExist('Dropdown is closed on escape');
+    assert.dom('a.dropdown-toggle').isFocused('toggle is focused');
+  });
+
   test('dropdown menu can be rendered in a wormhole', async function (assert) {
     await render(
       <template>
@@ -674,32 +734,34 @@ module('Integration | Component | bs-dropdown', function (hooks) {
         assert.dom('.dropdown-menu').exists();
       });
 
-      test('should hide if pressing escape', async function (assert) {
-        await render(
-          <template>
-            <BsDropdown as |dd|>
-              <dd.toggle>Dropdown</dd.toggle>
-              <dd.menu @renderInPlace={{renderInPlace}} as |menu|>
-                <menu.item><a
-                    class="dropdown-item"
-                    href="#"
-                  >Something</a></menu.item>
-              </dd.menu>
-            </BsDropdown>
-          </template>,
-        );
+      for (const htmlTag of ['button', 'a']) {
+        test(`should hide if pressing escape (toggle rendered as ${htmlTag})`, async function (assert) {
+          await render(
+            <template>
+              <BsDropdown as |dd|>
+                <dd.toggle @htmlTag={{htmlTag}}>Dropdown</dd.toggle>
+                <dd.menu @renderInPlace={{renderInPlace}} as |menu|>
+                  <menu.item><a
+                      class="dropdown-item"
+                      href="#"
+                    >Something</a></menu.item>
+                </dd.menu>
+              </BsDropdown>
+            </template>,
+          );
 
-        await click('.dropdown-toggle');
+          await click('.dropdown-toggle');
 
-        assert.dom('.dropdown-menu').exists();
+          assert.dom('.dropdown-menu').exists();
 
-        await triggerKeyEvent(document.activeElement, 'keydown', 40); // down, to set focus to different element
+          await triggerKeyEvent(document.activeElement, 'keydown', 40); // down, to set focus to different element
 
-        await triggerKeyEvent(document.activeElement, 'keydown', 27); // escape
+          await triggerKeyEvent(document.activeElement, 'keydown', 27); // escape
 
-        assert.dom('.dropdown-menu').doesNotExist();
-        assert.dom('.dropdown-toggle').isFocused();
-      });
+          assert.dom('.dropdown-menu').doesNotExist();
+          assert.dom(`${htmlTag}.dropdown-toggle`).isFocused();
+        });
+      }
 
       test('should hide if tabbing outside of menu', async function (assert) {
         await render(
@@ -878,23 +940,25 @@ module('Integration | Component | bs-dropdown', function (hooks) {
     });
   });
 
-  test('it passes accessibility checks', async function (assert) {
-    await render(
-      <template>
-        <BsDropdown as |dd|>
-          <dd.toggle>Dropdown</dd.toggle>
-          <dd.menu as |menu|>
-            <menu.item>
-              <a class="dropdown-item" href="#">
-                Something
-              </a>
-            </menu.item>
-          </dd.menu>
-        </BsDropdown>
-      </template>,
-    );
+  for (const htmlTag of ['button', 'a']) {
+    test(`it passes accessibility checks (toggle rendered as ${htmlTag})`, async function (assert) {
+      await render(
+        <template>
+          <BsDropdown as |dd|>
+            <dd.toggle @htmlTag={{htmlTag}}>Dropdown</dd.toggle>
+            <dd.menu as |menu|>
+              <menu.item>
+                <a class="dropdown-item" href="#">
+                  Something
+                </a>
+              </menu.item>
+            </dd.menu>
+          </BsDropdown>
+        </template>,
+      );
 
-    await a11yAudit();
-    assert.ok(true, 'A11y audit passed');
-  });
+      await a11yAudit();
+      assert.ok(true, 'A11y audit passed');
+    });
+  }
 });

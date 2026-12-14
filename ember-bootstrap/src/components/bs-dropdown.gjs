@@ -443,7 +443,11 @@ export default class Dropdown extends Component {
       type === 'toggle' || type === 'menu',
     );
 
-    this[`${type}Element`] = null;
+    // A child may swap its element, e.g. the toggle switching between `<button>` and `<a>`. The new element may be
+    // registered before the old one is unregistered. Only clear the reference if it still points to this element.
+    if (this[`${type}Element`] === element) {
+      this[`${type}Element`] = null;
+    }
   }
 
   /**
