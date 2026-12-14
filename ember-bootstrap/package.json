@@ -93,7 +93,7 @@
     "ember-cli": "7.5.0",
     "ember-template-lint": "7.9.4",
     "ember-template-lint-plugin-prettier": "5.0.0",
-    "babel-plugin-ember-template-compilation": "3.1.0",
+    "babel-plugin-ember-template-compilation": "4.0.2",
     "eslint": "9.39.5",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-ember": "13.11.12",
