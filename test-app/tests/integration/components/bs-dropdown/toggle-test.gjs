@@ -43,6 +43,8 @@ module('Integration | Component | bs-dropdown/toggle', function (hooks) {
     assert.dom('button').doesNotExist('no button is rendered');
     assert.dom('a').exists('toggle is an anchor');
     assert.dom('a').hasAttribute('href', '#', 'has href attribute');
+    assert.dom('a').hasClass('btn', 'has btn class');
+    assert.dom('a').hasClass('btn-secondary', 'has default type class');
     assert.dom('a').hasClass('dropdown-toggle', 'has dropdown-toggle class');
     assert.dom('a').doesNotHaveClass('nav-link', 'has no nav-link class');
     assert.dom('a').hasAttribute('role', 'button', 'has role=button');
@@ -60,6 +62,12 @@ module('Integration | Component | bs-dropdown/toggle', function (hooks) {
     assert.dom('button').doesNotExist('no button is rendered');
     assert.dom('a.dropdown-toggle').exists('toggle is an anchor');
     assert.dom('a.dropdown-toggle').hasClass('nav-link', 'has nav-link class');
+    assert
+      .dom('a.dropdown-toggle')
+      .doesNotHaveClass('btn', 'is not styled as button');
+    assert
+      .dom('a.dropdown-toggle')
+      .doesNotHaveClass('btn-secondary', 'has no type class');
   });
 
   test('toggle can be rendered as button within a nav', async function (assert) {
@@ -123,51 +131,58 @@ module('Integration | Component | bs-dropdown/toggle', function (hooks) {
     assert.ok(onClick.calledOnce, 'onClick action has been called.');
   });
 
-  test('toggle has correct css type class', async function (assert) {
-    await render(
-      <template>
-        <BsDropdown as |dd|><dd.toggle
-            @type="primary"
-          >Test</dd.toggle></BsDropdown>
-      </template>,
-    );
+  for (const htmlTag of ['button', 'a']) {
+    test(`toggle rendered as ${htmlTag} supports button arguments`, async function (assert) {
+      await render(
+        <template>
+          <BsDropdown as |dd|><dd.toggle
+              @htmlTag={{htmlTag}}
+              @type="primary"
+              @size="lg"
+              @active={{true}}
+            >Test</dd.toggle></BsDropdown>
+        </template>,
+      );
 
-    assert.dom('button').hasClass('btn-primary', 'toggle has primary type');
-  });
+      assert.dom(htmlTag).hasClass('btn', 'has btn class');
+      assert.dom(htmlTag).hasClass('btn-primary', 'has type class');
+      assert
+        .dom(htmlTag)
+        .doesNotHaveClass('btn-secondary', 'has no default type class');
+      assert.dom(htmlTag).hasClass('btn-lg', 'has size class');
+      assert.dom(htmlTag).hasClass('active', 'has active class');
+    });
 
-  test('toggle has correct css outline class', async function (assert) {
-    await render(
-      <template>
-        <BsDropdown as |dd|><dd.toggle
-            @outline={{true}}
-          >Test</dd.toggle></BsDropdown>
-      </template>,
-    );
+    test(`toggle rendered as ${htmlTag} supports outline argument`, async function (assert) {
+      await render(
+        <template>
+          <BsDropdown as |dd|><dd.toggle
+              @htmlTag={{htmlTag}}
+              @type="danger"
+              @outline={{true}}
+            >Test</dd.toggle></BsDropdown>
+        </template>,
+      );
 
-    assert
-      .dom('button')
-      .hasClass('btn-outline-secondary', 'toggle has secondary outline type');
-  });
+      assert
+        .dom(htmlTag)
+        .hasClass('btn-outline-danger', 'has outline type class');
+      assert
+        .dom(htmlTag)
+        .doesNotHaveClass('btn-danger', 'has no solid type class');
+    });
 
-  test('toggle has correct size', async function (assert) {
-    await render(
-      <template>
-        <BsDropdown as |dd|><dd.toggle @size="lg">Test</dd.toggle></BsDropdown>
-      </template>,
-    );
+    test(`toggle rendered as ${htmlTag} supports link type`, async function (assert) {
+      await render(
+        <template>
+          <BsDropdown as |dd|><dd.toggle
+              @htmlTag={{htmlTag}}
+              @type="link"
+            >Test</dd.toggle></BsDropdown>
+        </template>,
+      );
 
-    assert.dom('button').hasClass('btn-lg', 'toggle has large size');
-  });
-
-  test('toggle has correct css active class', async function (assert) {
-    await render(
-      <template>
-        <BsDropdown as |dd|><dd.toggle
-            @active={{true}}
-          >Test</dd.toggle></BsDropdown>
-      </template>,
-    );
-
-    assert.dom('button').hasClass('active', 'toggle is active');
-  });
+      assert.dom(htmlTag).hasClass('btn-link', 'has link type class');
+    });
+  }
 });

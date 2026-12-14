@@ -4,7 +4,10 @@ import { assert } from '@ember/debug';
 import { on } from '@ember/modifier';
 import didInsert from '@ember/render-modifiers/modifiers/did-insert';
 import willDestroy from '@ember/render-modifiers/modifiers/will-destroy';
+import { getOwnConfig, macroCondition } from '@embroider/macros';
 import BsButton from '../bs-button.gts';
+import { sizeClassHelper } from '../../helpers/bs-size-class.ts';
+import { typeClassHelper } from '../../helpers/bs-type-class.ts';
 
 const SUPPORTED_HTML_TAGS = ['button', 'a'];
 
@@ -12,8 +15,10 @@ const SUPPORTED_HTML_TAGS = ['button', 'a'];
  Element that triggers the parent dropdown to open.
 
  It renders a [Components.Button](Components.Button.html) by default, as recommended by Bootstrap. Set `@htmlTag="a"`
- to render an anchor element instead. Within a [nav](Components.Nav.html) it renders an anchor element with
- `nav-link` class by default.
+ to render an anchor element instead. The anchor is styled as a button as well, and supports the same `type`, `size`,
+ `outline`, `active` and `block` arguments. Use `@type="link"` for an anchor, which looks like a link.
+
+ Within a [nav](Components.Nav.html) it renders an anchor element with `nav-link` class by default.
 
  See [Components.Dropdown](Components.Dropdown.html) for examples.
 
@@ -28,8 +33,9 @@ export default class DropdownToggle extends Component {
    *
    * Defaults to `"a"` if used within a nav, and to `"button"` otherwise.
    *
-   * If rendered as a button, the toggle supports the `type`, `size`, `outline`, `active` and `block` arguments
-   * of [Components.Button](Components.Button.html).
+   * Outside of a nav, the toggle is styled as a button, whether it is rendered as a `<button>` or an `<a>`. It
+   * supports the `type`, `size`, `outline`, `active` and `block` arguments of
+   * [Components.Button](Components.Button.html).
    *
    * @property htmlTag
    * @type {string}
@@ -58,6 +64,39 @@ export default class DropdownToggle extends Component {
    */
   get inNav() {
     return this.args.inNav ?? false;
+  }
+
+  /**
+   * CSS classes of the anchor element. Within a nav it is styled as nav link, otherwise as a button.
+   *
+   * @property anchorClass
+   * @type {string}
+   * @private
+   */
+  get anchorClass() {
+    if (this.inNav) {
+      return 'nav-link';
+    }
+
+    const { active, block, outline, size, type } = this.args;
+    const classes = ['btn'];
+
+    if (active) {
+      classes.push('active');
+    }
+
+    if (macroCondition(getOwnConfig()?.isBS4 ?? false)) {
+      if (block) {
+        classes.push('btn-block');
+      }
+    }
+
+    classes.push(
+      sizeClassHelper(['btn', size], {}),
+      typeClassHelper(['btn', type], { default: 'secondary', outline }),
+    );
+
+    return classes.filter(Boolean).join(' ');
   }
 
   get 'aria-expanded'() {
@@ -107,7 +146,7 @@ export default class DropdownToggle extends Component {
     {{else}}
       <a
         href='#'
-        class='dropdown-toggle {{if this.inNav "nav-link"}}'
+        class='{{this.anchorClass}} dropdown-toggle'
         aria-expanded={{this.aria-expanded}}
         role='button'
         ...attributes

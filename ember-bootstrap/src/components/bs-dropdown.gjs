@@ -91,7 +91,10 @@ const SUPPORTED_KEYCODES = [
   </BsDropdown>
   ```
 
-  Within a [nav](Components.Nav.html) the toggle renders an anchor element by default.
+  The anchor is styled as a button as well and supports the same arguments, matching Bootstrap's markup for dropdown
+  links. Use `@type="link"` to make it look like a link.
+
+  Within a [nav](Components.Nav.html) the toggle renders an anchor element with `nav-link` class by default.
 
   ### Split button dropdowns
 
