@@ -5,7 +5,7 @@ import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
 <template>
   <div class="bs-example" data-test-fastboot-container>
     <!-- BEGIN-SNIPPET dropdown-demo -->
-    <BsDropdown @htmlTag="span" as |dd|>
+    <BsDropdown as |dd|>
       <dd.toggle>
         Dropdown
         <span class="caret"></span>
@@ -24,7 +24,7 @@ import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
         </menu.item>
       </dd.menu>
     </BsDropdown>
-    <BsDropdown @direction="up" @htmlTag="span" as |dd|>
+    <BsDropdown @direction="up" as |dd|>
       <dd.toggle>
         Dropup
         <span class="caret"></span>
@@ -73,7 +73,7 @@ import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
   </h2>
   <div class="bs-example">
     <!-- BEGIN-SNIPPET dropdown-anchor -->
-    <BsDropdown @htmlTag="span" as |dd|>
+    <BsDropdown as |dd|>
       <dd.toggle @htmlTag="a">
         Dropdown
         <span class="caret"></span>
