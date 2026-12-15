@@ -464,7 +464,7 @@ export default class Dropdown extends Component {
     {{#let (element_ this.htmlTag) as |Tag|}}
       <Tag
         class='{{this.containerClass}}
-          {{if this.inNav "nav-item"}}
+          {{if @inNav "nav-item"}}
           {{if this.isOpen "show"}}'
         ...attributes
       >

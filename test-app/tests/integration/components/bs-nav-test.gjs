@@ -76,6 +76,9 @@ module('Integration | Component | bs-nav', function (hooks) {
     assert
       .dom('.nav > li.dropdown')
       .exists({ count: 1 }, 'it has a dropdown as a nav item');
+    assert
+      .dom('.nav > li.dropdown')
+      .hasClass('nav-item', 'dropdown has nav-item class');
 
     await click('.nav a.dropdown-toggle');
     assert.strictEqual(
