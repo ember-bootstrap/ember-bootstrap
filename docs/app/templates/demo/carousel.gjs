@@ -1,8 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { hash } from '@ember/helper';
-import BsCarousel from 'ember-bootstrap/components/bs-carousel';
-import BsForm from 'ember-bootstrap/components/bs-form';
+import { BsCarousel, BsForm } from 'ember-bootstrap';
 import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
 
 export default class CarouselTemplate extends Component {

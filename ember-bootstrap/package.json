@@ -30,6 +30,9 @@
     "dist",
     "overwrites-for-bs4.css"
   ],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": {
       "types": "./declarations/index.d.ts",

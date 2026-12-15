@@ -1,4 +1,4 @@
-import BsAccordion from 'ember-bootstrap/components/bs-accordion';
+import { BsAccordion } from 'ember-bootstrap';
 import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
 
 <template>

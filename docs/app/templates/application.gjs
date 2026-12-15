@@ -1,6 +1,6 @@
 import { LinkTo } from '@ember/routing';
 import BasicDropdownWormhole from 'ember-basic-dropdown/components/basic-dropdown-wormhole';
-import BsNavbar from 'ember-bootstrap/components/bs-navbar';
+import { BsNavbar } from 'ember-bootstrap';
 
 <template>
   <BsNavbar

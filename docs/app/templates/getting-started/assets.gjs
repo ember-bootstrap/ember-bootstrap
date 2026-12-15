@@ -1,4 +1,4 @@
-import BsAlert from 'ember-bootstrap/components/bs-alert';
+import { BsAlert } from 'ember-bootstrap';
 
 <template>
   {{! template-lint-disable block-indentation }}

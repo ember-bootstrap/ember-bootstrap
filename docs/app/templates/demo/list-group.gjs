@@ -1,4 +1,4 @@
-import BsListGroup from 'ember-bootstrap/components/bs-list-group';
+import { BsListGroup } from 'ember-bootstrap';
 import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
 
 <template>

@@ -1,8 +1,7 @@
 import { on } from '@ember/modifier';
 import { fn } from '@ember/helper';
 import { LinkTo } from '@ember/routing';
-import BsNav from 'ember-bootstrap/components/bs-nav';
-import BsTab from 'ember-bootstrap/components/bs-tab';
+import { BsNav, BsTab } from 'ember-bootstrap';
 import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
 
 const eq = (a, b) => a === b;

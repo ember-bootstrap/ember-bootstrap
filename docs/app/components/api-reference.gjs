@@ -1,4 +1,4 @@
-import BsAlert from 'ember-bootstrap/components/bs-alert';
+import { BsAlert } from 'ember-bootstrap';
 
 <template>
   <BsAlert @type="info" @dismissible={{false}}>

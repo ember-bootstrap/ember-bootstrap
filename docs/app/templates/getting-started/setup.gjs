@@ -24,6 +24,36 @@ import { LinkTo } from '@ember/routing';
 
   <pre class="highlight">npm install --save-dev bootstrap</pre>
 
+  <h2>Using components</h2>
+
+  <p>
+    Import the components you need from
+    <code>ember-bootstrap</code>
+    in your
+    <code>.gjs</code>
+    or
+    <code>.gts</code>
+    files:
+  </p>
+
+  {{! prettier-ignore }}
+  <pre class="highlight"><code>import { BsButton, BsDropdown } from 'ember-bootstrap';
+
+&lt;template&gt;
+  &lt;BsDropdown as |dd|&gt;
+    &lt;dd.toggle&gt;Dropdown&lt;/dd.toggle&gt;
+    ...
+  &lt;/BsDropdown&gt;
+  &lt;BsButton @type="primary"&gt;Save&lt;/BsButton&gt;
+&lt;/template&gt;</code></pre>
+
+  <p>
+    In classic
+    <code>.hbs</code>
+    templates, the components are available without an import, e.g.
+    <code>&lt;BsButton&gt;</code>.
+  </p>
+
   <h2>Configuration</h2>
 
   <h3>Using plain css</h3>

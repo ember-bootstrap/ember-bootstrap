@@ -2,8 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { hash } from '@ember/helper';
 import { LinkTo } from '@ember/routing';
-import BsForm from 'ember-bootstrap/components/bs-form';
-import BsNavbar from 'ember-bootstrap/components/bs-navbar';
+import { BsForm, BsNavbar } from 'ember-bootstrap';
 import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
 
 export default class NavbarsTemplate extends Component {

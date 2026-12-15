@@ -2,10 +2,7 @@ import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 import { fn, hash } from '@ember/helper';
-import BsButton from 'ember-bootstrap/components/bs-button';
-import BsForm from 'ember-bootstrap/components/bs-form';
-import BsModal from 'ember-bootstrap/components/bs-modal';
-import BsModalSimple from 'ember-bootstrap/components/bs-modal-simple';
+import { BsButton, BsForm, BsModal, BsModalSimple } from 'ember-bootstrap';
 import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
 
 export default class ModalTemplate extends Component {
