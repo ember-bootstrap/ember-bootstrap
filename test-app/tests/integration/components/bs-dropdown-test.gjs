@@ -68,6 +68,24 @@ module('Integration | Component | bs-dropdown', function (hooks) {
     assert.dom(dropleftClass).exists('has dropleft class');
   });
 
+  test('dropdown container has nav-item class only if in nav', async function (assert) {
+    class State {
+      @tracked inNav = false;
+    }
+    const state = new State();
+
+    await render(
+      <template>
+        <BsDropdown @inNav={{state.inNav}}>Test</BsDropdown>
+      </template>,
+    );
+    assert.dom('.dropdown').doesNotHaveClass('nav-item', 'not in nav');
+
+    state.inNav = true;
+    await settled();
+    assert.dom('.dropdown').hasClass('nav-item', 'in nav');
+  });
+
   test('supports setting btn-group class', async function (assert) {
     await render(
       <template>
