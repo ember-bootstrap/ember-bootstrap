@@ -2,7 +2,7 @@ import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { isEmpty } from '@ember/utils';
 import ApiReference from 'ember-bootstrap-docs/components/api-reference';
-import BsNav from 'ember-bootstrap/components/bs-nav';
+import { BsNav } from 'ember-bootstrap';
 
 export default class DemoTemplate extends Component {
   @service

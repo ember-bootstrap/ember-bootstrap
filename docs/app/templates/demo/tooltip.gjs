@@ -1,5 +1,4 @@
-import BsButton from 'ember-bootstrap/components/bs-button';
-import BsTooltip from 'ember-bootstrap/components/bs-tooltip';
+import { BsButton, BsTooltip } from 'ember-bootstrap';
 import CodeSnippet from 'ember-bootstrap-docs/components/code-snippet';
 
 <template>
