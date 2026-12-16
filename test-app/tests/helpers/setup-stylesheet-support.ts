@@ -1,24 +1,34 @@
 import type { CustomTestContext } from '.';
 
+/**
+ * Adds `this.insertCSSRule()` to the test context. The rules are added to a
+ * constructed stylesheet owned by the test, which is removed again after each
+ * test. So it does not depend on the stylesheets of the app running the tests.
+ * Constructed stylesheets are not subject to the `style-src` directive of a
+ * Content Security Policy.
+ */
 export default function ({ beforeEach, afterEach }: NestedHooks) {
-  const styleSheet: CSSStyleSheet = Array.prototype.slice
-    .call(document.styleSheets)
-    .find((sheet) => sheet.href.indexOf('test-app.css') !== -1);
-  let numberOfInsertedRules: number;
+  let styleSheet: CSSStyleSheet | undefined;
 
   beforeEach(function (this: CustomTestContext) {
-    numberOfInsertedRules = 0;
     this.insertCSSRule = function (rule: string) {
+      if (!styleSheet) {
+        styleSheet = new CSSStyleSheet();
+        document.adoptedStyleSheets = [
+          ...document.adoptedStyleSheets,
+          styleSheet,
+        ];
+      }
       styleSheet.insertRule(rule, styleSheet.cssRules.length);
-      numberOfInsertedRules++;
     };
   });
 
   afterEach(function () {
-    // since we insert the rules at the end of the stylesheet, we could safely
-    // remove the same amount of rules from the end as we have inserted
-    for (let i = 1; i <= numberOfInsertedRules; i++) {
-      styleSheet.deleteRule(styleSheet.cssRules.length - 1);
+    if (styleSheet) {
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
+        (sheet) => sheet !== styleSheet,
+      );
+      styleSheet = undefined;
     }
   });
 }

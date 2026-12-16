@@ -1,6 +1,6 @@
 import { module, skip, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
-import config from 'test-app/config/environment';
+import testEnvironment from '../helpers/test-environment';
 
 /*
  * ember-bootstrap only re-exports its main components into the app tree, so
@@ -96,7 +96,7 @@ module('Unit | app tree re-exports', function (hooks) {
   // Embroider's optimized mode resolves components statically at build time and
   // does not register app tree components which are not used in any template.
   // Hence they cannot be looked up at runtime in that mode.
-  const testPublic = config.embroiderOptimized ? skip : test;
+  const testPublic = testEnvironment.staticComponents ? skip : test;
 
   for (const name of PUBLIC_COMPONENTS) {
     testPublic(

@@ -7,12 +7,6 @@ export default class Router extends EmberRouter {
 }
 
 Router.map(function () {
-  this.route('acceptance', function () {
-    this.route('modal');
-    this.route('link', { path: '/link/:model' });
-    this.route('linkto', { path: '/linkto/:model' });
-  });
-
   this.route('fastboot', function () {
     this.route('accordion');
     this.route('alert');

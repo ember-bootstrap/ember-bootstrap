@@ -1,7 +1,6 @@
-import { module, test, skip } from 'qunit';
+import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
-import { gte } from 'ember-compatibility-helpers';
 import BsListGroup from 'ember-bootstrap/components/bs-list-group';
 
 module('Integration | Component | bs-list-group/item', function (hooks) {
@@ -147,25 +146,22 @@ module('Integration | Component | bs-list-group/item', function (hooks) {
       );
   });
 
-  (gte('3.25.0') ? test : skip)(
-    'default attributes for custom HTML-tag (<button>) may be overridden',
-    async function (assert) {
-      await render(
-        <template>
-          <BsListGroup as |ListGroup|>
-            <ListGroup.item
-              @actionable={{true}}
-              type="submit"
-              class="first"
-            >First</ListGroup.item>
-          </BsListGroup>
-        </template>,
-      );
+  test('default attributes for custom HTML-tag (<button>) may be overridden', async function (assert) {
+    await render(
+      <template>
+        <BsListGroup as |ListGroup|>
+          <ListGroup.item
+            @actionable={{true}}
+            type="submit"
+            class="first"
+          >First</ListGroup.item>
+        </BsListGroup>
+      </template>,
+    );
 
-      assert
-        .dom('ul button.list-group-item.first')
-        .exists('First item has tag <button>')
-        .hasAttribute('type', 'submit', 'type is set manually');
-    },
-  );
+    assert
+      .dom('ul button.list-group-item.first')
+      .exists('First item has tag <button>')
+      .hasAttribute('type', 'submit', 'type is set manually');
+  });
 });
