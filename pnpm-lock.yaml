@@ -123,8 +123,8 @@ importers:
         specifier: 5.3.1
         version: 5.3.1(@glint/template@1.11.2)
       ember-cp-validations:
-        specifier: 7.0.0
-        version: 7.0.0(@glint/template@1.11.2)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
+        specifier: 7.0.1
+        version: 7.0.1(@glint/template@1.11.2)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
       ember-load-initializers:
         specifier: 3.0.1
         version: 3.0.1(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
@@ -4586,8 +4586,8 @@ packages:
       '@glint/template':
         optional: true
 
-  ember-cp-validations@7.0.0:
-    resolution: {integrity: sha512-AFZHtFxGkxB5cONPy9MWGNMJCbJwkB3VGXTKJvoIJhknAChgS2xsEbLRGS911oWLQ0tk+rfIe1/QRCRJ87d/cw==}
+  ember-cp-validations@7.0.1:
+    resolution: {integrity: sha512-TaDZ2bbHktKUd07tnPy4/wwKYFLcR3ZejQT/r0aYolYl5CV0jVo9QE5NcijyyQE3Te4N2L+0ulG/yM59pAgi3w==}
     engines: {node: '>= 18'}
     peerDependencies:
       ember-data: '*'
@@ -14752,7 +14752,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ember-cp-validations@7.0.0(@glint/template@1.11.2)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)):
+  ember-cp-validations@7.0.1(@glint/template@1.11.2)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)):
     dependencies:
       '@babel/core': 7.29.20
       '@embroider/macros': 1.16.13(@glint/template@1.11.2)
