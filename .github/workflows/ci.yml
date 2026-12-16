@@ -12,16 +12,37 @@ on:
     - cron: "0 4 * * 5" # Fridays at 4am
 
 jobs:
-  test:
-    name: Tests
+  lint:
+    name: Lint
     runs-on: ubuntu-latest
+    outputs:
+      try-matrix: ${{ steps.set-try-matrix.outputs.matrix }}
     steps:
       - name: Checkout code
         uses: wyvox/action@v1
       - name: Lint
         run: pnpm lint
+      - name: Set matrix of try scenarios
+        id: set-try-matrix
+        working-directory: ember-bootstrap
+        run: echo "matrix=$(pnpm -s exec try list)" >> $GITHUB_OUTPUT
+
+  test:
+    name: Tests, BS${{ matrix.bootstrap }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        bootstrap:
+          - 4
+          - 5
+    steps:
+      - name: Checkout code
+        uses: wyvox/action@v1
       - name: Test
-        run: pnpm test:ember
+        run: pnpm test:addon
+        env:
+          BOOTSTRAPVERSION: ${{ matrix.bootstrap }}
 
   test-safari:
     name: Test Safari
@@ -32,7 +53,8 @@ jobs:
       - name: Checkout code
         uses: wyvox/action@v1
       - name: Test
-        run: pnpm test:ember --config-file testem.safari.js
+        working-directory: ember-bootstrap
+        run: pnpm test:safari
 
   test-firefox:
     name: Test Firefox
@@ -47,7 +69,9 @@ jobs:
         with:
           firefox-version: 140.9.0esr
       - name: Test
-        run: pnpm test:ember
+        run: pnpm test:addon
+        env:
+          BROWSER: Firefox
 
   test-no-lock:
     name: Floating Dependencies
@@ -60,38 +84,55 @@ jobs:
         with:
           pnpm-args: --no-lockfile
       - name: Test
-        run: pnpm test:ember
+        run: pnpm test:addon
 
   test-try:
-    name: Scenario ${{ matrix.scenario }}, BS${{ matrix.bootstrap }}
+    name: Scenario ${{ matrix.name }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    continue-on-error: ${{ matrix.allow-failure || false }}
+    timeout-minutes: 15
+    continue-on-error: ${{ matrix.allowedToFail || false }}
+    needs:
+      - lint
+      - test
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.lint.outputs.try-matrix) }}
+    steps:
+      - name: Checkout code
+        uses: wyvox/action@v1
+      - name: Apply scenario
+        working-directory: ember-bootstrap
+        run: pnpm -s exec try apply ${{ matrix.name }}
+      - name: Install dependencies of scenario
+        run: pnpm install --no-frozen-lockfile
+      - name: Test
+        working-directory: ember-bootstrap
+        run: pnpm test
+        env: ${{ matrix.env }}
+
+  test-apps:
+    name: Test app ${{ matrix.app }}, BS${{ matrix.bootstrap }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs:
       - test
     strategy:
       fail-fast: false
       matrix:
-        allow-failure:
-          - false
-        scenario:
-          - ember-lts-5.12
-          - ember-lts-6.12
-          # - ember-release
-          # - ember-beta
-          # - ember-canary
-          - embroider-safe
-          - embroider-optimized
+        app:
+          - classic
+          - embroider
+          - vite
+          - fastboot
         bootstrap:
           - 4
           - 5
-
     steps:
       - name: Checkout code
         uses: wyvox/action@v1
       - name: Test
-        working-directory: test-app
-        run: pnpm ember try:one ${{ matrix.scenario }}
+        working-directory: test-apps/${{ matrix.app }}
+        run: pnpm test:ember
         env:
           BOOTSTRAPVERSION: ${{ matrix.bootstrap }}
 

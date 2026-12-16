@@ -60,7 +60,7 @@
     "lint:types": "glint && glint --project tests",
     "prepack": "pnpm run build",
     "release": "pnpm exec release-it",
-    "start": "vite dev",
+    "start": "concurrently \"rollup --config --watch\" \"vite dev\" --names rollup,vite --prefixColors auto",
     "test": "rollup --config && vite build --mode=development --out-dir dist-tests && testem --file testem.cjs ci --port 0",
     "test:safari": "rollup --config && vite build --mode=development --out-dir dist-tests && testem --file testem.safari.cjs ci --port 0"
   },
