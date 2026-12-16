@@ -48,18 +48,26 @@ Please refer to the `@embroider/macros` [documentation](https://github.com/embro
 
 ### Testing
 
-This addon uses Github Actions to run a [ember-try](https://github.com/ember-cli/ember-try) based test matrix
-containing separate test runs for Bootstrap 4 and 5. By default all tests will run for both versions.
+The tests live in [tests/](tests). By default all tests run for both Bootstrap versions.
 
 To also accommodate for different testing requirements based on the Bootstrap version, there exist some testing
-helpers in [tests/helpers/bootstrap.js](tests/helpers/bootstrap.js). In particular if you need a
+helpers in [tests/helpers/bootstrap.ts](tests/helpers/bootstrap.ts). In particular if you need a
 different test for a specific Bootstrap version, you can use one of `testBS4()` or `testBS5()` as a replacement
 for the usual QUnit `test()` function, which will only be used in a test run for that specific version.
 
 See the existing tests for examples of how this is used.
 
 To run tests locally for Bootstrap 4 (as BS5 is the default), you can set the `BOOTSTRAPVERSION` environment
-variable to "4", e.g. `BOOTSTRAPVERSION=4 ember test`.
+variable to "4", e.g. `BOOTSTRAPVERSION=4 pnpm test`.
+
+The same tests run in several places, all part of the test matrix on GitHub Actions:
+
+- In this package, built with Vite (`pnpm test`), against several Ember versions with
+  [@embroider/try](https://github.com/embroider-build/embroider/tree/main/packages/try) (see [.try.mjs](.try.mjs)).
+- In the test apps in [test-apps/](../test-apps), which link the tests through `tests/ember-bootstrap`. They cover
+  the ways apps are built: `classic` (ember-cli), `embroider` (Embroider with webpack) and `vite`
+  (Embroider with Vite). Tests in [tests/app-tree](tests/app-tree) need an app, so they only run there.
+- The FastBoot tests live in the `fastboot` test app.
 
 ## Project Setup
 
@@ -77,15 +85,25 @@ variable to "4", e.g. `BOOTSTRAPVERSION=4 ember test`.
 
 ### Running tests
 
-- `ember test` – Runs the test suite on the current Ember version
-- `ember test --server` – Runs the test suite in "watch mode"
-- `ember try:each` – Runs the test suite against multiple Ember versions
+In `ember-bootstrap/`:
+
+- `pnpm test` – Runs the test suite
+- `pnpm start` – Runs the test suite in "watch mode", visit [http://localhost:5173/tests/](http://localhost:5173/tests/)
+- `pnpm dlx @embroider/try apply <scenario>` – Changes the dependencies for a scenario of [.try.mjs](.try.mjs), e.g.
+  another Ember version. Run `pnpm install --no-frozen-lockfile` and `pnpm test` afterwards, and revert the changes
+  to `package.json` and `pnpm-lock.yaml` when you are done.
+
+In a test app in `test-apps/`:
+
+- `pnpm test:ember` – Runs the test suite in that app
+
+In the root of the repository:
+
+- `pnpm test` – Runs the tests of this package and of all test apps
 
 To run tests in Bootstrap 4 mode, prefix these commands with `BOOTSTRAPVERSION=4` as described [here](#testing).
 
-### Running the dummy application
+### Running the documentation
 
-- `ember serve`
-- Visit the dummy application at [http://localhost:4200](http://localhost:4200).
-
-For more information on using ember-cli, visit [https://cli.emberjs.com/release/](https://cli.emberjs.com/release/).
+The [documentation app](../docs) shows all components. Run `pnpm start` in `docs/` and visit
+[http://localhost:4200](http://localhost:4200).
