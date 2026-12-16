@@ -734,7 +734,7 @@ export default class Carousel extends Component<CarouselSignature> {
 
       {{/if}}
 
-      <div class='carousel-inner' role='listbox'>
+      <div class='carousel-inner'>
         {{yield
           (hash
             slide=(component
