@@ -1,0 +1,9 @@
+{
+  // Type-checks the tests. They are not part of the published declarations,
+  // which are emitted with ../tsconfig.json.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["./**/*", "../src/**/*", "../types/**/*"]
+}

@@ -10,11 +10,12 @@
     "paths": {
       "test-app/": ["app"],
       "test-app/*": ["app/*"],
-      "ember-bootstrap/tests": ["tests"],
-      "ember-bootstrap/tests/*": ["tests/*"],
       "*": ["types/*"]
     }
   },
+  // tests/ember-bootstrap links the tests of ember-bootstrap, which
+  // type-checks them.
+  "exclude": ["tests/ember-bootstrap/**", "dist/**", "node_modules/**"],
   "glint": {
     "environment": ["ember-loose", "ember-template-imports"]
   }

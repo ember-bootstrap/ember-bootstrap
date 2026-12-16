@@ -5,7 +5,7 @@ import {
   accordionItemClass,
   accordionItemHeadClass,
   test,
-} from '../helpers/bootstrap';
+} from '../ember-bootstrap/helpers/bootstrap';
 
 module('FastBoot | accordion', function (hooks) {
   setup(hooks);
