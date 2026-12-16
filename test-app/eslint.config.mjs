@@ -45,7 +45,14 @@ export default ts.config(
    * https://eslint.org/docs/latest/use/configure/ignore
    */
   {
-    ignores: ['dist/', 'node_modules/', 'coverage/', '!**/.*'],
+    // tests/ember-bootstrap links the tests of ember-bootstrap, which lints them.
+    ignores: [
+      'dist/',
+      'node_modules/',
+      'coverage/',
+      'tests/ember-bootstrap/',
+      '!**/.*',
+    ],
   },
   /**
    * https://eslint.org/docs/latest/use/configure/configuration-files#configuring-linter-options

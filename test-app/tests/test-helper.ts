@@ -11,8 +11,8 @@ import { setRunOptions } from 'ember-a11y-testing/test-support';
 import {
   mapAcceptanceRoutes,
   registerAcceptanceFixtures,
-} from './fixtures/acceptance';
-import { configureTestEnvironment } from './helpers/test-environment';
+} from './ember-bootstrap/fixtures/acceptance';
+import { configureTestEnvironment } from './ember-bootstrap/helpers/test-environment';
 
 configureTestEnvironment({ staticComponents: config.embroiderOptimized });
 

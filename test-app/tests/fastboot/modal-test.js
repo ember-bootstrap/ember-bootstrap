@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setup, visit } from 'ember-cli-fastboot-testing/test-support';
-import { visibilityClass } from '../helpers/bootstrap';
+import { visibilityClass } from '../ember-bootstrap/helpers/bootstrap';
 
 module('FastBoot | modal', function (hooks) {
   setup(hooks);

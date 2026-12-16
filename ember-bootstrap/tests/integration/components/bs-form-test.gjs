@@ -31,7 +31,6 @@ import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import sinon from 'sinon';
 import Form from 'ember-bootstrap/components/bs-form';
 import FormElement from 'ember-bootstrap/components/bs-form/element';
-import { ensureSafeComponent } from '@embroider/util';
 import { setupAssertionsForErrorsNotHandledByEmberOnError } from '../../helpers/assert-errors';
 import Component from '@glimmer/component';
 import BsForm from 'ember-bootstrap/components/bs-form';
@@ -311,7 +310,7 @@ module('Integration | Component | bs-form', function (hooks) {
   test('Submitting the form with invalid validation shows validation errors', async function (assert) {
     const model = {};
     const errors = ['There is an error'];
-    const formElement = ensureSafeComponent(ValidatingFormElement, this);
+    const formElement = ValidatingFormElement;
 
     await render(
       <template>
@@ -347,7 +346,7 @@ module('Integration | Component | bs-form', function (hooks) {
     const deferredInvalidAction = defer();
     const invalid = () => deferredInvalidAction.promise;
 
-    const formElement = ensureSafeComponent(ValidatingFormElement, this);
+    const formElement = ValidatingFormElement;
 
     await render(
       <template>
@@ -385,7 +384,7 @@ module('Integration | Component | bs-form', function (hooks) {
   test('Form with invalid validation shows validation errors immediately when @showValidations is true', async function (assert) {
     const model = {};
     const errors = A(['There is an error']);
-    const formElement = ensureSafeComponent(ValidatingFormElement, this);
+    const formElement = ValidatingFormElement;
 
     await render(
       <template>
@@ -411,7 +410,7 @@ module('Integration | Component | bs-form', function (hooks) {
   test('Form with valid validation shows validation success immediately when @showValidations is true', async function (assert) {
     const model = {};
     const errors = [];
-    const formElement = ensureSafeComponent(ValidatingFormElement, this);
+    const formElement = ValidatingFormElement;
 
     await render(
       <template>
@@ -436,7 +435,7 @@ module('Integration | Component | bs-form', function (hooks) {
   test('Form with invalid validation does not show validation success or errors when @showValidations is false', async function (assert) {
     const model = {};
     const errors = ['There is an error'];
-    const formElement = ensureSafeComponent(ValidatingFormElement, this);
+    const formElement = ValidatingFormElement;
 
     await render(
       <template>
@@ -481,7 +480,7 @@ module('Integration | Component | bs-form', function (hooks) {
   test('Form with valid validation does not show validation success or errors when @showValidations is false', async function (assert) {
     const model = {};
     const errors = A([]);
-    const formElement = ensureSafeComponent(ValidatingFormElement, this);
+    const formElement = ValidatingFormElement;
 
     await render(
       <template>
@@ -604,7 +603,7 @@ module('Integration | Component | bs-form', function (hooks) {
         return deferredSubmitAction.promise;
       };
 
-      const formElement = ensureSafeComponent(ValidatingFormElement, this);
+      const formElement = ValidatingFormElement;
 
       await render(
         <template>
@@ -676,7 +675,7 @@ module('Integration | Component | bs-form', function (hooks) {
         return deferredSubmitAction.promise;
       };
 
-      const formElement = ensureSafeComponent(ValidatingFormElement, this);
+      const formElement = ValidatingFormElement;
 
       await render(
         <template>
@@ -751,7 +750,7 @@ module('Integration | Component | bs-form', function (hooks) {
       const validateStub = () =>
         state.errors.length > 0 ? Promise.reject() : Promise.resolve();
       const submitAction = () => {};
-      const formElement = ensureSafeComponent(ValidatingFormElement, this);
+      const formElement = ValidatingFormElement;
 
       await render(
         <template>

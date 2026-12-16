@@ -2,11 +2,23 @@
 
 const EmberApp = require('ember-cli/lib/broccoli/ember-app');
 const { maybeEmbroider } = require('@embroider/test-setup');
+const { Funnel } = require('broccoli-funnel');
 
 const bootstrapVersion = parseInt(process.env.BOOTSTRAPVERSION) || 5;
 
 module.exports = function (defaults) {
-  const trees = {};
+  const trees = {
+    // tests/ember-bootstrap links the tests of ember-bootstrap. Leave out the
+    // files that only the test setup of ember-bootstrap itself uses.
+    tests: new Funnel('tests', {
+      exclude: [
+        'ember-bootstrap/index.html',
+        'ember-bootstrap/styles.ts',
+        'ember-bootstrap/test-helper.gts',
+        'ember-bootstrap/tsconfig.json',
+      ],
+    }),
+  };
 
   const options = {
     'ember-cli-babel': {

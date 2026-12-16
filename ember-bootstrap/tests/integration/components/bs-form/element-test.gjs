@@ -30,7 +30,6 @@ import sinon from 'sinon';
 import { tracked } from '@glimmer/tracking';
 import Form from 'ember-bootstrap/components/bs-form';
 import FormElement from 'ember-bootstrap/components/bs-form/element';
-import { ensureSafeComponent } from '@embroider/util';
 import BsForm from 'ember-bootstrap/components/bs-form';
 import BsFormElement from 'ember-bootstrap/components/bs-form/element';
 import { fn } from '@ember/helper';
@@ -1021,7 +1020,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
     }
     const model = new Model();
 
-    const formElement = ensureSafeComponent(ValidatingFormElement, this);
+    const formElement = ValidatingFormElement;
     const setTargetValue = (el, event) => {
       el.setValue(event.target.value);
     };
@@ -1306,7 +1305,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
       // `You attempted to update showOwnValidation on ..., but it had already been used previously in the same computation.`
 
       const model = { name: null };
-      const formElement = ensureSafeComponent(ValidatingFormElement, this);
+      const formElement = ValidatingFormElement;
 
       await render(
         <template>
@@ -1588,7 +1587,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
       }
       const model = new Model();
 
-      const formElement = ensureSafeComponent(ValidatingFormElement, this);
+      const formElement = ValidatingFormElement;
 
       await render(
         <template>
@@ -1637,7 +1636,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
       }
       const model = new Model();
 
-      const formElement = ensureSafeComponent(ValidatingFormElement, this);
+      const formElement = ValidatingFormElement;
 
       await render(
         <template>

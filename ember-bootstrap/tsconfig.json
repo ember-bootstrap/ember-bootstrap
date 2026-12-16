@@ -18,6 +18,8 @@
       "*": ["types/*"]
     }
   },
+  // The tests are covered by tests/tsconfig.json.
+  "include": ["src/**/*", "types/**/*"],
   "glint": {
     "environment": ["ember-loose", "ember-template-imports"]
   }

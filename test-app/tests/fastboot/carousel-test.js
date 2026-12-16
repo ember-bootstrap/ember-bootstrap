@@ -1,6 +1,6 @@
 import { module } from 'qunit';
 import { setup, visit } from 'ember-cli-fastboot-testing/test-support';
-import { test } from '../helpers/bootstrap';
+import { test } from '../ember-bootstrap/helpers/bootstrap';
 
 module('FastBoot | carousel', function (hooks) {
   setup(hooks);

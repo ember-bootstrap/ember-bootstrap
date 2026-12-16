@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>ember-bootstrap Tests</title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <div id="qunit"></div>
+    <div id="qunit-fixture">
+      <div id="ember-testing-container">
+        <div id="ember-testing"></div>
+      </div>
+    </div>
+
+    <script src="/testem.js" integrity="" data-embroider-ignore></script>
+    <script type="module">
+      import "ember-testing";
+    </script>
+
+    <script type="module">
+      import { start } from "./test-helper.gts";
+      // Tests of the app tree re-exports (app-tree/) need an app with the
+      // classic resolver. They run in the apps in test-apps/ only.
+      import.meta.glob(
+        "./{acceptance,integration,unit}/**/*-test.{js,ts,gjs,gts}",
+        { eager: true },
+      );
+      start();
+    </script>
+  </body>
+</html>
