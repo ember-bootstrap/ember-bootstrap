@@ -1,4 +1,5 @@
 import Application from 'test-app/app';
+import Router from 'test-app/router';
 import config from 'test-app/config/environment';
 import * as QUnit from 'qunit';
 import { setApplication } from '@ember/test-helpers';
@@ -7,8 +8,18 @@ import { loadTests } from 'ember-qunit/test-loader';
 import { start, setupEmberOnerrorValidation } from 'ember-qunit';
 import setupSinon from 'ember-sinon-qunit';
 import { setRunOptions } from 'ember-a11y-testing/test-support';
+import {
+  mapAcceptanceRoutes,
+  registerAcceptanceFixtures,
+} from './fixtures/acceptance';
+import { configureTestEnvironment } from './helpers/test-environment';
 
-setApplication(Application.create(config.APP));
+configureTestEnvironment({ staticComponents: config.embroiderOptimized });
+
+Router.map(mapAcceptanceRoutes);
+const application = Application.create(config.APP);
+registerAcceptanceFixtures(application);
+setApplication(application);
 
 setup(QUnit.assert);
 setupEmberOnerrorValidation();
