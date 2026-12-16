@@ -112,7 +112,7 @@
     "edition": "octane"
   },
   "volta": {
-    "extends": "../package.json"
+    "extends": "../../package.json"
   },
   "dependencies": {
     "ember-template-imports": "^4.3.0"
