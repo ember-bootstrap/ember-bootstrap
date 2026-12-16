@@ -76,8 +76,7 @@ export function getDestinationElement(context) {
       if (isTesting() && typeof FastBoot === 'undefined') {
         let id;
         try {
-          id = importSync('@ember/test-helpers/dom/get-root-element').default()
-            .id;
+          id = importSync('@ember/test-helpers').getRootElement().id;
         } catch (ex) {
           // no op
         }
