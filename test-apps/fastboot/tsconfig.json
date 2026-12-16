@@ -1,0 +1,22 @@
+{
+  "extends": "@tsconfig/ember/tsconfig.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+
+    // The combination of `baseUrl` with `paths` allows Ember's classic package
+    // layout, which is not resolvable with the Node resolution algorithm, to
+    // work with TypeScript.
+    "baseUrl": ".",
+    "paths": {
+      "test-app-fastboot/": ["app"],
+      "test-app-fastboot/*": ["app/*"],
+      "*": ["types/*"]
+    }
+  },
+  // tests/helpers links the test helpers of ember-bootstrap, which
+  // type-checks them.
+  "exclude": ["tests/helpers/**", "dist/**", "node_modules/**"],
+  "glint": {
+    "environment": ["ember-loose", "ember-template-imports"]
+  }
+}

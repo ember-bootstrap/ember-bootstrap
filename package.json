@@ -10,12 +10,12 @@
     "build": "pnpm --filter ember-bootstrap build",
     "lint": "pnpm --recursive lint",
     "lint:fix": "pnpm --recursive lint:fix",
-    "test": "concurrently \"npm:test:*\"",
-    "test:ember": "pnpm --filter test-app test:ember",
+    "test": "pnpm test:addon && pnpm test:apps",
+    "test:addon": "pnpm --filter ember-bootstrap test",
+    "test:apps": "pnpm --filter \"./test-apps/*\" --workspace-concurrency=1 run test:ember",
     "release": "pnpm --filter ember-bootstrap release"
   },
   "devDependencies": {
-    "concurrently": "10.1.0",
     "husky": "9.1.7",
     "lint-staged": "16.4.0"
   },

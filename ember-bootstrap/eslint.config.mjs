@@ -17,6 +17,7 @@ import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
 import ember from 'eslint-plugin-ember/recommended';
 import n from 'eslint-plugin-n';
+import qunit from 'eslint-plugin-qunit';
 import globals from 'globals';
 import ts from 'typescript-eslint';
 
@@ -25,6 +26,8 @@ const esmParserOptions = {
   ecmaVersion: 'latest',
   requireConfigFile: false,
   babelOptions: {
+    // babel.config.cjs is for building the tests, not for linting.
+    configFile: false,
     plugins: [
       ['@babel/plugin-proposal-decorators', { decoratorsBeforeExport: true }],
     ],
@@ -42,7 +45,14 @@ export default ts.config(
    * https://eslint.org/docs/latest/use/configure/ignore
    */
   {
-    ignores: ['declarations/', 'dist/', 'node_modules/', 'coverage/', '!**/.*'],
+    ignores: [
+      'declarations/',
+      'dist/',
+      'dist-tests/',
+      'node_modules/',
+      'coverage/',
+      '!**/.*',
+    ],
   },
   /**
    * https://eslint.org/docs/latest/use/configure/configuration-files#configuring-linter-options
@@ -76,6 +86,15 @@ export default ts.config(
       },
     },
     extends: [...ts.configs.recommended, ember.configs.gts],
+  },
+  /**
+   * Tests
+   */
+  {
+    files: ['tests/**/*-test.{js,gjs,ts,gts}'],
+    plugins: {
+      qunit,
+    },
   },
   /**
    * CJS node files
@@ -153,6 +172,15 @@ export default ts.config(
     files: ['**/*.{gjs,gts}'],
     rules: {
       'ember/no-at-ember-render-modifiers': 'warn',
+    },
+  },
+  /**
+   * Tests may use the runloop.
+   */
+  {
+    files: ['tests/**/*.{js,gjs,ts,gts}'],
+    rules: {
+      'ember/no-runloop': 'off',
     },
   },
 );
