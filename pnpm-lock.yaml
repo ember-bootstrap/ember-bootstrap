@@ -295,8 +295,8 @@ importers:
         specifier: 7.29.20
         version: 7.29.20(@babel/core@7.29.20)
       '@embroider/addon-dev':
-        specifier: 8.6.0
-        version: 8.6.0(@glint/template@1.11.2)(rollup@4.71.1)
+        specifier: 8.6.1
+        version: 8.6.1(@glint/template@1.11.2)(rollup@4.71.1)
       '@embroider/macros':
         specifier: 1.21.4
         version: 1.21.4(@babel/core@7.29.20)(@glint/template@1.11.2)
@@ -416,8 +416,8 @@ importers:
         specifier: 5.8.1
         version: 5.8.1(@babel/core@7.29.20)
       '@embroider/addon-dev':
-        specifier: 8.6.0
-        version: 8.6.0(@glint/template@1.11.2)(rollup@4.71.1)
+        specifier: 8.6.1
+        version: 8.6.1(@glint/template@1.11.2)(rollup@4.71.1)
       '@embroider/macros':
         specifier: 1.21.4
         version: 1.21.4(@babel/core@7.29.20)(@glint/template@1.11.2)
@@ -1355,8 +1355,8 @@ packages:
   '@ember/test-waiters@4.1.2':
     resolution: {integrity: sha512-zJwFaHLHjJn6mKoXYVM1SEyMT+U1JpaaSKg3JBmxHJwiIoJRI5djJ/CE33Z7N09mk5JfXd2xdhbd9LBWdlvAzg==}
 
-  '@embroider/addon-dev@8.6.0':
-    resolution: {integrity: sha512-LNeF7iSVbxX7Cq3fJmi4QnwsEEnd1oEfzqCiBeNzPLHNN9jZa9jZE0OQev3kujC/cjyuL6nZq/QToSPIPk7kXg==}
+  '@embroider/addon-dev@8.6.1':
+    resolution: {integrity: sha512-hQBBbb6g+UoqRNPUgBTT3x0fJnoljWqxtNHn8ql7p4314fsO/NIIO7uJbfDoTeEEjWBRT7lwRwfYCmuyUV9vWA==}
     engines: {node: '>= 20.19.*'}
     hasBin: true
     peerDependencies:
@@ -1369,8 +1369,8 @@ packages:
     resolution: {integrity: sha512-vXjhIOtvrns9IBFlgEN1imSeXtuVIlLypaDexu7xzsvB4Ef6yruhH33DNd9OmO0nXIB4SbwdkIwEsLYnhrujqA==}
     engines: {node: 12.* || 14.* || >= 16}
 
-  '@embroider/core@4.6.10':
-    resolution: {integrity: sha512-brgR9HIswY924zzFpORWd+g97tk8XFvILd3pf0GniVMBmoblsPRvlGG2K+yDAHMQm3ike1alrhUQTwoWrx/+RA==}
+  '@embroider/core@4.6.11':
+    resolution: {integrity: sha512-jEbzgoeQUnf2f4jhCEVn6nX0fMBLp2yDfg09ejO7q8flWYlF8cEO97xfIbU9KMd80RKvvtuenxjQl7DDCHA46g==}
     engines: {node: '>= 20.19.*'}
 
   '@embroider/macros@1.16.13':
@@ -10659,9 +10659,9 @@ snapshots:
     dependencies:
       '@embroider/addon-shim': 1.11.0
 
-  '@embroider/addon-dev@8.6.0(@glint/template@1.11.2)(rollup@4.71.1)':
+  '@embroider/addon-dev@8.6.1(@glint/template@1.11.2)(rollup@4.71.1)':
     dependencies:
-      '@embroider/core': 4.6.10(@glint/template@1.11.2)
+      '@embroider/core': 4.6.11(@glint/template@1.11.2)
       '@rollup/pluginutils': 5.6.1(rollup@4.71.1)
       content-tag: 4.3.0
       execa: 5.1.1
@@ -10683,7 +10683,7 @@ snapshots:
 
   '@embroider/addon-shim@1.11.0': {}
 
-  '@embroider/core@4.6.10(@glint/template@1.11.2)':
+  '@embroider/core@4.6.11(@glint/template@1.11.2)':
     dependencies:
       '@babel/core': 7.29.20
       '@babel/parser': 7.29.20
