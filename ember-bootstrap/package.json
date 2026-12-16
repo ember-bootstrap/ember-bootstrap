@@ -88,7 +88,6 @@
     "@glint/template": "1.11.2",
     "@rollup/plugin-babel": "7.2.1",
     "@popperjs/core": "2.11.8",
-    "@release-it-plugins/lerna-changelog": "9.0.0",
     "@simple-dom/interface": "1.4.0",
     "@tsconfig/ember": "3.0.13",
     "@types/rsvp": "4.0.9",
@@ -105,7 +104,6 @@
     "globals": "15.15.0",
     "prettier": "3.6.2",
     "prettier-plugin-ember-template-tag": "2.1.0",
-    "release-it": "19.2.4",
     "rollup": "4.71.1",
     "typescript": "5.9.3",
     "typescript-eslint": "8.75.0"
@@ -165,21 +163,6 @@
       "bug": "Bug Fixes",
       "documentation": "Documentation",
       "internal": "Internal"
-    }
-  },
-  "release-it": {
-    "plugins": {
-      "@release-it-plugins/lerna-changelog": {
-        "infile": "./CHANGELOG.md",
-        "launchEditor": true
-      }
-    },
-    "git": {
-      "tagName": "v${version}"
-    },
-    "github": {
-      "release": true,
-      "tokenRef": "GITHUB_AUTH"
     }
   },
   "volta": {
