@@ -1,0 +1,18 @@
+*.hbs
+
+# unconventional js
+/blueprints/*/files/
+
+# compiled output
+/dist/
+
+# misc
+/coverage/
+!.*
+.*/
+/pnpm-lock.yaml
+ember-cli-update.json
+*.html
+
+# linked test helpers of ember-bootstrap, formatted there
+/tests/helpers/

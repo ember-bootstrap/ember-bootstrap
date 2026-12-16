@@ -1,6 +1,6 @@
 packages:
   - ember-bootstrap
-  - test-app
+  - test-apps/*
   - docs
 overrides:
   testem: 3.20.2
