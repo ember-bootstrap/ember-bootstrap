@@ -52,6 +52,35 @@ module.exports = function(defaults) {
     <pre class="highlight"><code>import 'bootstrap/dist/css/bootstrap.css';</code></pre>
   </p>
 
+  <h2 id="using-a-precompiled-theme">Using a precompiled theme</h2>
+
+  <p>
+    Choose a theme built for the Bootstrap major version configured in your app.
+    For example, for Bootstrap 5, install Bootswatch and use its Flatly CSS:
+  </p>
+
+  <pre class="highlight"><code>npm install --save-dev bootswatch@5</code></pre>
+
+  <p>
+    Replace the default Bootstrap CSS import rather than loading both
+    stylesheets. For classic apps, use this line in
+    <code>ember-cli-build.js</code>:
+  </p>
+
+  {{! prettier-ignore }}
+  <pre class="highlight"><code>app.import('node_modules/bootswatch/dist/flatly/bootstrap.css');</code></pre>
+
+  <p>
+    For Embroider apps, use this line in
+    <code>app/app.js</code>:
+  </p>
+
+  {{! prettier-ignore }}
+  <pre class="highlight"><code>import 'bootswatch/dist/flatly/bootstrap.css';</code></pre>
+
+  <p>No Bootstrap JavaScript import is needed. Ember Bootstrap still handles the
+    component behavior.</p>
+
   <h2>Using a CSS preprocessor</h2>
 
   <p>
