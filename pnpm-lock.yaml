@@ -298,8 +298,8 @@ importers:
         specifier: 7.29.20
         version: 7.29.20(@babel/core@7.29.20)
       '@embroider/addon-dev':
-        specifier: 8.6.1
-        version: 8.6.1(@glint/template@1.11.2)(rollup@4.71.1)
+        specifier: 8.7.0
+        version: 8.7.0(@glint/template@1.11.2)(rollup@4.71.1)
       '@embroider/macros':
         specifier: 1.21.4
         version: 1.21.4(@babel/core@7.29.20)(@glint/template@1.11.2)
@@ -413,8 +413,8 @@ importers:
         specifier: 5.8.1
         version: 5.8.1(@babel/core@7.29.20)
       '@embroider/addon-dev':
-        specifier: 8.6.1
-        version: 8.6.1(@glint/template@1.11.2)(rollup@4.71.1)
+        specifier: 8.7.0
+        version: 8.7.0(@glint/template@1.11.2)(rollup@4.71.1)
       '@embroider/macros':
         specifier: 1.21.4
         version: 1.21.4(@babel/core@7.29.20)(@glint/template@1.11.2)
@@ -1352,8 +1352,8 @@ packages:
   '@ember/test-waiters@4.1.2':
     resolution: {integrity: sha512-zJwFaHLHjJn6mKoXYVM1SEyMT+U1JpaaSKg3JBmxHJwiIoJRI5djJ/CE33Z7N09mk5JfXd2xdhbd9LBWdlvAzg==}
 
-  '@embroider/addon-dev@8.6.1':
-    resolution: {integrity: sha512-hQBBbb6g+UoqRNPUgBTT3x0fJnoljWqxtNHn8ql7p4314fsO/NIIO7uJbfDoTeEEjWBRT7lwRwfYCmuyUV9vWA==}
+  '@embroider/addon-dev@8.7.0':
+    resolution: {integrity: sha512-qSLkbl7ZKJKd+hVmJVCgEuoAh14vcFkOCqaoUrRBBbUZ7Xr7CdlJToNMWMhG/Rrzbw7JofElJ8k7Ajk9iAlfsQ==}
     engines: {node: '>= 20.19.*'}
     hasBin: true
     peerDependencies:
@@ -10161,7 +10161,7 @@ snapshots:
     dependencies:
       '@embroider/addon-shim': 1.11.0
 
-  '@embroider/addon-dev@8.6.1(@glint/template@1.11.2)(rollup@4.71.1)':
+  '@embroider/addon-dev@8.7.0(@glint/template@1.11.2)(rollup@4.71.1)':
     dependencies:
       '@embroider/core': 4.6.11(@glint/template@1.11.2)
       '@rollup/pluginutils': 5.6.1(rollup@4.71.1)
