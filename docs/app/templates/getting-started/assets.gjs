@@ -55,26 +55,12 @@ module.exports = function(defaults) {
   <h2 id="using-a-precompiled-theme">Using a precompiled theme</h2>
 
   <p>
-    Choose a theme built for the Bootstrap major version configured in your app.
-    For example, for Bootstrap 5, install Bootswatch and use its Flatly CSS:
-    {{! prettier-ignore }}
-    <pre class="highlight"><code>npm install --save-dev bootswatch@5</code></pre>
-  </p>
-
-  <p>
-    Replace the default Bootstrap CSS import rather than loading both
-    stylesheets. For classic apps, use this line in
-    <code>ember-cli-build.js</code>:
-
-    {{! prettier-ignore }}
-    <pre class="highlight"><code>app.import('node_modules/bootswatch/dist/flatly/bootstrap.css');</code></pre>
-  </p>
-
-  <p>
-    For Embroider apps, use this line in
-    <code>app/app.js</code>:
-    {{! prettier-ignore }}
-    <pre class="highlight"><code>import 'bootswatch/dist/flatly/bootstrap.css';</code></pre>
+    To use a different Bootstrap theme, install its package and update the CSS
+    import above to point to the theme’s stylesheet. For example, install
+    <code>bootswatch@5</code>
+    and use
+    <code>bootswatch/dist/flatly/bootstrap.css</code>
+    for Flatly with Bootstrap 5.
   </p>
 
   <h2>Using a CSS preprocessor</h2>
