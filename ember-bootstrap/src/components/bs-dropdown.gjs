@@ -7,7 +7,6 @@ import { next } from '@ember/runloop';
 import element_ from 'ember-element-helper/helpers/element';
 import { hash } from '@ember/helper';
 import bsDefault from '../helpers/bs-default.ts';
-import BsDropdownButton from './bs-dropdown/button.gjs';
 import BsDropdownToggle from './bs-dropdown/toggle.gjs';
 import BsDropdownMenu from './bs-dropdown/menu.gjs';
 import bsOnDocument from '../helpers/bs-on-document.ts';
@@ -32,7 +31,6 @@ const SUPPORTED_KEYCODES = [
 
   Use this component together with the yielded contextual components:
   * [Components.DropdownToggle](Components.DropdownToggle.html)
-  * [Components.DropdownButton](Components.DropdownButton.html)
   * [Components.DropdownMenu](Components.DropdownMenu.html)
     * [Components.DropdownMenuItem](Components.DropdownMenuItem.html)
     * [Components.DropdownMenuDivider](Components.DropdownMenuDivider.html)
@@ -67,36 +65,46 @@ const SUPPORTED_KEYCODES = [
   > For older Ember versions please use the legacy syntax with positional arguments:
   > `{{#ddm.link-to "bar" this.model}}Bar{{/ddm.link-to}}`
 
-  ### Button dropdowns
+  ### Toggle element
 
-  To use a button as the dropdown toggle element (see http://getbootstrap.com/components/#btn-dropdowns), use the
-  `Components.DropdownButton` component as the toggle:
+  The toggle renders a button with all the functionality of a [Components.Button](Components.Button.html)
+  (see https://getbootstrap.com/docs/5.3/components/dropdowns/#single-button). It supports its `type`, `size`,
+  `outline`, `active` and `block` arguments:
 
   ```hbs
   <BsDropdown as |dd|>
-    <dd.button>Dropdown <span class="caret"></span></dd.button>
+    <dd.toggle @type="primary">Dropdown <span class="caret"></span></dd.toggle>
     <dd.menu as |ddm|>
-      <ddm.item>
-        <ddm.linkTo @route="index">Something</ddm.linkTo>
-      </ddm.item>
-      <ddm.item>
-        <ddm.linkTo @route="index">Something different</ddm.linkTo>
-      </ddm.item>
+      ...
     </dd.menu>
   </BsDropdown>
   ```
 
-  It has all the functionality of a `Components.Button` with additional dropdown support.
+  If you need an anchor element as toggle instead, set `@htmlTag="a"`:
+
+  ```hbs
+  <BsDropdown as |dd|>
+    <dd.toggle @htmlTag="a">Dropdown <span class="caret"></span></dd.toggle>
+    <dd.menu as |ddm|>
+      ...
+    </dd.menu>
+  </BsDropdown>
+  ```
+
+  The anchor is styled as a button as well and supports the same arguments, matching Bootstrap's markup for dropdown
+  links. Use `@type="link"` to make it look like a link.
+
+  Within a [nav](Components.Nav.html) the toggle renders an anchor element with `nav-link` class by default.
 
   ### Split button dropdowns
 
   To have a regular button with a dropdown button as in http://getbootstrap.com/components/#btn-dropdowns-split, use a
-  `Components.Button` component and a `Components.DropdownButton`:
+  `Components.Button` component and the dropdown toggle:
 
   ```hbs
   <BsDropdown as |dd|>
     <BsButton>Dropdown</BsButton>
-    <dd.button>Dropdown <span class="caret"></span></dd.button>
+    <dd.toggle>Dropdown <span class="caret"></span></dd.toggle>
     <dd.menu as |ddm|>
       <ddm.item>
         <ddm.linkTo @route="index">Something</ddm.linkTo>
@@ -126,7 +134,7 @@ const SUPPORTED_KEYCODES = [
   ```hbs
   <BsDropdown @closeOnMenuClick={{false}} as |dd|>
     <BsButton>Dropdown</BsButton>
-    <dd.button>Dropdown <span class="caret"></span></dd.button>
+    <dd.toggle>Dropdown <span class="caret"></span></dd.toggle>
     <dd.menu as |ddm|>
       {{#each this.items as |item|}}
         <ddm.item>
@@ -438,14 +446,12 @@ export default class Dropdown extends Component {
       type === 'toggle' || type === 'menu',
     );
 
-    this[`${type}Element`] = null;
+    // A child may swap its element, e.g. the toggle switching between `<button>` and `<a>`. The new element may be
+    // registered before the old one is unregistered. Only clear the reference if it still points to this element.
+    if (this[`${type}Element`] === element) {
+      this[`${type}Element`] = null;
+    }
   }
-
-  /**
-   * @property buttonComponent
-   * @type {String}
-   * @private
-   */
 
   /**
    * @property toggleComponent
@@ -470,14 +476,6 @@ export default class Dropdown extends Component {
       >
         {{yield
           (hash
-            button=(component
-              (bsDefault @buttonComponent (component BsDropdownButton))
-              isOpen=this.isOpen
-              onClick=this.toggleDropdown
-              onKeyDown=this.handleKeyEvent
-              registerChildElement=this.registerChildElement
-              unregisterChildElement=this.unregisterChildElement
-            )
             toggle=(component
               (bsDefault @toggleComponent (component BsDropdownToggle))
               isOpen=this.isOpen
