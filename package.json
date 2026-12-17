@@ -5,22 +5,23 @@
     "url": "https://github.com/ember-bootstrap/ember-bootstrap"
   },
   "scripts": {
-    "docs:build": "pnpm --filter ember-bootstrap-docs docs:build",
-    "prepare": "husky && pnpm build",
     "build": "pnpm --filter ember-bootstrap build",
+    "docs:build": "pnpm --filter ember-bootstrap-docs docs:build",
     "lint": "pnpm --recursive lint",
     "lint:fix": "pnpm --recursive lint:fix",
+    "prepare": "husky && pnpm build",
+    "release": "pnpm --filter ember-bootstrap release",
     "test": "concurrently \"npm:test:*\"",
-    "test:ember": "pnpm --filter test-app test:ember",
-    "release": "pnpm --filter ember-bootstrap release"
+    "test:ember": "pnpm --filter test-app test:ember"
   },
   "devDependencies": {
     "concurrently": "10.1.0",
     "husky": "9.1.7",
-    "lint-staged": "16.4.0"
+    "lint-staged": "16.4.0",
+    "release-plan": "^0.20.1"
   },
+  "packageManager": "pnpm@10.34.10+sha512.d3f54fd81d194586d220d5aeb3989e627aa3cd0ad8a26162bae2a4a6e0a4178d5e99056d8d33f63034b0633da942c7f59f843baba3716a9837a826c9aaa01e4a",
   "volta": {
     "node": "22.24.0"
-  },
-  "packageManager": "pnpm@10.34.10+sha512.d3f54fd81d194586d220d5aeb3989e627aa3cd0ad8a26162bae2a4a6e0a4178d5e99056d8d33f63034b0633da942c7f59f843baba3716a9837a826c9aaa01e4a"
+  }
 }
