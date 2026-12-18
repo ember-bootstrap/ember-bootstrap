@@ -16,14 +16,14 @@ import { BsNavbar } from 'ember-bootstrap';
     <navbar.content class="justify-content-between">
       <navbar.nav as |nav|>
         <nav.item>
-          <nav.link-to @route="getting-started">
+          <nav.linkTo @route="getting-started">
             Getting Started
-          </nav.link-to>
+          </nav.linkTo>
         </nav.item>
         <nav.item>
-          <nav.link-to @route="demo">
+          <nav.linkTo @route="demo">
             Components
-          </nav.link-to>
+          </nav.linkTo>
         </nav.item>
         <nav.item>
           <a href="/api" class="nav-link">
@@ -31,9 +31,9 @@ import { BsNavbar } from 'ember-bootstrap';
           </a>
         </nav.item>
         <nav.item>
-          <nav.link-to @route="addons">
+          <nav.linkTo @route="addons">
             Addons
-          </nav.link-to>
+          </nav.linkTo>
         </nav.item>
       </navbar.nav>
       <navbar.nav as |nav|>

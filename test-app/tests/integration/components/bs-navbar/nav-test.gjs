@@ -66,7 +66,7 @@ module('Integration | Component | bs-navbar/nav', function (hooks) {
         <BsNavbar as |navbar|>
           <navbar.nav as |nav|>
             <nav.item>
-              <nav.link-to @route="index">Link</nav.link-to>
+              <nav.linkTo @route="index">Link</nav.linkTo>
             </nav.item>
           </navbar.nav>
         </BsNavbar>
@@ -83,7 +83,7 @@ module('Integration | Component | bs-navbar/nav', function (hooks) {
         <BsNavbar as |navbar|>
           <navbar.nav as |nav|>
             <nav.item>
-              <nav.link-to @route="acceptance.modal">Link</nav.link-to>
+              <nav.linkTo @route="acceptance.modal">Link</nav.linkTo>
             </nav.item>
           </navbar.nav>
         </BsNavbar>
