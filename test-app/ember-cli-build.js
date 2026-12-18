@@ -36,9 +36,6 @@ module.exports = function (defaults) {
 
   // import Bootstrap CSS
   app.import('node_modules/bootstrap/dist/css/bootstrap.css');
-  if (bootstrapVersion === 4) {
-    app.import('node_modules/ember-bootstrap/overwrites-for-bs4.css');
-  }
 
   /*
     This build file specifies the options for the test-app of this
