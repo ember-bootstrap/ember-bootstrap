@@ -44,6 +44,8 @@ This project follows [Semantic Versioning](http://semver.org/).
 
 See [CHANGELOG](CHANGELOG.md) for the list of all changes.
 
+Upgrading from v6? Follow the [upgrade guide](https://www.ember-bootstrap.com/getting-started/upgrade-to-v7) ([Markdown version](https://github.com/ember-bootstrap/ember-bootstrap/blob/master/UPGRADING.md)).
+
 If you want to keep up to date with ember-bootstrap, you may want to [follow me on Twitter](https://twitter.com/simonihmig).
 
 ## Author and collaborators
