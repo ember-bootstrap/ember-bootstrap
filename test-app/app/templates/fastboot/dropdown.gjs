@@ -10,11 +10,11 @@ export default RouteTemplate(
       </dd.toggle>
       <dd.menu as |menu|>
         <menu.item>
-          <menu.link-to @route="index">Home</menu.link-to>
+          <menu.linkTo @route="index">Home</menu.linkTo>
         </menu.item>
         <menu.divider />
         <menu.item>
-          <menu.link-to @route="fastboot.dropdown">Dropdowns</menu.link-to>
+          <menu.linkTo @route="fastboot.dropdown">Dropdowns</menu.linkTo>
         </menu.item>
         <menu.divider />
         <menu.item>

@@ -51,7 +51,7 @@ module('Integration | Component | bs-nav', function (hooks) {
       <template>
         <BsNav as |nav|>
           <nav.item>
-            <nav.link-to @route="application">Dummy</nav.link-to>
+            <nav.linkTo @route="application">Dummy</nav.linkTo>
           </nav.item>
           <nav.item>
             <nav.linkTo @route="application">Dummy</nav.linkTo>
@@ -59,9 +59,7 @@ module('Integration | Component | bs-nav', function (hooks) {
           <nav.dropdown as |dd|>
             <dd.toggle>Dropdown <span class="caret"></span></dd.toggle>
             <dd.menu as |ddm|>
-              <ddm.item><ddm.link-to
-                  @route="index"
-                >Home</ddm.link-to></ddm.item>
+              <ddm.item><ddm.linkTo @route="index">Home</ddm.linkTo></ddm.item>
             </dd.menu>
           </nav.dropdown>
         </BsNav>
@@ -96,7 +94,7 @@ module('Integration | Component | bs-nav', function (hooks) {
       <template>
         <BsNav as |nav|>
           <nav.item>
-            <nav.link-to @route="application">Dummy</nav.link-to>
+            <nav.linkTo @route="application">Dummy</nav.linkTo>
           </nav.item>
           <nav.item>
             <nav.linkTo @route="application">Dummy</nav.linkTo>
@@ -104,7 +102,7 @@ module('Integration | Component | bs-nav', function (hooks) {
           <nav.dropdown as |dd|>
             <dd.toggle>Dropdown <span class="caret"></span></dd.toggle>
             <dd.menu as |ddm|>
-              <ddm.item>{{#ddm.link-to "index"}}Home{{/ddm.link-to}}</ddm.item>
+              <ddm.item>{{#ddm.linkTo "index"}}Home{{/ddm.linkTo}}</ddm.item>
             </dd.menu>
           </nav.dropdown>
         </BsNav>

@@ -573,7 +573,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
           <dd.toggle>Dropdown</dd.toggle>
           <dd.menu as |menu|>
             <menu.item>
-              <menu.link-to @route="index">Home</menu.link-to>
+              <menu.linkTo @route="index">Home</menu.linkTo>
             </menu.item>
           </dd.menu>
         </BsDropdown>
@@ -602,7 +602,7 @@ module('Integration | Component | bs-dropdown', function (hooks) {
           <dd.toggle>Dropdown</dd.toggle>
           <dd.menu as |menu|>
             <menu.item>
-              <menu.link-to @route="index">Home</menu.link-to>
+              <menu.linkTo @route="index">Home</menu.linkTo>
             </menu.item>
           </dd.menu>
         </BsDropdown>
