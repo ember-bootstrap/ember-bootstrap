@@ -31,6 +31,7 @@ Router.map(function () {
   this.route('getting-started', function () {
     this.route('setup');
     this.route('assets');
+    this.route('upgrade-to-v7');
   });
   this.route('addons');
   this.route('license');
