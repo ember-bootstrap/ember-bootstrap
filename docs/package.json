@@ -20,7 +20,7 @@
     "test:ember": "ember test"
   },
   "devDependencies": {
-    "@babel/core": "7.29.20",
+    "@babel/core": "7.29.21",
     "@babel/eslint-parser": "7.29.20",
     "@babel/plugin-proposal-decorators": "7.29.17",
     "@ember/optional-features": "3.0.0",
