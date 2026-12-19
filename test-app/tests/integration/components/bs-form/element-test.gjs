@@ -6,6 +6,7 @@ import {
   blur,
   click,
   fillIn,
+  findAll,
   focus,
   render,
   settled,
@@ -798,11 +799,13 @@ module('Integration | Component | bs-form/element', function (hooks) {
             @controlType="radio"
             @formLayout="horizontal"
             @options={{simpleOptions}}
+            @property="choice"
           />
         </template>,
       );
 
       assert.dom('input[type=radio]').exists({ count: 2 });
+      assert.dom('input[type=radio][name="choice"]').exists({ count: 2 });
       assert.dom('label').exists({ count: 2 });
 
       assert.dom(this.element.querySelectorAll('label')[0]).hasText('foo');
@@ -823,6 +826,27 @@ module('Integration | Component | bs-form/element', function (hooks) {
             .querySelectorAll('input[type=radio]')[1]
             .getAttribute('id'),
         );
+    });
+
+    test('required radio options validate as a group', async function (assert) {
+      await render(
+        <template>
+          <BsFormElement
+            @controlType="radio"
+            @options={{simpleOptions}}
+            @property="choice"
+            @required={{true}}
+          />
+        </template>,
+      );
+
+      const [first, second] = findAll('input[type=radio]');
+      assert.false(first.checkValidity(), 'the group requires a selection');
+      await click(first);
+      assert.true(
+        second.checkValidity(),
+        'selecting an option validates the group',
+      );
     });
 
     test('it renders hash options', async function (assert) {

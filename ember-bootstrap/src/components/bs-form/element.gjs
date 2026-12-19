@@ -929,6 +929,7 @@ export default class FormElement extends Component {
             (bsDefault @controlComponent this.controlComponent)
             value=this.value
             id=this.formElementId
+            name=(bsDefault @property this.formElementId)
             type=this.controlType
             label=@label
             disabled=this.args._disabled
