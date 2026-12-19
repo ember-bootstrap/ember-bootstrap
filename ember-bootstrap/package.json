@@ -74,10 +74,10 @@
     "tracked-toolbox": "^2.0.0"
   },
   "devDependencies": {
-    "@babel/core": "7.29.21",
-    "@babel/eslint-parser": "7.29.20",
-    "@babel/plugin-proposal-decorators": "7.29.17",
-    "@babel/plugin-transform-typescript": "7.29.20",
+    "@babel/core": "8.1.9",
+    "@babel/eslint-parser": "8.1.8",
+    "@babel/plugin-proposal-decorators": "8.1.7",
+    "@babel/plugin-transform-typescript": "8.1.8",
     "@embroider/addon-dev": "8.7.0",
     "@embroider/macros": "1.21.4",
     "@eslint/js": "9.39.5",
