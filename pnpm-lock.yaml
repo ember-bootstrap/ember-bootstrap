@@ -21,7 +21,7 @@ importers:
         specifier: 16.4.0
         version: 16.4.0
       release-plan:
-        specifier: ^0.20.1
+        specifier: 0.20.1
         version: 0.20.1
 
   docs:
