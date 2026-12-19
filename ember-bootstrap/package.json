@@ -74,7 +74,7 @@
     "tracked-toolbox": "^2.0.0"
   },
   "devDependencies": {
-    "@babel/core": "7.29.20",
+    "@babel/core": "7.29.21",
     "@babel/eslint-parser": "7.29.20",
     "@babel/plugin-proposal-decorators": "7.29.17",
     "@babel/plugin-transform-typescript": "7.29.20",
