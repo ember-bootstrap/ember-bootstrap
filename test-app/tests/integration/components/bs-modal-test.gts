@@ -508,6 +508,74 @@ module('Integration | Component | bs-modal', function (hooks) {
         await settled();
         assert.dom('.modal').doesNotExist();
       });
+
+      module('transition durations', function (hooks) {
+        // Without CSS transitions (on the modal and its children, whose
+        // `transitionend` events bubble up) the component can only continue
+        // after the configured duration.
+        // A constructed stylesheet is used because the test page's
+        // Content-Security-Policy blocks inline <style> elements.
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(
+          '.modal, .modal *, .modal-backdrop { transition: none !important; }',
+        );
+
+        hooks.beforeEach(function () {
+          document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+        });
+
+        hooks.afterEach(function () {
+          document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
+            (s) => s !== sheet,
+          );
+        });
+
+        test('it waits for @transitionDuration before calling onShown', async function (assert) {
+          const onShown = sinon.spy();
+          const start = performance.now();
+
+          await render(
+            <template>
+              <BsModal
+                @backdrop={{false}}
+                @transitionDuration={{600}}
+                @onShown={{onShown}}
+              >
+                Hello world!
+              </BsModal>
+            </template>,
+          );
+
+          assert.ok(onShown.calledOnce, 'onShown has been called');
+          assert.ok(
+            performance.now() - start >= 550,
+            'onShown waited for the configured @transitionDuration',
+          );
+        });
+
+        test('it waits for @backdropTransitionDuration when showing the backdrop', async function (assert) {
+          const onShown = sinon.spy();
+          const start = performance.now();
+
+          await render(
+            <template>
+              <BsModal
+                @transitionDuration={{0}}
+                @backdropTransitionDuration={{600}}
+                @onShown={{onShown}}
+              >
+                Hello world!
+              </BsModal>
+            </template>,
+          );
+
+          assert.ok(onShown.calledOnce, 'onShown has been called');
+          assert.ok(
+            performance.now() - start >= 550,
+            'the modal waited for the configured @backdropTransitionDuration',
+          );
+        });
+      });
     },
   );
 
