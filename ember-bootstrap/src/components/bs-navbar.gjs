@@ -6,6 +6,8 @@ import { assert } from '@ember/debug';
 import { isBlank } from '@ember/utils';
 import { hash } from '@ember/helper';
 import bsDefault from '../helpers/bs-default.ts';
+import BsDropdown from './bs-dropdown.gjs';
+import BsDropdownMenu from './bs-dropdown/menu.gjs';
 import BsNavbarToggle from './bs-navbar/toggle.gjs';
 import BsNavbarContent from './bs-navbar/content.gjs';
 import BsNavbarNav from './bs-navbar/nav.js';
@@ -51,8 +53,8 @@ import { macroCondition } from '@embroider/macros';
   ### Responsive Design
 
   For the mobile breakpoint the Bootstrap styles will hide the navbar content (`{{navbar.content}}`). Clicking on the
-  navbar toggle button (`{{navbar.toggle}}`) will expand the menu. By default, all nav links (`<nav.linkTo @route="...">`) are already
-  wired up to call the navbar's `collapse` action, so clicking any of them will collapse the navbar. To selectively
+  navbar toggle button (`{{navbar.toggle}}`) will expand the menu. By default, nav links (`<nav.linkTo>`) and dropdown menu links
+  (`<menu.linkTo>`) are wired up to call the navbar's `collapse` action, so clicking any of them will collapse the navbar. To selectively
   prevent that, you can set its `collapseNavbar` property to false:
 
   ```hbs
@@ -355,6 +357,17 @@ export default class Navbar extends Component {
         )
         nav=(component
           (bsDefault @navComponent (component BsNavbarNav))
+          dropdownComponent=(component
+            BsDropdown
+            menuComponent=(component
+              BsDropdownMenu
+              linkToComponent=(component
+                BsNavbarLinkTo
+                onCollapse=this.collapse
+                attrClassInternal='dropdown-item'
+              )
+            )
+          )
           linkToComponent=(component
             BsNavbarLinkTo onCollapse=this.collapse attrClassInternal='nav-link'
           )

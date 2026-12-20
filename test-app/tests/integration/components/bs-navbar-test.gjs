@@ -568,6 +568,49 @@ module('Integration | Component | bs-navbar', function (hooks) {
     assert.ok(collapseAction.calledOnce, 'onCollapse action has been called');
   });
 
+  test('navbar dropdown links respect @collapseNavbar', async function (assert) {
+    const onCollapse = sinon.spy();
+    this.owner.setupRouter();
+
+    await render(
+      <template>
+        <BsNavbar @collapsed={{false}} @onCollapse={{onCollapse}} as |navbar|>
+          <navbar.content>
+            <navbar.nav as |nav|>
+              <nav.dropdown as |dropdown|>
+                <dropdown.toggle>Pages</dropdown.toggle>
+                <dropdown.menu as |menu|>
+                  <menu.linkTo
+                    @route="index"
+                    @collapseNavbar={{false}}
+                    id="stay"
+                  >Stay open</menu.linkTo>
+                  <menu.linkTo @route="index" id="home">Home</menu.linkTo>
+                </dropdown.menu>
+              </nav.dropdown>
+            </navbar.nav>
+          </navbar.content>
+        </BsNavbar>
+      </template>,
+    );
+
+    await click('.dropdown-toggle');
+    assert.dom('#home').hasClass('dropdown-item');
+    assert.dom('#home').doesNotHaveClass('nav-link');
+    await click('#stay');
+    assert.ok(
+      onCollapse.notCalled,
+      'the link can opt out of collapsing the navbar',
+    );
+
+    await click('.dropdown-toggle');
+    await click('#home');
+    assert.ok(
+      onCollapse.calledOnce,
+      'a dropdown link collapses the navbar by default',
+    );
+  });
+
   test('it passes accessibility checks', async function (assert) {
     this.owner.setupRouter();
 
