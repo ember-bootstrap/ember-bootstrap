@@ -2,6 +2,7 @@ import { module, skip } from 'qunit';
 import {
   click,
   getContext,
+  isSettled,
   render,
   settled,
   triggerEvent,
@@ -183,7 +184,16 @@ module('Integration | Component | bs-carousel', function (hooks) {
         </BsCarousel>
       </template>,
     );
+    await waitFor('.carousel-item.active');
+    assert.true(
+      isSettled(),
+      'waiting for the first slide does not block test helpers',
+    );
     await waitTransitionTime();
+    assert.true(
+      isSettled(),
+      'waiting for the next slide does not block test helpers',
+    );
     assert.notOk(getActivatedSlide(1), 'autoPlay has correct behavior');
     assert.ok(getActivatedSlide(2), 'autoPlay has correct behavior');
     state.stopCarousel();

@@ -6,7 +6,7 @@ import CarouselSlide, {
 } from './bs-carousel/slide.gts';
 import Component from '@glimmer/component';
 import { schedule } from '@ember/runloop';
-import { task, timeout } from 'ember-concurrency';
+import { rawTimeout, task, timeout } from 'ember-concurrency';
 import { tracked } from '@glimmer/tracking';
 import type { ComponentLike } from '@glint/template';
 import { on } from '@ember/modifier';
@@ -518,7 +518,8 @@ export default class Carousel extends Component<CarouselSignature> {
    */
   cycle = task({ restartable: true }, async () => {
     await this.transitioner.perform();
-    await timeout(this.interval);
+    // Test helpers should wait for the transition, but not the recurring autoplay timer.
+    await rawTimeout(this.interval);
     this.toAppropriateSlide();
   });
 
@@ -554,7 +555,7 @@ export default class Carousel extends Component<CarouselSignature> {
     if (this.shouldRunAutomatically === false) {
       return;
     }
-    await timeout(this.interval);
+    await rawTimeout(this.interval);
     this.toAppropriateSlide();
   });
 
