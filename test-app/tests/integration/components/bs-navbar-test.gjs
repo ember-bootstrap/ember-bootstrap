@@ -594,10 +594,11 @@ module('Integration | Component | bs-navbar', function (hooks) {
       </template>,
     );
 
+    assert.dom('li.dropdown').hasClass('nav-item');
     await click('.dropdown-toggle');
-    assert.dom('#home').hasClass('dropdown-item');
-    assert.dom('#home').doesNotHaveClass('nav-link');
-    await click('#stay');
+    assert.dom('a#home').hasClass('dropdown-item');
+    assert.dom('a#home').doesNotHaveClass('nav-link');
+    await click('a#stay');
     assert.ok(
       onCollapse.notCalled,
       'the link can opt out of collapsing the navbar',
@@ -605,7 +606,7 @@ module('Integration | Component | bs-navbar', function (hooks) {
     assert.dom('.navbar-collapse').hasClass('show');
 
     await click('.dropdown-toggle');
-    await click('#home');
+    await click('a#home');
     assert.ok(
       onCollapse.calledOnce,
       'a dropdown link collapses the navbar by default',
