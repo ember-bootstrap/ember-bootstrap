@@ -18,7 +18,7 @@ module('Integration | Component | bs-nav/link-to', function (hooks) {
         <template>
           <BsNav as |nav|>
             <nav.item>
-              <nav.link-to @route="index">Link</nav.link-to>
+              <nav.linkTo @route="index">Link</nav.linkTo>
             </nav.item>
           </BsNav>
         </template>,
@@ -34,11 +34,11 @@ module('Integration | Component | bs-nav/link-to', function (hooks) {
         <template>
           <BsNav as |nav|>
             <nav.item>
-              <nav.link-to
+              <nav.linkTo
                 @route="acceptance.link"
                 @model="1"
                 @query={{hash foo="bar"}}
-              >Link</nav.link-to>
+              >Link</nav.linkTo>
             </nav.item>
           </BsNav>
         </template>,
@@ -53,7 +53,7 @@ module('Integration | Component | bs-nav/link-to', function (hooks) {
         <template>
           <BsNav as |nav|>
             <nav.item>
-              <nav.link-to @route="index">Link</nav.link-to>
+              <nav.linkTo @route="index">Link</nav.linkTo>
             </nav.item>
           </BsNav>
         </template>,
@@ -67,7 +67,7 @@ module('Integration | Component | bs-nav/link-to', function (hooks) {
         <template>
           <BsNav as |nav|>
             <nav.item>
-              <nav.link-to @route="index" @disabled={{true}}>Link</nav.link-to>
+              <nav.linkTo @route="index" @disabled={{true}}>Link</nav.linkTo>
             </nav.item>
           </BsNav>
         </template>,

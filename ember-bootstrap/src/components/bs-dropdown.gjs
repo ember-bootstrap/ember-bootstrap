@@ -60,11 +60,6 @@ const SUPPORTED_KEYCODES = [
   contextual component rather than a standalone dropdown to ensure the correct styling
   regardless of your Bootstrap version.
 
-  > Note: the use of angle brackets `<ddm.linkTo>` as shown above is only supported for Ember >= 3.10, as it relies on its
-  > Ember's native implementation of the [`LinkComponent`](https://api.emberjs.com/ember/3.12/classes/Ember.Templates.helpers/methods/link-to?anchor=link-to).
-  > For older Ember versions please use the legacy syntax with positional arguments:
-  > `{{#ddm.link-to "bar" this.model}}Bar{{/ddm.link-to}}`
-
   ### Toggle element
 
   The toggle renders a button with all the functionality of a [Components.Button](Components.Button.html)
@@ -173,7 +168,7 @@ const SUPPORTED_KEYCODES = [
   If you use the [dropdown divider](Components.DropdownMenuDivider), you don't have to worry
   about differences in the markup between versions.
 
-  Be sure to use the [dropdown menu link-to](Component.DropdownMenuLinkTo), for in-application
+  Be sure to use the [dropdown menu `linkTo`](Component.DropdownMenuLinkTo), for in-application
   links as dropdown menu items. This is essential for proper styling regardless of Bootstrap
   version and will also provide automatic `active` highlighting on dropdown menu items. If you
   wish to have a dropdown menu item refer to an external link, be sure to apply the `dropdown-item`

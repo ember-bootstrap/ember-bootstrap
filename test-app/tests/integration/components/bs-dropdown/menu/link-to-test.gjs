@@ -19,7 +19,7 @@ module('Integration | Component | bs-dropdown/menu/link-to', function (hooks) {
         <BsDropdown as |dd|>
           <dd.toggle>Dropdown</dd.toggle>
           <dd.menu as |menu|>
-            <menu.item><menu.link-to @route="index">template block text</menu.link-to></menu.item>
+            <menu.item><menu.linkTo @route="index">template block text</menu.linkTo></menu.item>
           </dd.menu>
         </BsDropdown>
       </template>,
@@ -42,9 +42,9 @@ module('Integration | Component | bs-dropdown/menu/link-to', function (hooks) {
           <BsDropdown as |dd|>
             <dd.toggle>Dropdown</dd.toggle>
             <dd.menu as |menu|>
-              <menu.item><menu.link-to
+              <menu.item><menu.linkTo
                   @route="index"
-                >Link</menu.link-to></menu.item>
+                >Link</menu.linkTo></menu.item>
             </dd.menu>
           </BsDropdown>
         </template>,
@@ -62,11 +62,11 @@ module('Integration | Component | bs-dropdown/menu/link-to', function (hooks) {
           <BsDropdown as |dd|>
             <dd.toggle>Dropdown</dd.toggle>
             <dd.menu as |menu|>
-              <menu.item><menu.link-to
+              <menu.item><menu.linkTo
                   @route="acceptance.link"
                   @model="1"
                   @query={{hash foo="bar"}}
-                >Link</menu.link-to></menu.item>
+                >Link</menu.linkTo></menu.item>
             </dd.menu>
           </BsDropdown>
         </template>,
@@ -83,10 +83,10 @@ module('Integration | Component | bs-dropdown/menu/link-to', function (hooks) {
           <BsDropdown as |dd|>
             <dd.toggle>Dropdown</dd.toggle>
             <dd.menu as |menu|>
-              <menu.item><menu.link-to
+              <menu.item><menu.linkTo
                   @route="index"
                   @disabled={{true}}
-                >Link</menu.link-to></menu.item>
+                >Link</menu.linkTo></menu.item>
             </dd.menu>
           </BsDropdown>
         </template>,

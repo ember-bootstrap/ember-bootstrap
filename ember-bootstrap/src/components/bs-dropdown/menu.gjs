@@ -195,10 +195,6 @@ export default class DropdownMenu extends Component {
           {{yield
             (hash
               item=(bsDefault @itemComponent (component BsDropdownMenuItem))
-              link-to=(bsDefault
-                @linkToComponent
-                (component BsLinkTo attrClassInternal='dropdown-item')
-              )
               linkTo=(bsDefault
                 @linkToComponent
                 (component BsLinkTo attrClassInternal='dropdown-item')
@@ -224,10 +220,6 @@ export default class DropdownMenu extends Component {
             {{yield
               (hash
                 item=(bsDefault @itemComponent (component BsDropdownMenuItem))
-                link-to=(bsDefault
-                  @linkToComponent
-                  (component BsLinkTo attrClassInternal='dropdown-item')
-                )
                 linkTo=(bsDefault
                   @linkToComponent
                   (component BsLinkTo attrClassInternal='dropdown-item')
