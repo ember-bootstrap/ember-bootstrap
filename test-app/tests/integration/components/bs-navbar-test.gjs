@@ -602,6 +602,7 @@ module('Integration | Component | bs-navbar', function (hooks) {
       onCollapse.notCalled,
       'the link can opt out of collapsing the navbar',
     );
+    assert.dom('.navbar-collapse').hasClass('show');
 
     await click('.dropdown-toggle');
     await click('#home');
@@ -609,6 +610,7 @@ module('Integration | Component | bs-navbar', function (hooks) {
       onCollapse.calledOnce,
       'a dropdown link collapses the navbar by default',
     );
+    assert.dom('.navbar-collapse').doesNotHaveClass('show');
   });
 
   test('it passes accessibility checks', async function (assert) {
