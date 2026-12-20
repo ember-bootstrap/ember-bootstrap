@@ -235,6 +235,29 @@ module('Integration | Component | bs-tab', function (hooks) {
     assertActiveTab.call(this, assert, 1, true);
   });
 
+  test('selecting tabs does not change the URL hash', async function (assert) {
+    await render(
+      <template>
+        <BsTab @fade={{false}} as |tab|>
+          <tab.pane @title="Tab 1">First</tab.pane>
+          <tab.pane @title="Tab 2">Second</tab.pane>
+          <tab.pane @title="Tab 3" @groupTitle="More">Third</tab.pane>
+        </BsTab>
+      </template>,
+    );
+
+    const hashBefore = window.location.hash;
+
+    await click('ul.nav li:nth-child(2) a');
+    assert.dom('.tab-pane.active').hasText('Second');
+    assert.strictEqual(window.location.hash, hashBefore);
+
+    await click('ul.nav .dropdown-toggle');
+    await click('.dropdown-item');
+    assert.dom('.tab-pane.active').hasText('Third');
+    assert.strictEqual(window.location.hash, hashBefore);
+  });
+
   test('tab navigation is groupable', async function (assert) {
     await render(
       <template>
