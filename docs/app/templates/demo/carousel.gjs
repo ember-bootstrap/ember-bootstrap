@@ -170,14 +170,12 @@ export default class CarouselTemplate extends Component {
       />
     </div>
     <h2>
-      Customizable controls
+      Screen reader labels for carousel controls
     </h2>
     <div class="bs-example">
-      <!-- BEGIN-SNIPPET carousel-custom-icons -->
+      <!-- BEGIN-SNIPPET carousel-control-labels -->
       <BsCarousel
-        @nextControlIcon="glyphicon glyphicon-chevron-right"
         @nextControlLabel="Suivant"
-        @prevControlIcon="glyphicon glyphicon-chevron-left"
         @prevControlLabel="Précédent"
         as |car|
       >
@@ -203,7 +201,7 @@ export default class CarouselTemplate extends Component {
       <!-- END-SNIPPET -->
     </div>
     <div class="highlight">
-      <CodeSnippet @name="carousel-custom-icons.gjs" />
+      <CodeSnippet @name="carousel-control-labels.gjs" />
     </div>
     <h2>
       Captions
