@@ -71,7 +71,7 @@
     "eslint-plugin-ember": "13.11.13",
     "eslint-plugin-n": "17.24.0",
     "eslint-plugin-qunit": "8.2.6",
-    "execa": "5.1.1",
+    "execa": "10.2.1",
     "globals": "15.15.0",
     "gulp": "4.0.2",
     "gulp-connect": "5.7.0",
