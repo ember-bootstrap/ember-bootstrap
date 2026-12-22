@@ -62,7 +62,7 @@
     "ember-qunit": "9.3.0",
     "ember-resolver": "13.3.0",
     "ember-sinon-qunit": "7.5.0",
-    "ember-source": "6.12.1",
+    "ember-source": "7.5.0",
     "ember-template-imports": "4.4.0",
     "ember-template-lint": "7.9.4",
     "ember-template-lint-plugin-prettier": "5.0.0",
