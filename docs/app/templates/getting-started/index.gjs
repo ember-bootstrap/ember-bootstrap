@@ -55,5 +55,25 @@ import { LinkTo } from '@ember/routing';
         </div>
       </div>
     </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <h3 class="card-title">Upgrading to v7</h3>
+          <p class="card-text">
+            Coming from Ember Bootstrap v6? Follow the step-by-step guide to the
+            changes your app needs for v7.
+          </p>
+        </div>
+        <div class="card-footer">
+          <LinkTo
+            @route="getting-started.upgrade-to-v7"
+            class="btn btn-primary"
+          >
+            Upgrade guide
+          </LinkTo>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
