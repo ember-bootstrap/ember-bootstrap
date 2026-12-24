@@ -84,7 +84,9 @@ module('Integration | Component | bs-modal', function (hooks) {
 
   test('clicking ok button closes modal when autoClose=true with custom component hierarchy', async function (assert) {
     const testComponent: TemplateOnlyComponent<{ Blocks: { default: [] } }> =
-      <template>{{! template-lint-disable no-yield-only }}{{yield}}</template>;
+      <template>
+        {{! template-lint-disable no-yield-only }}{{yield}}
+      </template>;
 
     await render(
       <template>
