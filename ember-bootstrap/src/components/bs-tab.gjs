@@ -277,6 +277,12 @@ export default class Tab extends Component {
   }
 
   @action
+  handleTabClick(id, event) {
+    event.preventDefault();
+    this.select(id, event);
+  }
+
+  @action
   select(id) {
     let previous = this.activeId;
     if (this.args.onChange?.(id, previous) !== false) {
@@ -344,7 +350,7 @@ export default class Tab extends Component {
                           role='tab'
                           class='dropdown-item
                             {{if (bsEq this.activeId subItem.id) "active"}}'
-                          {{on 'click' (fn this.select subItem.id)}}
+                          {{on 'click' (fn this.handleTabClick subItem.id)}}
                         >
                           {{subItem.title}}
                         </a>
@@ -367,7 +373,7 @@ export default class Tab extends Component {
                       'true'
                       'false'
                     }}
-                    {{on 'click' (fn this.select item.id)}}
+                    {{on 'click' (fn this.handleTabClick item.id)}}
                   >
                     {{item.title}}
                   </a>
