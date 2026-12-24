@@ -262,14 +262,6 @@ export default class Carousel extends Component<CarouselSignature> {
   isMouseHovering = false;
 
   /**
-   * The class name to append to the next control link element.
-   *
-   * @property nextControlClassName
-   * @type string
-   * @private
-   */
-
-  /**
    * Bootstrap style to indicate the next/previous slide.
    *
    * @property orderClassName
@@ -289,14 +281,6 @@ export default class Carousel extends Component<CarouselSignature> {
    */
   @tracked
   presentationState: PresentationState | null = null;
-
-  /**
-   * The class name to append to the previous control link element.
-   *
-   * @property prevControlClassName
-   * @type string
-   * @private
-   */
 
   /**
    * @private
@@ -393,15 +377,6 @@ export default class Carousel extends Component<CarouselSignature> {
   }
 
   /**
-   * The next control icon to be displayed.
-   *
-   * @default null
-   * @property nextControlIcon
-   * @type string
-   * @public
-   */
-
-  /**
    * Label for screen readers, defaults to 'Next'.
    *
    * @default 'Next'
@@ -425,15 +400,6 @@ export default class Carousel extends Component<CarouselSignature> {
   get pauseOnMouseEnter() {
     return this.args.pauseOnMouseEnter ?? true;
   }
-
-  /**
-   * The previous control icon to be displayed.
-   *
-   * @default null
-   * @property prevControlIcon
-   * @type string
-   * @public
-   */
 
   /**
    * Label for screen readers, defaults to 'Previous'.
