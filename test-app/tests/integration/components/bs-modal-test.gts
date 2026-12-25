@@ -334,6 +334,33 @@ module('Integration | Component | bs-modal', function (hooks) {
     assert.dom('.modal').isVisible('Modal is visible again');
   });
 
+  test('it can reopen after being dismissed by setting `open` to true again', async function (assert) {
+    class State {
+      @tracked open = false;
+    }
+
+    const state = new State();
+
+    await render(
+      <template>
+        <BsModal @open={{state.open}}>Hello world!</BsModal>
+      </template>,
+    );
+
+    state.open = true;
+    await settled();
+    assert.dom('.modal').isVisible('Modal is visible');
+
+    await click('.modal');
+    assert.dom('.modal').doesNotExist('Modal is hidden');
+    assert.true(state.open, '`open` is still true');
+
+    // same value, but assigning a tracked property still notifies the modal
+    state.open = true;
+    await settled();
+    assert.dom('.modal').isVisible('Modal is visible again');
+  });
+
   test('it can reopen after closing by setting the `open` state to false', async function (assert) {
     class State {
       @tracked open = false;
