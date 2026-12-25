@@ -1,4 +1,4 @@
-import { isBlank } from '@ember/utils';
+import isBlank from './is-blank.ts';
 import { assert } from '@ember/debug';
 
 export default function sizeClass(prefix, size) {

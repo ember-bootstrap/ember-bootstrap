@@ -1,6 +1,6 @@
 import { helper } from '@ember/component/helper';
 import { assert } from '@ember/debug';
-import { isBlank } from '@ember/utils';
+import isBlank from '../utils/is-blank.ts';
 
 export default helper(function bsFormHorizInputClass(
   [horizontalLabelGridClass] /*, named*/,

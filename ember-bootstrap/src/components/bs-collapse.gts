@@ -1,6 +1,5 @@
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
-import { isNone } from '@ember/utils';
 import { next } from '@ember/runloop';
 import transitionEnd from '../utils/transition-end.ts';
 import arg from '../utils/decorators/arg.ts';
@@ -125,7 +124,7 @@ export default class Collapse extends Component<BsCollapseSignature> {
    * Calculates a hash for style attribute.
    */
   get cssStyle() {
-    if (isNone(this.collapseSize)) {
+    if (this.collapseSize === null || this.collapseSize === undefined) {
       return {};
     }
 

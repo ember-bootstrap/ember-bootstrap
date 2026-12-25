@@ -1,5 +1,5 @@
 import { run } from '@ember/runloop';
-import { A, isArray } from '@ember/array';
+import { isArray } from '@ember/array';
 import { module } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import {
@@ -207,7 +207,6 @@ module('Integration | Component | bs-form/element', function (hooks) {
     if (!isArray(values)) {
       values = [values];
     }
-    values = A(values);
 
     class Model {
       @tracked prop;
@@ -1222,7 +1221,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
 
   testRequiringFocus('shows validation errors', async function (assert) {
     class State {
-      @tracked errors = A(['Invalid']);
+      @tracked errors = ['Invalid'];
     }
     const state = new State();
     class Model {
@@ -1259,7 +1258,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
       .hasText('Invalid');
 
     run(() => {
-      state.errors = A();
+      state.errors = [];
     });
     assert
       .dom(formFeedbackElement())
@@ -1271,7 +1270,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
 
   testRequiringFocus('shows validation warnings', async function (assert) {
     class State {
-      @tracked warnings = A(['Insecure']);
+      @tracked warnings = ['Insecure'];
     }
     const state = new State();
     class Model {
@@ -1308,7 +1307,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
       .hasText('Insecure');
 
     run(() => {
-      state.warnings = A();
+      state.warnings = [];
     });
     assert
       .dom(formFeedbackElement())
@@ -1444,7 +1443,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
     'shows validation errors in preference to custom warning',
     async function (assert) {
       class State {
-        @tracked errors = A(['Invalid']);
+        @tracked errors = ['Invalid'];
         @tracked warning = 'some warning';
       }
       const state = new State();
@@ -1498,7 +1497,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
         .hasText('Invalid', 'Validation error is shown');
 
       run(() => {
-        state.errors = A();
+        state.errors = [];
       });
       assert
         .dom(formFeedbackElement())
@@ -1518,7 +1517,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
   testRequiringFocus(
     'events enabling validation rendering are configurable per `showValidationOn` (array)',
     async function (assert) {
-      const errors = A(['Invalid']);
+      const errors = ['Invalid'];
       class Model {
         @tracked name = null;
       }
@@ -1563,7 +1562,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
   testRequiringFocus(
     'events enabling validation rendering are configurable per `showValidationOn` (string)',
     async function (assert) {
-      const errors = A(['Invalid']);
+      const errors = ['Invalid'];
       class Model {
         @tracked name = null;
       }
@@ -1606,7 +1605,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
   testRequiringFocus(
     'event triggered on input group button does not enable validation',
     async function (assert) {
-      const errors = A(['Invalid']);
+      const errors = ['Invalid'];
       class Model {
         @tracked name = null;
       }
@@ -1655,7 +1654,7 @@ module('Integration | Component | bs-form/element', function (hooks) {
         ];
       }
       const state = new State();
-      const errors = A(['Invalid']);
+      const errors = ['Invalid'];
       class Model {
         @tracked name = null;
       }

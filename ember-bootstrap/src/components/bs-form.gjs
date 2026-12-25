@@ -1,7 +1,7 @@
 import Component from '@glimmer/component';
 import { action, set } from '@ember/object';
 import { assert } from '@ember/debug';
-import { isPresent } from '@ember/utils';
+import isBlank from '../utils/is-blank.ts';
 import { next } from '@ember/runloop';
 import { getOwnConfig, macroCondition } from '@embroider/macros';
 import arg from '../utils/decorators/arg.ts';
@@ -540,7 +540,7 @@ export default class Form extends Component {
   elementChanged(value, model, property) {
     assert(
       "You cannot use the form element's default onChange action for form elements if not using a model or setting the value directly on a form element. You must add your own onChange action to the form element in this case!",
-      isPresent(model) && isPresent(property),
+      !isBlank(model) && !isBlank(property),
     );
     if (typeof model.set === 'function') {
       model.set(property, value);
