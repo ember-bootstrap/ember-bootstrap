@@ -1,6 +1,6 @@
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
-import { isPresent } from '@ember/utils';
+import isBlank from '../utils/is-blank.ts';
 import TabPane from './bs-tab/pane.gjs';
 import { tracked } from '@glimmer/tracking';
 import { schedule } from '@ember/runloop';
@@ -256,7 +256,7 @@ export default class Tab extends Component {
     this.childPanes.forEach((pane) => {
       let groupTitle = pane.groupTitle;
       let item = { id: pane.id, title: pane.title };
-      if (isPresent(groupTitle)) {
+      if (!isBlank(groupTitle)) {
         let group = items.find((item) => item.groupTitle === groupTitle);
         if (group) {
           group.children.push(item);
