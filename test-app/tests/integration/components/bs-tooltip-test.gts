@@ -245,6 +245,35 @@ module('Integration | Component | bs-tooltip', function (hooks) {
     assert.ok(shownAction.calledOnce, 'shown action has been called');
   });
 
+  test('it can be shown again after being hidden by event by setting `visible` to true again', async function (assert) {
+    class State {
+      @tracked visible = false;
+    }
+    const state = new State();
+    await render(
+      <template>
+        <div id="target"><BsTooltip
+            @title="Dummy"
+            @visible={{state.visible}}
+            @fade={{false}}
+          /></div>
+      </template>,
+    );
+    state.visible = true;
+    await settled();
+    assert.dom('.tooltip').exists('tooltip is visible');
+
+    await triggerEvent('#target', 'mouseenter');
+    await triggerEvent('#target', 'mouseleave');
+    assert.dom('.tooltip').doesNotExist('tooltip is hidden');
+    assert.true(state.visible, '`visible` is still true');
+
+    // same value, but assigning a tracked property still notifies the tooltip
+    state.visible = true;
+    await settled();
+    assert.dom('.tooltip').exists('tooltip is visible again');
+  });
+
   test('it aborts showing if onShow action returns false', async function (assert) {
     const showAction = sinon.stub().returns(false);
     const shownAction = sinon.spy();

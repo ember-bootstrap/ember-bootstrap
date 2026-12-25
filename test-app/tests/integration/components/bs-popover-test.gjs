@@ -411,6 +411,39 @@ module('Integration | Component | bs-popover', function (hooks) {
     assert.ok(shownAction.calledOnce, 'shown action has been called');
   });
 
+  test('it can be shown again after being closed by setting `visible` to true again', async function (assert) {
+    class State {
+      @tracked visible = false;
+    }
+    const state = new State();
+    await render(
+      <template>
+        <div id="target"><BsPopover
+            @title="Dummy"
+            @visible={{state.visible}}
+            @fade={{false}}
+            as |po|
+          >
+            <button type="button" id="close" {{on "click" po.close}}>
+              Close
+            </button>
+          </BsPopover></div>
+      </template>,
+    );
+    state.visible = true;
+    await settled();
+    assert.dom('.popover').exists('popover is visible');
+
+    await click('#close');
+    assert.dom('.popover').doesNotExist('popover is hidden');
+    assert.true(state.visible, '`visible` is still true');
+
+    // same value, but assigning a tracked property still notifies the popover
+    state.visible = true;
+    await settled();
+    assert.dom('.popover').exists('popover is visible again');
+  });
+
   test('it aborts showing if onShow action returns false', async function (assert) {
     const showAction = sinon.stub();
     showAction.returns(false);
