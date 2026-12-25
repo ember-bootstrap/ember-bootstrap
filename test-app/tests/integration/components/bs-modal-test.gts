@@ -11,7 +11,7 @@ import {
   waitUntil,
   triggerKeyEvent,
 } from '@ember/test-helpers';
-import { test, testBS5, visibilityClass } from '../../helpers/bootstrap';
+import { delay, test, testBS5, visibilityClass } from '../../helpers/bootstrap';
 import setupNoDeprecations from '../../helpers/setup-no-deprecations';
 import sinon from 'sinon';
 import { skipTransition } from 'ember-bootstrap/utils/transition-end';
@@ -506,6 +506,103 @@ module('Integration | Component | bs-modal', function (hooks) {
         );
 
         await settled();
+        assert.dom('.modal').doesNotExist();
+      });
+
+      test('it does not flash a solid backdrop when opening and closing without fade', async function (assert) {
+        class State {
+          @tracked open = false;
+        }
+
+        const state = new State();
+        await render(
+          <template>
+            <BsModal @open={{state.open}} @fade={{false}}>Hello world!</BsModal>
+          </template>,
+        );
+
+        // The modal is opened twice because the initial state differs from the
+        // state after the modal has been closed.
+        for (const attempt of ['first', 'second']) {
+          state.open = true;
+          await waitFor('.modal-backdrop');
+          assert
+            .dom('.modal-backdrop')
+            .hasClass(
+              visibilityClass(),
+              `backdrop is semi-transparent as soon as it is rendered (${attempt} time)`,
+            );
+          await settled();
+          assert
+            .dom('.modal-backdrop')
+            .hasClass(visibilityClass(), `backdrop stays (${attempt} time)`);
+
+          state.open = false;
+          await waitUntil(() => !find('.modal.show'));
+          assert
+            .dom('.modal-backdrop')
+            .doesNotExist(
+              `backdrop is removed together with the modal (${attempt} time)`,
+            );
+          await settled();
+        }
+      });
+
+      test('onShown can move the focus without fade', async function (assert) {
+        class State {
+          @tracked open = false;
+        }
+
+        const state = new State();
+        const focusInput = () => (find('#target') as HTMLElement).focus();
+        await render(
+          <template>
+            <BsModal
+              @open={{state.open}}
+              @fade={{false}}
+              @onShown={{focusInput}}
+            >
+              <button type="button" id="target">Target</button>
+            </BsModal>
+          </template>,
+        );
+
+        state.open = true;
+        await settled();
+        // the focus trap moves the focus in a timeout, which settled() does not
+        // wait for
+        await delay(50);
+        assert.dom('#target').isFocused();
+      });
+
+      test('onShown is not called after onHidden when closing in onShow without fade', async function (assert) {
+        class State {
+          @tracked open = false;
+        }
+
+        const state = new State();
+        const close = () => {
+          assert.step('onShow');
+          state.open = false;
+        };
+        const shown = () => assert.step('onShown');
+        const hidden = () => assert.step('onHidden');
+        await render(
+          <template>
+            <BsModal
+              @open={{state.open}}
+              @fade={{false}}
+              @onShow={{close}}
+              @onShown={{shown}}
+              @onHidden={{hidden}}
+            >Hello world!</BsModal>
+          </template>,
+        );
+
+        state.open = true;
+        await waitUntil(() => !state.open);
+        await settled();
+        assert.verifySteps(['onShow', 'onHidden']);
         assert.dom('.modal').doesNotExist();
       });
 
