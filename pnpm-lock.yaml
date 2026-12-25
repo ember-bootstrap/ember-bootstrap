@@ -171,8 +171,8 @@ importers:
         specifier: 10.2.0
         version: 10.2.0(eslint@9.39.5(jiti@2.7.0))
       eslint-plugin-ember:
-        specifier: 13.11.13
-        version: 13.11.13(@babel/eslint-parser@7.29.20(@babel/core@7.29.21)(eslint@9.39.5(jiti@2.7.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+        specifier: 13.11.15
+        version: 13.11.15(@babel/eslint-parser@7.29.20(@babel/core@7.29.21)(eslint@9.39.5(jiti@2.7.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       eslint-plugin-n:
         specifier: 18.6.0
         version: 18.6.0(eslint@9.39.5(jiti@2.7.0))(ts-declaration-location@1.0.7(typescript@5.9.3))(typescript@5.9.3)
@@ -358,8 +358,8 @@ importers:
         specifier: 10.2.0
         version: 10.2.0(eslint@9.39.5(jiti@2.7.0))
       eslint-plugin-ember:
-        specifier: 13.11.13
-        version: 13.11.13(@babel/eslint-parser@7.29.20(@babel/core@7.29.21)(eslint@9.39.5(jiti@2.7.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+        specifier: 13.11.15
+        version: 13.11.15(@babel/eslint-parser@7.29.20(@babel/core@7.29.21)(eslint@9.39.5(jiti@2.7.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       eslint-plugin-n:
         specifier: 18.6.0
         version: 18.6.0(eslint@9.39.5(jiti@2.7.0))(ts-declaration-location@1.0.7(typescript@5.9.3))(typescript@5.9.3)
@@ -599,8 +599,8 @@ importers:
         specifier: 10.2.0
         version: 10.2.0(eslint@9.39.5(jiti@2.7.0))
       eslint-plugin-ember:
-        specifier: 13.11.13
-        version: 13.11.13(@babel/eslint-parser@7.29.20(@babel/core@7.29.21)(eslint@9.39.5(jiti@2.7.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+        specifier: 13.11.15
+        version: 13.11.15(@babel/eslint-parser@7.29.20(@babel/core@7.29.21)(eslint@9.39.5(jiti@2.7.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       eslint-plugin-hbs:
         specifier: 1.0.3
         version: 1.0.3(ember-template-lint@7.9.4)
@@ -4692,8 +4692,8 @@ packages:
     peerDependencies:
       eslint: '>=7.0.0'
 
-  eslint-plugin-ember@13.11.13:
-    resolution: {integrity: sha512-JuRyWTo8arW+Q8JQusSsG3C0BSNfJeAzYNycaQVcYW3yvA/oxZgZsqhz+3EBc88UgEoD/wmzsM3aGmnWOo47/A==}
+  eslint-plugin-ember@13.11.15:
+    resolution: {integrity: sha512-LH9WL+lbGi5NuJqQ9OAPJMolnwIlqKDqjHi8nXWX8o+Nv7lGCA7mwuTGQKMKMYui/I5UX5bWjhZ2qRmAWqaOSQ==}
     engines: {node: '>= 20.19'}
     peerDependencies:
       '@typescript-eslint/parser': '*'
@@ -14663,7 +14663,7 @@ snapshots:
     dependencies:
       eslint: 9.39.5(jiti@2.7.0)
 
-  eslint-plugin-ember@13.11.13(@babel/eslint-parser@7.29.20(@babel/core@7.29.21)(eslint@9.39.5(jiti@2.7.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3):
+  eslint-plugin-ember@13.11.15(@babel/eslint-parser@7.29.20(@babel/core@7.29.21)(eslint@9.39.5(jiti@2.7.0)))(@typescript-eslint/parser@8.77.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3):
     dependencies:
       '@ember-data/rfc395-data': 0.0.4
       aria-query: 5.3.2
