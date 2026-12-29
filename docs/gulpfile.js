@@ -1,6 +1,6 @@
 /* eslint-env node */
 const gulp = require('gulp');
-const execa = require('execa');
+const { execa } = require('execa');
 const merge = require('merge-stream');
 const striptags = require('striptags');
 const transform = require('gulp-transform');
