@@ -9,13 +9,16 @@ import {
   waitFor,
 } from '@ember/test-helpers';
 import { setupRenderingTest } from 'ember-qunit';
-import { delay, test, visuallyHiddenClass } from '../../helpers/bootstrap';
+import {
+  delay,
+  test,
+  versionDependent,
+  visuallyHiddenClass,
+} from '../../helpers/bootstrap';
 import setupNoDeprecations from '../../helpers/setup-no-deprecations';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import sinon from 'sinon';
 import BsCarousel from 'ember-bootstrap/components/bs-carousel';
-import { getConfig, macroCondition } from '@embroider/macros';
-import type { EmberBootstrapMacrosConfig } from 'ember-bootstrap/macros-config';
 import { tracked } from '@glimmer/tracking';
 import type { RenderingTestContext } from '@ember/test-helpers';
 import Component from '@glimmer/component';
@@ -24,26 +27,11 @@ import type Owner from '@ember/owner';
 
 const TRANSITION_DURATION = 50;
 
-const INDICATOR_ELEMENT = macroCondition(
-  getConfig<EmberBootstrapMacrosConfig | undefined>('ember-bootstrap')?.isBS4 ??
-    false,
-)
-  ? 'li'
-  : 'button';
+const INDICATOR_ELEMENT = versionDependent('li', 'button');
 
-const DIRECTION_NEXT = macroCondition(
-  getConfig<EmberBootstrapMacrosConfig | undefined>('ember-bootstrap')?.isBS4 ??
-    false,
-)
-  ? 'left'
-  : 'start';
+const DIRECTION_NEXT = versionDependent('left', 'start');
 
-const DIRECTION_PREVIOUS = macroCondition(
-  getConfig<EmberBootstrapMacrosConfig | undefined>('ember-bootstrap')?.isBS4 ??
-    false,
-)
-  ? 'right'
-  : 'end';
+const DIRECTION_PREVIOUS = versionDependent('right', 'end');
 
 function clickIndicator(index: number) {
   return click(`.carousel-indicators ${INDICATOR_ELEMENT}:nth-child(${index})`);

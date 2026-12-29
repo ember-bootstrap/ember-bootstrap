@@ -4,8 +4,8 @@
  * Only used to run the tests of this package with Vite. It is not used for
  * publishing.
  *
- * The tests need Embroider's compat build (`classicEmberSupport()` in
- * vite.config.mjs), as long as ember-popper-modifier is a v1 addon.
+ * It is only needed for Ember versions that are not a v2 addon (< 6.1). Set
+ * ENABLE_COMPAT_BUILD=true to use it (see vite.config.mjs).
  */
 const EmberApp = require('ember-cli/lib/broccoli/ember-app');
 const { compatBuild } = require('@embroider/compat');

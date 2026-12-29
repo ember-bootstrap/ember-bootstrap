@@ -90,7 +90,7 @@
     "@embroider/try": "1.0.2",
     "@embroider/vite": "1.8.5",
     "@eslint/js": "9.39.5",
-    "@glimmer/component": "1.1.2",
+    "@glimmer/component": "2.2.1",
     "@glint/core": "1.5.2",
     "@glint/environment-ember-loose": "1.5.2",
     "@glint/environment-ember-template-imports": "1.5.2",

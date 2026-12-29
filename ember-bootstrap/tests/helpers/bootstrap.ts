@@ -1,13 +1,16 @@
 import { skip, test as qunitTest } from 'qunit';
-import { getConfig, macroCondition } from '@embroider/macros';
+import { getConfig, getOwnConfig, macroCondition } from '@embroider/macros';
 import type { EmberBootstrapMacrosConfig } from 'ember-bootstrap/macros-config';
 import type { CustomAssert, CustomTestContext } from '.';
 
 // The Bootstrap version is configured for ember-bootstrap through
 // `@embroider/macros`. This works the same way in every app that runs these
-// tests, independent of its build (classic, Embroider, Vite).
+// tests, independent of its build (classic, Embroider, Vite). When the tests run
+// in ember-bootstrap itself, it cannot be looked up by name, but its config is
+// the own config.
 const currentBootstrapVersion = macroCondition(
   getConfig<EmberBootstrapMacrosConfig | undefined>('ember-bootstrap')?.isBS4 ??
+    getOwnConfig<EmberBootstrapMacrosConfig | undefined>()?.isBS4 ??
     false,
 )
   ? 4

@@ -3,6 +3,9 @@ import { extensions, ember, classicEmberSupport } from '@embroider/vite';
 import { babel } from '@rollup/plugin-babel';
 import { fileURLToPath } from 'node:url';
 
+// Ember < 6.1 is not a v2 addon and needs Embroider's compat build.
+const isCompat = Boolean(process.env.ENABLE_COMPAT_BUILD);
+
 const testsDir = fileURLToPath(new URL('./tests/', import.meta.url));
 
 /**
@@ -23,8 +26,7 @@ function testsHaveSideEffects() {
 
 export default defineConfig({
   plugins: [
-    // Needed as long as ember-popper-modifier is a v1 addon.
-    classicEmberSupport(),
+    ...(isCompat ? [classicEmberSupport()] : []),
     ember(),
     babel({
       babelHelpers: 'inline',

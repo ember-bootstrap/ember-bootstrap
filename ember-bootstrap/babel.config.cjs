@@ -3,13 +3,28 @@
  * It's only for the local editing experience,
  * running the tests in this package (with Vite) and linting.
  */
+const { buildMacros } = require('@embroider/macros/babel');
 const {
   babelCompatSupport,
   templateCompatSupport,
 } = require('@embroider/compat/babel');
 
-// The tests use Embroider's compat build, as long as ember-popper-modifier is a
-// v1 addon. The config of @embroider/macros is set in ember-cli-build.cjs.
+// Ember < 6.1 is not a v2 addon and needs Embroider's compat build. There, the
+// config of @embroider/macros is set in ember-cli-build.cjs.
+const isCompat = Boolean(process.env.ENABLE_COMPAT_BUILD);
+const isBS4 = process.env.BOOTSTRAPVERSION === '4';
+
+const macros = isCompat
+  ? {
+      babelMacros: babelCompatSupport(),
+      templateMacros: templateCompatSupport(),
+    }
+  : buildMacros({
+      dir: __dirname,
+      // Same config an app sets for ember-bootstrap to use Bootstrap 4.
+      setOwnConfig: isBS4 ? { isBS4: true } : {},
+    });
+
 module.exports = {
   plugins: [
     [
@@ -22,7 +37,7 @@ module.exports = {
     [
       'babel-plugin-ember-template-compilation',
       {
-        transforms: [...templateCompatSupport()],
+        transforms: [...macros.templateMacros],
       },
     ],
     [
@@ -34,7 +49,7 @@ module.exports = {
       },
     ],
     require.resolve('ember-concurrency/async-arrow-task-transform'),
-    ...babelCompatSupport(),
+    ...macros.babelMacros,
   ],
 
   generatorOpts: {

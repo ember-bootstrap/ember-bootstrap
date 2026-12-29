@@ -40,7 +40,7 @@
     "@embroider/router": "3.0.6",
     "@embroider/vite": "1.8.5",
     "@eslint/js": "9.39.5",
-    "@glimmer/component": "1.1.2",
+    "@glimmer/component": "2.2.1",
     "@glint/ember-tsc": "1.14.6",
     "@glint/template": "1.11.2",
     "@glint/tsserver-plugin": "2.7.19",

@@ -31,7 +31,7 @@
     "@embroider/macros": "1.21.4",
     "@embroider/webpack": "4.1.2",
     "@eslint/js": "9.39.5",
-    "@glimmer/component": "1.1.2",
+    "@glimmer/component": "2.2.1",
     "@glimmer/tracking": "1.1.2",
     "@glint/core": "1.5.2",
     "@glint/environment-ember-loose": "1.5.2",
