@@ -68,7 +68,7 @@
     "decorator-transforms": "^2.4.0",
     "ember-element-helper": "^1.0.0",
     "ember-focus-trap": "^2.0.0",
-    "ember-popper-modifier": "^4.0.0",
+    "ember-popper-modifier": "^5.0.0",
     "ember-render-helpers": "^3.0.0",
     "ember-style-modifier": "^4.0.0",
     "tracked-toolbox": "^2.0.0"
