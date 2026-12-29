@@ -16,14 +16,7 @@ declare function macroGetOwnConfig(path: string): boolean;
 
 export type ModalSize = 'sm' | 'lg' | 'xl' | null;
 export type ModalFullscreen =
-  | 'sm'
-  | 'md'
-  | 'lg'
-  | 'xl'
-  | 'xxl'
-  | null
-  | false
-  | true;
+  'sm' | 'md' | 'lg' | 'xl' | 'xxl' | null | false | true;
 
 export interface DialogSignature {
   Args: {

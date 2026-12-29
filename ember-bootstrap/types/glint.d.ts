@@ -42,7 +42,8 @@ type macroGetOwnConfig = HelperLike<{
 
 declare module '@glint/environment-ember-loose/registry' {
   export default interface Registry
-    extends EmberBootstrapRegistry,
+    extends
+      EmberBootstrapRegistry,
       EmberElementHelperRegistry,
       EmberFocusTrapRegistry,
       EmberStyleModifierRegistry,

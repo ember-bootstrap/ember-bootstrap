@@ -253,10 +253,7 @@ export default class Collapse extends Component<BsCollapseSignature> {
     const measureProperty = `${prefix}${this.collapseDimension
       .substring(0, 1)
       .toUpperCase()}${this.collapseDimension.substring(1)}` as
-      | 'scrollHeight'
-      | 'scrollWidth'
-      | 'offsetHeight'
-      | 'offsetWidth';
+      'scrollHeight' | 'scrollWidth' | 'offsetHeight' | 'offsetWidth';
     return collapseElement[measureProperty];
   }
 
