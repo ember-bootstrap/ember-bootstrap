@@ -7,8 +7,6 @@ export default function isFastBoot(context: object) {
     return false;
   }
   const fastbootService = owner.lookup('service:fastboot') as
-    | FastBootService
-    | undefined
-    | null;
+    FastBootService | undefined | null;
   return fastbootService ? fastbootService.isFastBoot : false;
 }
