@@ -7,5 +7,12 @@ export default {
         singleQuote: true,
       },
     },
+    {
+      // The tests were formatted with double quotes in templates.
+      files: 'tests/**/*.{gjs,gts}',
+      options: {
+        templateSingleQuote: false,
+      },
+    },
   ],
 };
