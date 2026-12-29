@@ -354,7 +354,7 @@ export default class Modal extends Component<Signature> {
    * @readonly
    * @private
    */
-  @usesTransition('_fade')
+  @usesTransition('fade')
   declare usesTransition: boolean;
 
   destinationElement = getDestinationElement(this);
@@ -517,6 +517,14 @@ export default class Modal extends Component<Signature> {
 
     if (this.usesTransition) {
       await transitionEnd(modalElement, this.transitionDuration);
+    } else {
+      // the focus trap moves the initial focus in a timeout
+      await nextRunloop();
+
+      // hide() does not wait, so the modal may already be hidden again
+      if (!this._isOpen) {
+        return;
+      }
     }
 
     this.args.onShown?.();
@@ -575,11 +583,15 @@ export default class Modal extends Component<Signature> {
    * @private
    */
   async showBackdrop() {
-    if (!this.backdrop || !this.usesTransition) {
+    if (!this.backdrop) {
       return;
     }
 
     this.shouldShowBackdrop = true;
+
+    if (!this.usesTransition) {
+      return;
+    }
 
     await nextRunloop();
 
