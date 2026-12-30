@@ -2,7 +2,7 @@ import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { getDestinationElement } from '../../utils/dom.js';
 import { getOwnConfig, macroCondition } from '@embroider/macros';
-import { modifier } from 'ember-modifier';
+import { modifier as functionalModifier } from 'ember-modifier';
 import popperTooltip from 'ember-popper-modifier/modifiers/popper-tooltip';
 import didInsert from '@ember/render-modifiers/modifiers/did-insert';
 import willDestroy from '@ember/render-modifiers/modifiers/will-destroy';
@@ -30,7 +30,7 @@ export default class DropdownMenu extends Component {
    */
   menuElement = null;
 
-  trackMenuElement = modifier((menuElement) => {
+  trackMenuElement = functionalModifier((menuElement) => {
     this.menuElement = menuElement;
   });
 
@@ -68,6 +68,26 @@ export default class DropdownMenu extends Component {
   get renderInPlace() {
     return this.args.renderInPlace ?? true;
   }
+
+  /**
+   * Keep the menu and its links in the DOM even when the dropdown is closed.
+   * The menu remains hidden by Bootstrap CSS until it is opened. This can be
+   * useful for making navigation links available to crawlers.
+   *
+   * @property renderWhenClosed
+   * @type boolean
+   * @default false
+   * @public
+   */
+  get renderWhenClosed() {
+    return this.args.renderWhenClosed ?? false;
+  }
+
+  get shouldRender() {
+    return this.args.isOpen || this.renderWhenClosed;
+  }
+
+  popperTooltip = popperTooltip;
 
   /**
    * @property inNav
@@ -180,14 +200,17 @@ export default class DropdownMenu extends Component {
 
   <template>
     {{! @glint-nocheck }}
-    {{#if @isOpen}}
+    {{#if this.shouldRender}}
       {{#if this._renderInPlace}}
         <div
           data-bs-popper
-          class='dropdown-menu {{this.alignClass}} show'
+          class='dropdown-menu {{this.alignClass}} {{if @isOpen "show"}}'
           tabindex='-1'
           ...attributes
-          {{popperTooltip @toggleElement this.popperOptions}}
+          {{(if
+            @isOpen
+            (modifier this.popperTooltip @toggleElement this.popperOptions)
+          )}}
           {{didInsert @registerChildElement 'menu'}}
           {{willDestroy @unregisterChildElement 'menu'}}
           {{this.trackMenuElement}}
@@ -213,10 +236,13 @@ export default class DropdownMenu extends Component {
         {{#in-element this.destinationElement insertBefore=null}}
           <div
             data-bs-popper
-            class='dropdown-menu {{this.alignClass}} show'
+            class='dropdown-menu {{this.alignClass}} {{if @isOpen "show"}}'
             tabindex='-1'
             ...attributes
-            {{popperTooltip @toggleElement this.popperOptions}}
+            {{(if
+              @isOpen
+              (modifier this.popperTooltip @toggleElement this.popperOptions)
+            )}}
             {{didInsert @registerChildElement 'menu'}}
             {{willDestroy @unregisterChildElement 'menu'}}
             {{this.trackMenuElement}}
