@@ -118,6 +118,46 @@ module('Integration | Component | bs-dropdown', function (hooks) {
     assert.dom('.dropdown-menu').doesNotExist('Dropdown is closed');
   });
 
+  for (const renderInPlace of [true, false]) {
+    test(`dropdown menu can stay rendered while closed (renderInPlace=${renderInPlace})`, async function (assert) {
+      await render(
+        <template>
+          <div id="ember-bootstrap-wormhole"></div>
+          <BsDropdown as |dd|>
+            <dd.toggle>Dropdown</dd.toggle>
+            <dd.menu
+              @renderWhenClosed={{true}}
+              @renderInPlace={{renderInPlace}}
+            >
+              <a class="dropdown-item" href="#example">Example</a>
+            </dd.menu>
+          </BsDropdown>
+        </template>,
+      );
+
+      const menuSelector = renderInPlace
+        ? '.dropdown .dropdown-menu'
+        : '#ember-bootstrap-wormhole .dropdown-menu';
+      assert.dom(`${menuSelector} a[href="#example"]`).exists();
+      assert.dom(menuSelector).doesNotHaveClass('show').isNotVisible();
+
+      await click('.dropdown-toggle');
+      assert.dom(menuSelector).hasClass('show').isVisible();
+      assert.dom(renderInPlace ? '.dropdown-toggle' : menuSelector).isFocused();
+
+      await triggerKeyEvent(document.activeElement, 'keydown', 27);
+      assert.dom(menuSelector).exists().doesNotHaveClass('show').isNotVisible();
+      assert.dom('.dropdown-toggle').isFocused();
+
+      await click('.dropdown-toggle');
+      assert.dom(menuSelector).hasClass('show').isVisible();
+      assert.dom(renderInPlace ? '.dropdown-toggle' : menuSelector).isFocused();
+
+      await click('.dropdown-toggle');
+      assert.dom(menuSelector).exists().doesNotHaveClass('show').isNotVisible();
+    });
+  }
+
   test('dropdown toggle has aria-expanded attribute', async function (assert) {
     await render(
       <template>
