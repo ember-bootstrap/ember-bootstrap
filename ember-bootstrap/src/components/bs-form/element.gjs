@@ -437,7 +437,7 @@ export default class FormElement extends Component {
   }
 
   /**
-   * Property for size styling, set to 'lg', 'sm' or 'xs' (the latter only for BS3)
+   * Property for size styling, set to 'lg' or 'sm'
    *
    * @property size
    * @type String
