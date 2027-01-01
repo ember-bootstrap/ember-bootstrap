@@ -22,8 +22,10 @@ Upgrade to the latest 6.x release first and fix all deprecation warnings Ember B
 | --------------------------------------- | ----------------- | ----------------- |
 | Node                                    | 18, 20 and above  | 22, 24, 26+       |
 | `ember-source`                          | 4.8 and above     | 5.12 and above    |
+| Ember CLI                               | 4.8 and above     | 5.12 and above    |
 | `ember-auto-import` (classic apps)      | not needed        | v2                |
 | `ember-concurrency`                     | v2, v3 or v4      | v5                |
+| `@ember/test-helpers` (if installed)    | no requirement    | v5                |
 | `@glimmer/component`, `@glimmer/tracking` | peer dependencies | not needed        |
 
 Ember Bootstrap depends on `ember-concurrency` v5. If your app uses `ember-concurrency` itself, upgrade it to v5 too, so that only one copy is installed. v5 only supports tasks defined with an async arrow function:
@@ -49,6 +51,21 @@ export default class SaveButton extends Component {
   });
 }
 ```
+
+These tasks need ember-concurrency's Babel plugin. If your app doesn't register it yet, add it:
+
+```js
+// Classic app: ember-cli-build.js
+const app = new EmberApp(defaults, {
+  babel: {
+    plugins: [
+      require.resolve('ember-concurrency/async-arrow-task-transform'),
+    ],
+  },
+});
+```
+
+If your app has its own Babel config file, as Vite apps do, add the plugin to `plugins` there instead.
 
 See the [ember-concurrency changelog](https://github.com/machty/ember-concurrency/blob/master/CHANGELOG.md) for everything else v5 changed.
 
@@ -76,6 +93,12 @@ const app = new EmberApp(defaults, {
     },
   },
 });
+```
+
+Your app needs `@embroider/macros` as its own dependency. Otherwise a classic build ignores this configuration and renders Bootstrap 5 markup. Install it if it's not in your `package.json` yet:
+
+```bash
+npm install --save-dev @embroider/macros
 ```
 
 Bootstrap 5 is the default and needs no configuration. If you use Bootstrap 5, remove the `'ember-bootstrap'` options from `ember-cli-build.js` entirely.
