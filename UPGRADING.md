@@ -280,7 +280,7 @@ Inside a nav (`nav.dropdown`), the toggle is still `<a class="nav-link dropdown-
 
 ## 10. Update CSS and test selectors for changed markup
 
-Besides the dropdown toggle (step 8), two elements render different markup. Update CSS rules and test selectors that depend on the old markup.
+Besides the dropdown toggle (step 8), three elements render different markup. Update CSS rules and test selectors that depend on the old markup.
 
 ```html
 <!-- Before: a dropdown in a nav -->
@@ -296,6 +296,22 @@ Besides the dropdown toggle (step 8), two elements render different markup. Upda
 
 <!-- After -->
 <div class="carousel-inner">…</div>
+```
+
+```html
+<!-- Before: radio inputs of <form.element @controlType="radio" @property="color"> -->
+<input type="radio" class="form-check-input" id="…">
+
+<!-- After -->
+<input type="radio" class="form-check-input" id="…" name="color">
+```
+
+The `name` is the element's `@property`, or a generated ID if `@property` isn't set. The browser now treats the options as one native radio group. To use a different name, set it on the control:
+
+```hbs
+<form.element @controlType="radio" @property="color" @options={{this.colors}} as |el|>
+  <el.control name="favorite-color" />
+</form.element>
 ```
 
 ## 11. Replace removed features
