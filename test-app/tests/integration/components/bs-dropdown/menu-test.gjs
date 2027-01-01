@@ -69,7 +69,7 @@ module('Integration | Component | bs-dropdown/menu', function (hooks) {
       <template>
         <BsDropdown as |dd|>
           <dd.menu @toggleElement={{toggleElement}} @isOpen={{true}} as |ddm|>
-            <ddm.link-to @route="index">Link</ddm.link-to>
+            <ddm.linkTo @route="index">Link</ddm.linkTo>
             <ddm.linkTo @route="index">Link</ddm.linkTo>
           </dd.menu>
         </BsDropdown>

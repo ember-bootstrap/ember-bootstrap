@@ -60,19 +60,19 @@ export default class NavbarsTemplate extends Component {
         <navbar.content>
           <navbar.nav as |nav|>
             <nav.item>
-              <nav.link-to @route="index">Home</nav.link-to>
+              <nav.linkTo @route="index">Home</nav.linkTo>
             </nav.item>
             <nav.item>
-              <nav.link-to @route="demo.navbars">Navbars</nav.link-to>
+              <nav.linkTo @route="demo.navbars">Navbars</nav.linkTo>
             </nav.item>
             <nav.dropdown as |dd|>
               <dd.toggle>Dropdown <span class="caret"></span></dd.toggle>
               <dd.menu as |ddm|>
                 <ddm.item>
-                  <ddm.link-to @route="index">Home</ddm.link-to>
+                  <ddm.linkTo @route="index">Home</ddm.linkTo>
                 </ddm.item>
                 <ddm.item>
-                  <ddm.link-to @route="demo.navbars">Navbars</ddm.link-to>
+                  <ddm.linkTo @route="demo.navbars">Navbars</ddm.linkTo>
                 </ddm.item>
               </dd.menu>
             </nav.dropdown>

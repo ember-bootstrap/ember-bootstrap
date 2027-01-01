@@ -233,10 +233,10 @@ const eq = (a, b) => a === b;
     <div>
       <BsNav @type="tabs" as |nav|>
         <nav.item>
-          <nav.link-to @route="demo.tabs.index">Tab 1</nav.link-to>
+          <nav.linkTo @route="demo.tabs.index">Tab 1</nav.linkTo>
         </nav.item>
         <nav.item>
-          <nav.link-to @route="demo.tabs.other">Tab 2</nav.link-to>
+          <nav.linkTo @route="demo.tabs.other">Tab 2</nav.linkTo>
         </nav.item>
       </BsNav>
       {{outlet}}

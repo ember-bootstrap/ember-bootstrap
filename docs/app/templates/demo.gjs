@@ -37,9 +37,9 @@ export default class DemoTemplate extends Component {
         <BsNav @type="pills" @stacked={{true}} as |nav|>
           {{#each @model as |comp|}}
             <nav.item>
-              <nav.link-to @route={{comp.demoRoute}}>
+              <nav.linkTo @route={{comp.demoRoute}}>
                 {{comp.title}}
-              </nav.link-to>
+              </nav.linkTo>
             </nav.item>
           {{/each}}
         </BsNav>

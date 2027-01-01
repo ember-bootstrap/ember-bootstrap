@@ -5,19 +5,19 @@ export default RouteTemplate(
   <template>
     <BsNav as |nav|>
       <nav.item>
-        <nav.link-to @route="acceptance.linkto" @model="1">
+        <nav.linkTo @route="acceptance.linkto" @model="1">
           first
-        </nav.link-to>
+        </nav.linkTo>
       </nav.item>
       <nav.item>
-        <nav.link-to @route="acceptance.linkto" @model="2">
+        <nav.linkTo @route="acceptance.linkto" @model="2">
           second
-        </nav.link-to>
+        </nav.linkTo>
       </nav.item>
       <nav.item>
-        <nav.link-to @route="acceptance.linkto" @model={{@model}}>
+        <nav.linkTo @route="acceptance.linkto" @model={{@model}}>
           current
-        </nav.link-to>
+        </nav.linkTo>
       </nav.item>
     </BsNav>
   </template>,
