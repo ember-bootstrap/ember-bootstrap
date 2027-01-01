@@ -25,7 +25,6 @@ Upgrade to the latest 6.x release first and fix all deprecation warnings Ember B
 | Ember CLI                               | 4.8 and above     | 5.12 and above    |
 | `ember-auto-import` (classic apps)      | not needed        | v2                |
 | `@ember/test-helpers` (if installed)    | no requirement    | v5                |
-| `@glimmer/component`, `@glimmer/tracking` | peer dependencies | not needed        |
 
 ## 2. Bootstrap 4: configure it with `@embroider/macros`
 
@@ -115,7 +114,7 @@ import 'ember-bootstrap/overwrites-for-bs4.css';
 
 ## 5. Add the wormhole target
 
-Modals, tooltips and popovers render into an element with the ID `ember-bootstrap-wormhole`. Ember Bootstrap no longer adds it to your `index.html`. Without it, these components don't show up.
+Modals, tooltips and popovers render into an element with the ID `ember-bootstrap-wormhole`. Ember Bootstrap no longer adds it to your `index.html`. Without it, these components render in place, where parent elements can clip or cover them.
 
 ```js
 // Before: ember-cli-build.js (insertEmberWormholeElementToDom was true by default)
@@ -186,7 +185,7 @@ import { BsButton, BsDropdown } from 'ember-bootstrap';
 
 ## 8. Dropdowns: use `dd.toggle` instead of `dd.button`
 
-`<BsDropdown>` yields a single toggle component. `dd.button` is removed, and `dd.toggle` renders a `<button>` instead of an `<a>`.
+`<BsDropdown>` yields a single toggle component. `dd.button` is removed, and `dd.toggle` renders a `<button>` instead of an `<a>`. A leftover `dd.button` renders nothing and doesn't log an error, so search your templates for it.
 
 ```hbs
 {{! Before }}
@@ -227,7 +226,7 @@ Inside a nav (`nav.dropdown`), the toggle is still `<a class="nav-link dropdown-
 
 ## 9. Navs and dropdown menus: use `linkTo` instead of `link-to`
 
-`<BsNav>` and the dropdown menu no longer yield the old `link-to` name.
+`<BsNav>` and the dropdown menu no longer yield the old `link-to` name. A leftover `nav.link-to` or `ddm.link-to` renders nothing and doesn't log an error, so search your templates for `.link-to`.
 
 ```hbs
 {{! Before }}
