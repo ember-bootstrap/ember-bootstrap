@@ -45,3 +45,27 @@ code {
     opacity: 1;
   }
 }
+
+// Pages rendered from Markdown files, e.g. the upgrade guide
+.markdown-document {
+  h2 {
+    margin-top: 2.5rem;
+  }
+
+  pre {
+    padding: 9px 14px;
+    background-color: #f7f7f9;
+    border: 1px solid #e1e1e8;
+    border-radius: 4px;
+  }
+
+  // Markdown output can't carry classes, so reuse Bootstrap's table styles.
+  table {
+    /* stylelint-disable scss/at-extend-no-missing-placeholder */
+    @extend .table;
+    @extend .table-striped;
+    /* stylelint-enable scss/at-extend-no-missing-placeholder */
+
+    width: auto;
+  }
+}

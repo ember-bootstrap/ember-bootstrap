@@ -35,6 +35,7 @@ module.exports = function (defaults) {
         '/getting-started',
         '/getting-started/setup',
         '/getting-started/assets',
+        '/getting-started/upgrade-to-v7',
         '/addons',
         '/license',
         '/changelog',
