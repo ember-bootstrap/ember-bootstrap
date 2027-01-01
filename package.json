@@ -20,7 +20,7 @@
     "lint-staged": "16.4.0",
     "release-plan": "0.20.1"
   },
-  "packageManager": "pnpm@10.34.10+sha512.d3f54fd81d194586d220d5aeb3989e627aa3cd0ad8a26162bae2a4a6e0a4178d5e99056d8d33f63034b0633da942c7f59f843baba3716a9837a826c9aaa01e4a",
+  "packageManager": "pnpm@10.34.11+sha512.bc4e8c2463d446173e639aec3a8182c91c420c54f168438c6b5f1547067a60a62ce7e120965f3c4d2c0d642864b6c883a73eb2cfb3bd6fe69abe2da83606866c",
   "volta": {
     "node": "22.24.0"
   }
