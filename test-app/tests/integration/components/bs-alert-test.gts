@@ -279,6 +279,32 @@ module('Integration | Component | bs-alert', function (hooks) {
     assert.dom('.alert').exists('alert has alert class');
   });
 
+  test('it can be shown again after being dismissed by setting `visible` to true again', async function (assert) {
+    class State {
+      @tracked visible = true;
+    }
+    const state = new State();
+    await render(
+      <template>
+        <BsAlert
+          @type="success"
+          @visible={{state.visible}}
+          @fade={{false}}
+        >Test</BsAlert>
+      </template>,
+    );
+    assert.dom('.alert').exists('alert is visible');
+
+    await click(`button.${closeButtonClass()}`);
+    assert.dom('.alert').doesNotExist('alert is hidden');
+    assert.true(state.visible, '`visible` is still true');
+
+    // same value, but assigning a tracked property still notifies the alert
+    state.visible = true;
+    await settled();
+    assert.dom('.alert').exists('alert is visible again');
+  });
+
   test('dismissing alert does not change public visible property (DDAU)', async function (assert) {
     class State {
       @tracked visible = true;
