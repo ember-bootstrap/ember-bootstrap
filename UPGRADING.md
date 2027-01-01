@@ -24,50 +24,8 @@ Upgrade to the latest 6.x release first and fix all deprecation warnings Ember B
 | `ember-source`                          | 4.8 and above     | 5.12 and above    |
 | Ember CLI                               | 4.8 and above     | 5.12 and above    |
 | `ember-auto-import` (classic apps)      | not needed        | v2                |
-| `ember-concurrency`                     | v2, v3 or v4      | v5                |
 | `@ember/test-helpers` (if installed)    | no requirement    | v5                |
 | `@glimmer/component`, `@glimmer/tracking` | peer dependencies | not needed        |
-
-Ember Bootstrap depends on `ember-concurrency` v5. If your app uses `ember-concurrency` itself, upgrade it to v5 too, so that only one copy is installed. v5 only supports tasks defined with an async arrow function:
-
-```js
-// Before
-import { task } from 'ember-concurrency';
-
-export default class SaveButton extends Component {
-  @task *save() {
-    yield this.args.model.save();
-  }
-}
-```
-
-```js
-// After
-import { task } from 'ember-concurrency';
-
-export default class SaveButton extends Component {
-  save = task(async () => {
-    await this.args.model.save();
-  });
-}
-```
-
-These tasks need ember-concurrency's Babel plugin. If your app doesn't register it yet, add it:
-
-```js
-// Classic app: ember-cli-build.js
-const app = new EmberApp(defaults, {
-  babel: {
-    plugins: [
-      require.resolve('ember-concurrency/async-arrow-task-transform'),
-    ],
-  },
-});
-```
-
-If your app has its own Babel config file, as Vite apps do, add the plugin to `plugins` there instead.
-
-See the [ember-concurrency changelog](https://github.com/machty/ember-concurrency/blob/master/CHANGELOG.md) for everything else v5 changed.
 
 ## 2. Bootstrap 4: configure it with `@embroider/macros`
 
