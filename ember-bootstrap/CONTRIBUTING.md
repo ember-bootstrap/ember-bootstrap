@@ -83,6 +83,16 @@ variable to "4", e.g. `BOOTSTRAPVERSION=4 ember test`.
 
 To run tests in Bootstrap 4 mode, prefix these commands with `BOOTSTRAPVERSION=4` as described [here](#testing).
 
+### Testing unreleased changes in an app
+
+A GitHub Actions workflow builds every commit on `master` and force-pushes the package contents, as they would be published to npm, to the `dist` branch. To try unreleased changes in an app, point the dependency at that branch:
+
+```json
+"ember-bootstrap": "github:ember-bootstrap/ember-bootstrap#dist"
+```
+
+Each push replaces the branch history with one commit, so older commits on `dist` stop being reachable. Pinning to a commit SHA is not reliable.
+
 ### Running the dummy application
 
 - `ember serve`
