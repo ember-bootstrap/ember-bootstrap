@@ -30,7 +30,7 @@ export default class FormElementLabel extends Component {
   }
 
   /**
-   * [BS4 only] Property for size styling, set to 'lg', 'sm'
+   * Property for size styling, set to 'lg' or 'sm'
    *
    * @property size
    * @type String
