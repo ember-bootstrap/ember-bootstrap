@@ -101,7 +101,7 @@
     "eslint-config-prettier": "10.3.0",
     "eslint-plugin-ember": "13.12.0",
     "eslint-plugin-n": "18.6.0",
-    "focus-trap": "7.8.0",
+    "focus-trap": "8.2.6",
     "globals": "15.15.0",
     "prettier": "3.10.3",
     "prettier-plugin-ember-template-tag": "2.1.9",
