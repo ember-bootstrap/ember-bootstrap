@@ -52,6 +52,17 @@ module.exports = function(defaults) {
     <pre class="highlight"><code>import 'bootstrap/dist/css/bootstrap.css';</code></pre>
   </p>
 
+  <h2 id="using-a-precompiled-theme">Using a precompiled theme</h2>
+
+  <p>
+    You can use any precompiled Bootstrap theme by installing its package and
+    updating the CSS import to the theme's stylesheet, such as
+    <code>bootswatch@5</code>
+    with
+    <code>bootswatch/dist/flatly/bootstrap.css</code>
+    for Flatly.
+  </p>
+
   <h2>Using a CSS preprocessor</h2>
 
   <p>
