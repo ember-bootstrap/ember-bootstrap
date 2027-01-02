@@ -84,6 +84,33 @@ module('Integration | Component | bs-nav', function (hooks) {
     );
   });
 
+  test('navigation dropdown can render links before opening', async function (assert) {
+    this.owner.setupRouter();
+
+    await render(
+      <template>
+        <BsNav as |nav|>
+          <nav.dropdown as |dd|>
+            <dd.toggle>Dropdown</dd.toggle>
+            <dd.menu @renderWhenClosed={{true}} as |ddm|>
+              <ddm.item><ddm.linkTo @route="index">Home</ddm.linkTo></ddm.item>
+            </dd.menu>
+          </nav.dropdown>
+        </BsNav>
+      </template>,
+    );
+
+    const menu = '.nav > li.dropdown .dropdown-menu';
+    assert.dom(`${menu} a[href="/"]`).hasText('Home');
+    assert.dom(menu).doesNotHaveClass('show').isNotVisible();
+
+    await click('.nav a.dropdown-toggle');
+    assert.dom(menu).hasClass('show').isVisible();
+    await click('.nav a.dropdown-toggle');
+    assert.dom(`${menu} a[href="/"]`).exists();
+    assert.dom(menu).doesNotHaveClass('show').isNotVisible();
+  });
+
   test('it passes accessibility checks', async function (assert) {
     this.owner.setupRouter();
 
