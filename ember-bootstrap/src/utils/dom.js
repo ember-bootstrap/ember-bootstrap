@@ -74,17 +74,7 @@ export function getDestinationElement(context) {
   if (macroCondition(isDevelopingApp())) {
     if (!destinationElement) {
       if (isTesting() && typeof FastBoot === 'undefined') {
-        let id;
-        try {
-          id = importSync('@ember/test-helpers/dom/get-root-element').default()
-            .id;
-        } catch (ex) {
-          // no op
-        }
-        if (!id) {
-          return document.querySelector('#ember-testing');
-        }
-        return document.getElementById(id);
+        return importSync('@ember/test-helpers').getRootElement();
       }
 
       warn(
