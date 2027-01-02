@@ -168,8 +168,8 @@ importers:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)
       eslint-config-prettier:
-        specifier: 10.2.0
-        version: 10.2.0(eslint@9.39.5(jiti@2.7.0))
+        specifier: 10.3.0
+        version: 10.3.0(eslint@9.39.5(jiti@2.7.0))
       eslint-plugin-ember:
         specifier: 13.11.15
         version: 13.11.15(@babel/eslint-parser@7.29.20(@babel/core@7.29.21)(eslint@9.39.5(jiti@2.7.0)))(@typescript-eslint/parser@8.79.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
@@ -355,8 +355,8 @@ importers:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)
       eslint-config-prettier:
-        specifier: 10.2.0
-        version: 10.2.0(eslint@9.39.5(jiti@2.7.0))
+        specifier: 10.3.0
+        version: 10.3.0(eslint@9.39.5(jiti@2.7.0))
       eslint-plugin-ember:
         specifier: 13.11.15
         version: 13.11.15(@babel/eslint-parser@7.29.20(@babel/core@7.29.21)(eslint@9.39.5(jiti@2.7.0)))(@typescript-eslint/parser@8.79.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
@@ -596,8 +596,8 @@ importers:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)
       eslint-config-prettier:
-        specifier: 10.2.0
-        version: 10.2.0(eslint@9.39.5(jiti@2.7.0))
+        specifier: 10.3.0
+        version: 10.3.0(eslint@9.39.5(jiti@2.7.0))
       eslint-plugin-ember:
         specifier: 13.11.15
         version: 13.11.15(@babel/eslint-parser@7.29.20(@babel/core@7.29.21)(eslint@9.39.5(jiti@2.7.0)))(@typescript-eslint/parser@8.79.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
@@ -4737,8 +4737,8 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  eslint-config-prettier@10.2.0:
-    resolution: {integrity: sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA==}
+  eslint-config-prettier@10.3.0:
+    resolution: {integrity: sha512-eJ3JpQvSw06A4l9S+W+XrOV7ZvDRACHJHibU232CvdU++1dZ5LlbSwi6zbsajrloLpF8TX4uxCTIskIRVeKClQ==}
     hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
@@ -14681,7 +14681,7 @@ snapshots:
       eslint: 9.39.5(jiti@2.7.0)
       semver: 7.8.6
 
-  eslint-config-prettier@10.2.0(eslint@9.39.5(jiti@2.7.0)):
+  eslint-config-prettier@10.3.0(eslint@9.39.5(jiti@2.7.0)):
     dependencies:
       eslint: 9.39.5(jiti@2.7.0)
 
