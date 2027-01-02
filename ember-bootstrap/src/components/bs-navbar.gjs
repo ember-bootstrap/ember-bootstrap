@@ -269,7 +269,7 @@ export default class Navbar extends Component {
   }
 
   /**
-   * Bootstrap 4 Only: Defines the responsive toggle breakpoint size. Options are the standard
+   * Defines the responsive toggle breakpoint size. Options are the standard
    * two character Bootstrap size abbreviations. Used to set the `navbar-expand-*`
    * class. Set to `null` to disable collapsing.
    *
@@ -299,14 +299,14 @@ export default class Navbar extends Component {
     return this.args.backgroundColor ?? 'light';
   }
 
-  get breakpointClass() {
-    let toggleBreakpoint = this.toggleBreakpoint;
+  get alwaysExpanded() {
+    return isBlank(this.toggleBreakpoint);
+  }
 
-    if (isBlank(toggleBreakpoint)) {
-      return 'navbar-expand';
-    } else {
-      return `navbar-expand-${toggleBreakpoint}`;
-    }
+  get breakpointClass() {
+    return this.alwaysExpanded
+      ? 'navbar-expand'
+      : `navbar-expand-${this.toggleBreakpoint}`;
   }
 
   get backgroundClass() {
@@ -350,6 +350,7 @@ export default class Navbar extends Component {
         content=(component
           (bsDefault @contentComponent (component BsNavbarContent))
           collapsed=this.collapsed
+          alwaysExpanded=this.alwaysExpanded
           onHidden=this.onCollapsed
           onShown=this.onExpanded
         )

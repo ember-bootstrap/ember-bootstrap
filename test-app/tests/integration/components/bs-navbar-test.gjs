@@ -219,8 +219,17 @@ module('Integration | Component | bs-navbar', function (hooks) {
   });
 
   test('it handles navbar-expand properly', async function (assert) {
-    await render(<template><BsNavbar @toggleBreakpoint={{null}} /></template>);
+    await render(
+      <template>
+        <BsNavbar @toggleBreakpoint={{null}} as |navbar|>
+          <navbar.content data-test-content>Menu</navbar.content>
+        </BsNavbar>
+      </template>,
+    );
     assert.dom('nav').hasClass('navbar-expand', 'it has navbar-expand');
+    assert.dom('[data-test-content]').hasText('Menu');
+    assert.dom('[data-test-content]').doesNotHaveClass('navbar-collapse');
+    assert.dom('[data-test-content]').doesNotHaveClass('collapse');
   });
 
   test('it handles sticky-top properly', async function (assert) {
