@@ -1,4 +1,3 @@
-import { A } from '@ember/array';
 import { module } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
@@ -23,7 +22,7 @@ module('Integration | Component | bs form/element/errors', function (hooks) {
   });
 
   test('shows first message', async function (assert) {
-    const messages = A(['foo', 'bar']);
+    const messages = ['foo', 'bar'];
 
     await render(
       <template>
@@ -36,7 +35,7 @@ module('Integration | Component | bs form/element/errors', function (hooks) {
   });
 
   test('shows multiple errors', async function (assert) {
-    const messages = A(['foo', 'bar']);
+    const messages = ['foo', 'bar'];
     await render(
       <template>
         <BsFormElementErrors

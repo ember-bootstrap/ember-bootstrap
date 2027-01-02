@@ -1,4 +1,3 @@
-import { A } from '@ember/array';
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { click, render, rerender } from '@ember/test-helpers';
@@ -251,7 +250,7 @@ module('Integration | Component | bs-button-group', function (hooks) {
     [3, 4],
     'checkbox button group with value set activates buttons with same value',
     async function (assert) {
-      let value = A([1, 3]);
+      let value = [1, 3];
       const state = new State();
       await render(
         <template>
@@ -283,7 +282,7 @@ module('Integration | Component | bs-button-group', function (hooks) {
   testBS5(
     'checkbox button group with value set activates buttons with same value',
     async function (assert) {
-      let value = A([1, 3]);
+      let value = [1, 3];
       const state = new State();
       await render(
         <template>
@@ -394,7 +393,7 @@ module('Integration | Component | bs-button-group', function (hooks) {
         </template>,
       );
 
-      let value = A([1, 3]);
+      let value = [1, 3];
       state.value = value;
       await rerender();
       assert.deepEqual(state.value, value, 'value must match set value');
@@ -426,7 +425,7 @@ module('Integration | Component | bs-button-group', function (hooks) {
         </template>,
       );
 
-      let value = A([1, 3]);
+      let value = [1, 3];
       state.value = value;
       await rerender();
       assert.deepEqual(state.value, value, 'value must match set value');
@@ -527,7 +526,7 @@ module('Integration | Component | bs-button-group', function (hooks) {
   );
 
   test('clicking button group does not change public value property', async function (assert) {
-    let value = A([1]);
+    let value = [1];
     const state = new State();
     state.value = value;
     await render(

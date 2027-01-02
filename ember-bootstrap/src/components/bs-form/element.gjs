@@ -4,8 +4,8 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action, get } from '@ember/object';
 import { assert } from '@ember/debug';
-import { isBlank, isPresent, typeOf } from '@ember/utils';
-import { A, isArray } from '@ember/array';
+import isBlank from '../../utils/is-blank.ts';
+import { isArray } from '@ember/array';
 import { getOwner } from '@ember/application';
 import { guidFor } from '@ember/object/internals';
 import ControlInput from './element/control/input.gjs';
@@ -413,7 +413,7 @@ export default class FormElement extends Component {
    * @private
    */
   get hasCustomError() {
-    return isPresent(this.args.customError);
+    return !isBlank(this.args.customError);
   }
 
   /**
@@ -433,7 +433,7 @@ export default class FormElement extends Component {
    * @private
    */
   get hasCustomWarning() {
-    return isPresent(this.args.customWarning);
+    return !isBlank(this.args.customWarning);
   }
 
   /**
@@ -453,16 +453,16 @@ export default class FormElement extends Component {
    */
   get validationMessages() {
     if (this.hasCustomError) {
-      return A([this.args.customError]);
+      return [this.args.customError];
     }
     if (this.hasErrors && this.showModelValidation) {
-      return A(this.errors);
+      return this.errors;
     }
     if (this.hasCustomWarning) {
-      return A([this.args.customWarning]);
+      return [this.args.customWarning];
     }
     if (this.hasWarnings && this.showModelValidation) {
-      return A(this.warnings);
+      return this.warnings;
     }
     return null;
   }
@@ -578,7 +578,7 @@ export default class FormElement extends Component {
 
     assert(
       'showValidationOn must be a String or an Array',
-      isArray(showValidationOn) || typeOf(showValidationOn) === 'string',
+      isArray(showValidationOn) || typeof showValidationOn === 'string',
     );
     if (isArray(showValidationOn)) {
       return showValidationOn.map((type) => {

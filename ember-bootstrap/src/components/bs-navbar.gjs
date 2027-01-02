@@ -3,7 +3,7 @@ import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { assert } from '@ember/debug';
-import { isBlank } from '@ember/utils';
+import isBlank from '../utils/is-blank.ts';
 import { hash } from '@ember/helper';
 import bsDefault from '../helpers/bs-default.ts';
 import BsNavbarToggle from './bs-navbar/toggle.gjs';

@@ -1,6 +1,6 @@
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
-import { A, isArray } from '@ember/array';
+import { isArray } from '@ember/array';
 import bsSizeClass from '../helpers/bs-size-class.ts';
 import { hash } from '@ember/helper';
 import bsDefault from '../helpers/bs-default.ts';
@@ -157,10 +157,6 @@ export default class ButtonGroup extends Component {
           newValue = [...this.args.value, pressedValue];
         }
       }
-
-      // For compatibility we continue to return an EmberArray instance for now
-      // @todo this should be changed for the next major release!
-      newValue = A(newValue);
     }
 
     this.args.onChange(newValue);

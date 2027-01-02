@@ -1,5 +1,5 @@
 import { action } from '@ember/object';
-import { isBlank } from '@ember/utils';
+import isBlank from '../../utils/is-blank.ts';
 import Component from '@glimmer/component';
 import { next } from '@ember/runloop';
 import { tracked } from '@glimmer/tracking';

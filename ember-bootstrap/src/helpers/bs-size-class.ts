@@ -1,5 +1,5 @@
 import { helper } from '@ember/component/helper';
-import { isBlank } from '@ember/utils';
+import isBlank from '../utils/is-blank.ts';
 
 export function sizeClassHelper(
   [prefix, size]: [string, string | undefined | null],

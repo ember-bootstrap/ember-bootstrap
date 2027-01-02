@@ -1,5 +1,4 @@
 import EmberObject, { action } from '@ember/object';
-import { A } from '@ember/array';
 import { module, skip } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import {
@@ -384,7 +383,7 @@ module('Integration | Component | bs-form', function (hooks) {
 
   test('Form with invalid validation shows validation errors immediately when @showValidations is true', async function (assert) {
     const model = {};
-    const errors = A(['There is an error']);
+    const errors = ['There is an error'];
     const formElement = ensureSafeComponent(ValidatingFormElement, this);
 
     await render(
@@ -480,7 +479,7 @@ module('Integration | Component | bs-form', function (hooks) {
 
   test('Form with valid validation does not show validation success or errors when @showValidations is false', async function (assert) {
     const model = {};
-    const errors = A([]);
+    const errors = [];
     const formElement = ensureSafeComponent(ValidatingFormElement, this);
 
     await render(
@@ -594,7 +593,7 @@ module('Integration | Component | bs-form', function (hooks) {
     'Submitting a form continues to show validations',
     async function (assert) {
       class State {
-        @tracked errors = A([]);
+        @tracked errors = [];
       }
       const state = new State();
 
@@ -639,7 +638,7 @@ module('Integration | Component | bs-form', function (hooks) {
 
       // simulate validation errors being added while a submission is ongoing
 
-      run(() => state.errors.pushObject('There is an error'));
+      run(() => (state.errors = [...state.errors, 'There is an error']));
       await settled();
 
       assert
@@ -665,7 +664,7 @@ module('Integration | Component | bs-form', function (hooks) {
     'Submitting a hideValidationsOnSubmit form with an async onSubmit does not show validation errors when submitting',
     async function (assert) {
       class State {
-        @tracked errors = A([]);
+        @tracked errors = [];
       }
       const state = new State();
       const model = {};
@@ -706,7 +705,7 @@ module('Integration | Component | bs-form', function (hooks) {
 
       // simulate validation errors being added while a submission is ongoing
 
-      run(() => state.errors.pushObject('There is an error'));
+      run(() => (state.errors = [...state.errors, 'There is an error']));
       await settled();
 
       assert
@@ -744,7 +743,7 @@ module('Integration | Component | bs-form', function (hooks) {
     'Submitting a hideValidationsOnSubmit form does not show validation errors when submitting',
     async function (assert) {
       class State {
-        @tracked errors = A([]);
+        @tracked errors = [];
       }
       const state = new State();
       const model = {};
@@ -781,7 +780,7 @@ module('Integration | Component | bs-form', function (hooks) {
 
       // simulate validation errors being added while a submission is ongoing
 
-      run(() => state.errors.pushObject('There is an error'));
+      run(() => (state.errors = [...state.errors, 'There is an error']));
       await settled();
 
       assert
